@@ -29,6 +29,7 @@ import type {
 } from "@/types/canvas";
 import type { FavoriteCollection } from "@/types/favorites";
 import type { GenerationModel, GenerationTask, MediaAsset, MediaPreview } from "@/types/generation";
+import { readBrowserResult } from "@/utils/browser-results";
 import { ApiRequestError } from "@/utils/request";
 import { getPastedImages } from "@/utils/clipboard-images";
 import { chunkIds, isSupportedImageType, maxImageBytes } from "@/utils/media";
@@ -45,6 +46,7 @@ import {
   findMaskImage,
   flowFromScene,
   generatorNodeWidth,
+  getBrowserReference,
   getImageHeight,
   getMode,
   getNodeWidth,
@@ -176,6 +178,18 @@ function isEditableTarget(target: EventTarget | null) {
 
   const tag = target.tagName;
   return tag === "INPUT" || tag === "TEXTAREA" || target.isContentEditable;
+}
+
+async function readReferenceImage(resultId: string, url: string | null) {
+  // 优先使用本机原图，服务端临时地址在保存后可能已失效。
+  const stored = await readBrowserResult(resultId).catch(() => null);
+  if (stored) return stored.blob;
+  if (!url) return null;
+
+  const response = await fetch(url, { credentials: "same-origin" });
+  if (!response.ok) return null;
+
+  return response.blob();
 }
 
 // 把轮询到的任务状态写回生成节点，成功时在右侧落下结果图
@@ -553,7 +567,8 @@ function CanvasWorkspace(props: CanvasWorkspaceProps) {
       if (!hasRoom(options.count)) return;
 
       const request = buildTaskRequest(board.id, { ...node.data, ...options }, upstream);
-      if (mode !== "text_to_image" && !request.referenceMediaId) {
+      const browserReference = getBrowserReference(node.data, upstream);
+      if (mode !== "text_to_image" && !request.referenceMediaId && !browserReference) {
         setNotice(t("notices.referenceNotReady"));
         return;
       }
@@ -561,6 +576,35 @@ function CanvasWorkspace(props: CanvasWorkspaceProps) {
       // 第三步：创建任务并把任务号写回节点。
       state.updateData(nodeId, options);
       try {
+        if (browserReference) {
+          const blob = await readReferenceImage(browserReference.id, browserReference.url).catch(
+            () => null,
+          );
+          if (!blob?.size) {
+            setNotice(t("notices.referenceUnavailable"));
+            return;
+          }
+          if (!isSupportedImageType(blob.type)) {
+            setNotice(t("notices.fileType"));
+            return;
+          }
+          if (blob.size > maxImageBytes) {
+            setNotice(t("notices.fileSize"));
+            return;
+          }
+
+          const extension = blob.type === "image/jpeg" ? "jpg" : blob.type.slice("image/".length);
+          const file = new File([blob], `canvas-reference.${extension}`, { type: blob.type });
+          const asset = await uploadMediaFile(file);
+          const current = store.getState();
+          const target = current.nodes.find((item) => item.id === nodeId);
+          if (target?.type !== "generator") return;
+
+          const source = getUpstreamImage(nodeId, current.nodes, current.edges);
+          if (getBrowserReference(target.data, source)?.id !== browserReference.id) return;
+          request.referenceMediaId = asset.id;
+        }
+
         const task = await generationTasksApi.createTask(request);
         const patch = {
           taskNo: task.taskNo,

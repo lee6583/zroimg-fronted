@@ -47,6 +47,7 @@
     "promptRequired": "请输入提示词",
     "maxPending": "{count, plural, other {每个画布最多同时进行 # 个生成任务}}",
     "referenceNotReady": "参考图未就绪",
+    "referenceUnavailable": "无法读取参考图。请重新上传原图后再生成。",
     "fileType": "仅支持 PNG、JPEG 和 WebP 图片",
     "fileSize": "单张图片不能超过 20 MB"
   },

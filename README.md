@@ -158,6 +158,7 @@ public/assets/         实际被页面引用的静态资源
 
 - 画布场景 JSON（`{nodes, edges, viewport}`）保存在 Java `canvas_board`，前端只负责编辑和提交。
 - 节点类型为 `image`、`generator`、`note`；生成节点保存任务 `taskNo`，前端轮询任务结果后在客户端把结果图放到画布上。
+- 连入图片节点后按图生图处理。浏览器保存的结果图复用为参考图时，提交阶段读取本机原图并上传为参考素材；取图或上传失败时停止提交。
 - 局部重绘遮罩是与原图原始分辨率一致的 PNG：透明（alpha 0）为重绘区域，其余为不透明黑色。
 - 画布上禁止加载原图：图片节点显示缩略图 `userAssetThumbnailUrl`（最长边 768），缩放到 1.3 倍以上或选中/悬停且屏幕像素宽度超过 700 时，后台加载预览图 `userAssetPreviewUrl`（最长边 1600），解码完成后再替换。原图（`/content`、`/download`）只用于查看大图、下载、遮罩编辑和局部重绘。纯函数在 `features/canvas/image-loading.ts`。
 - 画布页服务端渲染时先用 `GET /media/user/assets/previews?ids=&wait=false` 取回已有的原图尺寸和模糊占位图（LQIP），首屏 HTML 即带占位；浏览器端再用同一接口（每批最多 100 个）补齐缺失的项，存在内存 store（`canvas-previews.ts`），不写进场景 JSON；之后新增的图片合并成一批再取。图片框按原图宽高比固定尺寸，占位图先铺底，缩略图加载后淡入，失败显示重试按钮。

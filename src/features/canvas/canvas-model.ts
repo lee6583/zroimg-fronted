@@ -160,7 +160,7 @@ export function getMode(data: CanvasGeneratorData, upstream: ImageNode | null): 
   if (data.maskMediaId) {
     return "inpaint";
   }
-  if (data.referenceMediaId || upstream?.data.mediaAssetId) {
+  if (data.referenceMediaId || upstream) {
     return "image_to_image";
   }
 
@@ -173,6 +173,15 @@ export function getReferenceId(data: CanvasGeneratorData, upstream: ImageNode | 
   }
 
   return upstream?.data.mediaAssetId ?? null;
+}
+
+export function getBrowserReference(data: CanvasGeneratorData, upstream: ImageNode | null) {
+  if (data.maskMediaId || getReferenceId(data, upstream) || upstream?.data.isUploading) {
+    return null;
+  }
+
+  const resultId = upstream?.data.resultId;
+  return resultId ? { id: resultId, url: upstream.data.url } : null;
 }
 
 // 重新编辑蒙版时找回原图节点：优先找局部重绘记录的原图，其次是上游连线的图片。

@@ -10,6 +10,7 @@ import type { CSSProperties } from "react";
 import { generationTasksApi } from "@/api/generation/tasks";
 import { AppSelect } from "@/components/ui/app-select";
 import { useIsMobile } from "@/components/ui/sheet";
+import { useBrowserResultUrl } from "@/components/ui/use-browser-result";
 import { useClock } from "@/features/generation/use-clock";
 import { PolishButton } from "@/features/polish/polish-button";
 import { usePromptPolish } from "@/features/polish/use-prompt-polish";
@@ -22,6 +23,7 @@ import { getTaskStatusLabel, isTaskRetrying } from "@/utils/task-status";
 import { useCanvasActions } from "../canvas-context";
 import {
   generatorNodeWidth,
+  getBrowserReference,
   getMode,
   getModeModels,
   getReferenceId,
@@ -66,8 +68,9 @@ function useGeneratorMode(id: string, data: CanvasGeneratorData) {
   const upstream = useCanvasStore((state) => getUpstreamImage(id, state.nodes, state.edges));
   const mode: GenerationMode = getMode(data, upstream);
   const referenceId = getReferenceId(data, upstream);
+  const browserReference = getBrowserReference(data, upstream);
 
-  return { mode, referenceId };
+  return { mode, referenceId, browserReference };
 }
 
 export function CanvasGeneratorNode(props: NodeProps<GeneratorNode>) {
@@ -198,7 +201,13 @@ function GeneratorRefs(props: GeneratorRefsProps) {
   const t = useTranslations("canvas.generator");
   const store = useCanvasStoreApi();
   const actions = useCanvasActions();
-  const { referenceId } = useGeneratorMode(id, data);
+  const { referenceId, browserReference } = useGeneratorMode(id, data);
+  const browserSrc = useBrowserResultUrl(
+    browserReference?.id ?? null,
+    browserReference?.url ?? "",
+    Boolean(browserReference),
+  );
+  const referenceSrc = referenceId ? userAssetThumbnailUrl(referenceId) : browserSrc;
 
   function removeMask() {
     const state = store.getState();
@@ -206,15 +215,11 @@ function GeneratorRefs(props: GeneratorRefsProps) {
     state.updateData(id, { maskMediaId: null, referenceMediaId: null });
   }
 
-  if (!referenceId) return null;
+  if (!referenceSrc) return null;
 
   const referenceImage = (
     // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={styles.generatorNode__thumb}
-      src={userAssetThumbnailUrl(referenceId)}
-      alt={t("reference")}
-    />
+    <img className={styles.generatorNode__thumb} src={referenceSrc} alt={t("reference")} />
   );
   if (!data.maskMediaId) {
     return <div className={styles.generatorNode__refs}>{referenceImage}</div>;
@@ -276,7 +281,7 @@ export function GeneratorForm(props: GeneratorFormProps) {
   const tError = useTranslations("errors.api");
 
   const store = useCanvasStoreApi();
-  const { mode, referenceId } = useGeneratorMode(id, data);
+  const { mode, referenceId, browserReference } = useGeneratorMode(id, data);
   const [estimate, setEstimate] = useState<Estimate>({ points: null, error: "" });
   const [isSubmitting, setSubmitting] = useState(false);
 
@@ -285,7 +290,7 @@ export function GeneratorForm(props: GeneratorFormProps) {
   const model = modeModels.find((item) => item.modelCode === options?.modelCode);
   const isPending = isTaskWaiting(data);
   const needsReference = mode !== "text_to_image";
-  const isMissingReference = needsReference && !referenceId;
+  const isMissingReference = needsReference && !referenceId && !browserReference;
   const isShort = estimate.points !== null && estimate.points > balance;
   const canGenerate =
     !isPending && !isSubmitting && Boolean(storedPrompt.trim()) && Boolean(options);
@@ -351,7 +356,7 @@ export function GeneratorForm(props: GeneratorFormProps) {
   const polish = usePromptPolish({
     scene: "image",
     prompt: storedPrompt,
-    // 与生成时相同的参考图：图生图 / 局部重绘的原图（连线的图片节点或记录的原图）
+    // 润色只接收已有的服务器媒体 ID；浏览器结果会在生成时按需上传。
     referenceMediaIds: mode === "text_to_image" ? [] : [referenceId],
     textareaRef: promptRef,
     onApply(value) {

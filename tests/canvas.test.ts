@@ -86,10 +86,30 @@ test("按蒙版和上游图片推导生成模式", () => {
   const uploading = createImageNode({ x: 0, y: 0 }, { isUploading: true });
 
   assert.equal(getMode(generator.data, null), "text_to_image");
-  assert.equal(getMode(generator.data, uploading), "text_to_image");
+  assert.equal(getMode(generator.data, uploading), "image_to_image");
   assert.equal(getMode(generator.data, image), "image_to_image");
   assert.equal(getMode({ ...generator.data, referenceMediaId: "a1" }, null), "image_to_image");
   assert.equal(getMode({ ...generator.data, maskMediaId: "m" }, image), "inpaint");
+});
+
+test("浏览器结果连到生成节点后，刷新也不会降为文生图", () => {
+  const { generator } = setup();
+  const result = createImageNode(
+    { x: 0, y: 0 },
+    {
+      resultId: "browser-result",
+      url: "/api/generation/user/results/browser-result/content",
+    },
+  );
+  const edge = createEdge(result.id, generator.id);
+  const scene = sceneFromFlow([result, generator], [edge], { x: 0, y: 0, zoom: 1 });
+  const restored = flowFromScene(JSON.parse(JSON.stringify(scene)));
+  const upstream = getUpstreamImage(generator.id, restored.nodes, restored.edges);
+
+  assert.equal(upstream?.data.resultId, "browser-result");
+  assert.equal(buildTaskRequest("c1", generator.data, upstream).mode, "image_to_image");
+  const withUpload = { ...generator.data, referenceMediaId: "uploaded-result" };
+  assert.equal(buildTaskRequest("c1", withUpload, upstream).referenceMediaId, "uploaded-result");
 });
 
 test("构造画布生成请求", () => {
