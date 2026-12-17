@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { Check, Frame, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useId, useState, type FormEvent } from "react";
+import { Fragment, useId, useState, type FormEvent } from "react";
 import { canvasBoardsApi } from "@/api/canvas/boards";
 import { Sheet } from "@/components/ui/sheet";
 import { translateApiError } from "@/i18n/api-error";
@@ -221,13 +221,16 @@ function BoardCard(props: BoardCardProps) {
   const format = useFormatter();
 
   const formId = useId();
+  const title = editTitle.trim();
+  const hasTitleChanged = title !== board.title;
   const cover = getCover(board);
   const nodes = t("nodes", { count: board.nodeCount });
   const time = format.dateTime(parseJavaDateTime(board.updateTime), "datetime");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    await onRename(board.id, editTitle.trim());
+    if (isBusy || !hasTitleChanged) return;
+    await onRename(board.id, title);
   }
 
   return (
@@ -270,15 +273,16 @@ function BoardCard(props: BoardCardProps) {
           <span className={styles.canvasList__metaPart}>{time}</span>
         </p>
         <div className={styles.canvasList__actions}>
+          {/* 分开挂载两组按钮，避免铅笔在同一次点击的默认行为中变成提交按钮。 */}
           {isEditing ? (
-            <>
+            <Fragment key="editing">
               <button
                 type="submit"
                 form={formId}
                 aria-label={t("saveName")}
                 title={t("saveName")}
                 className={styles.canvasList__iconButton}
-                disabled={isBusy}
+                disabled={isBusy || !hasTitleChanged}
               >
                 <Check size={15} />
               </button>
@@ -291,9 +295,9 @@ function BoardCard(props: BoardCardProps) {
               >
                 <X size={15} />
               </button>
-            </>
+            </Fragment>
           ) : (
-            <>
+            <Fragment key="viewing">
               <button
                 type="button"
                 aria-label={t("rename")}
@@ -314,7 +318,7 @@ function BoardCard(props: BoardCardProps) {
               >
                 <Trash2 size={15} />
               </button>
-            </>
+            </Fragment>
           )}
         </div>
       </div>
