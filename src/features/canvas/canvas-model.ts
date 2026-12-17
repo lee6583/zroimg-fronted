@@ -382,8 +382,9 @@ function toSceneNode(node: CanvasNode): CanvasSceneNode | null {
   const position = { x: node.position.x, y: node.position.y };
 
   if (node.type === "image") {
-    // 第一步：上传未完成的占位节点没有媒体 id，不进入场景。
-    if (!node.data.mediaAssetId) {
+    // 浏览器保存模式只在本机 IndexedDB 保存图片，需要在场景里保留结果 id 和原始地址。
+    const hasBrowserResult = Boolean(node.data.resultId && node.data.url);
+    if (!node.data.mediaAssetId && !hasBrowserResult) {
       return null;
     }
 
