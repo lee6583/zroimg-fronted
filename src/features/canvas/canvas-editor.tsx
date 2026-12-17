@@ -963,7 +963,7 @@ function CanvasWorkspace(props: CanvasWorkspaceProps) {
               </div>
             </Panel>
           ) : null}
-          {notice ? (
+          {notice && (!isMobile || !sheetNode) ? (
             <Panel position="bottom-center" className={styles.noticePanel}>
               <p className={styles.notice} role="status">
                 {notice}
@@ -980,6 +980,7 @@ function CanvasWorkspace(props: CanvasWorkspaceProps) {
       />
       <GeneratorSheet
         nodeId={isMobile && sheetNode ? sheetNode.id : null}
+        notice={notice}
         onClose={() => setSheetNodeId(null)}
       />
       {maskNode ? (
