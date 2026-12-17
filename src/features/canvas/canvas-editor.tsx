@@ -21,7 +21,12 @@ import { generationTasksApi } from "@/api/generation/tasks";
 import { fetchMediaPreviews, uploadMediaFile } from "@/api/media/uploads";
 import { useIsMobile } from "@/components/ui/sheet";
 import { translateApiError } from "@/i18n/api-error";
-import type { CanvasBoardDetail, CanvasConfig, SaveCanvasSceneRequest } from "@/types/canvas";
+import type {
+  CanvasBoardDetail,
+  CanvasConfig,
+  CanvasGeneratorData,
+  SaveCanvasSceneRequest,
+} from "@/types/canvas";
 import type { FavoriteCollection } from "@/types/favorites";
 import type { GenerationModel, GenerationTask, MediaAsset, MediaPreview } from "@/types/generation";
 import { ApiRequestError } from "@/utils/request";
@@ -503,7 +508,7 @@ function CanvasWorkspace(props: CanvasWorkspaceProps) {
       if (!hasRoom(1)) return;
 
       let options = resolveOptions(defaults, models, "image_to_image");
-      let extra = {};
+      let extra: Partial<CanvasGeneratorData> = { referenceMediaId: image.data.mediaAssetId };
       if (mask) {
         options = resolveOptions(defaults, models, "inpaint");
         extra = { referenceMediaId: image.data.mediaAssetId, maskMediaId: mask.id };
