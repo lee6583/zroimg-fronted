@@ -88,6 +88,7 @@ test("按蒙版和上游图片推导生成模式", () => {
   assert.equal(getMode(generator.data, null), "text_to_image");
   assert.equal(getMode(generator.data, uploading), "text_to_image");
   assert.equal(getMode(generator.data, image), "image_to_image");
+  assert.equal(getMode({ ...generator.data, referenceMediaId: "a1" }, null), "image_to_image");
   assert.equal(getMode({ ...generator.data, maskMediaId: "m" }, image), "inpaint");
 });
 
@@ -110,6 +111,11 @@ test("构造画布生成请求", () => {
   assert.equal(editRequest.mode, "image_to_image");
   assert.equal(editRequest.referenceMediaId, "a1");
   assert.equal(editRequest.maskMediaId, undefined);
+
+  const explicitReferenceData = { ...data, referenceMediaId: "a2" };
+  const explicitReferenceRequest = buildTaskRequest("c1", explicitReferenceData, null);
+  assert.equal(explicitReferenceRequest.mode, "image_to_image");
+  assert.equal(explicitReferenceRequest.referenceMediaId, "a2");
 
   const inpaintData = { ...data, referenceMediaId: "a9", maskMediaId: "mask" };
   const inpaintRequest = buildTaskRequest("c1", inpaintData, image);

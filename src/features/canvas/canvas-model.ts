@@ -160,7 +160,7 @@ export function getMode(data: CanvasGeneratorData, upstream: ImageNode | null): 
   if (data.maskMediaId) {
     return "inpaint";
   }
-  if (upstream?.data.mediaAssetId) {
+  if (data.referenceMediaId || upstream?.data.mediaAssetId) {
     return "image_to_image";
   }
 
