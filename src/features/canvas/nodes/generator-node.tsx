@@ -384,13 +384,14 @@ export function GeneratorForm(props: GeneratorFormProps) {
       options={modeModels.map((item) => ({ value: item.modelCode, label: item.modelName }))}
     />
   );
-  const ratioSelect = model ? (
-    <AppSelect
-      value={ratio}
-      onChange={(value) => update({ ratio: value })}
-      options={model.supportParams.ratios.map((item) => ({ value: item, label: item }))}
-    />
-  ) : null;
+  const ratioSelect =
+    model && mode !== "inpaint" ? (
+      <AppSelect
+        value={ratio}
+        onChange={(value) => update({ ratio: value })}
+        options={model.supportParams.ratios.map((item) => ({ value: item, label: item }))}
+      />
+    ) : null;
   const qualitySelect = model ? (
     <AppSelect
       value={quality}
@@ -448,11 +449,18 @@ export function GeneratorForm(props: GeneratorFormProps) {
               <span>{t("model")}</span>
               {modelSelect}
             </label>
-            <div className={styles.generatorSheet__row}>
-              <label className={styles.generatorSheet__field}>
-                <span>{t("ratio")}</span>
-                {ratioSelect}
-              </label>
+            <div
+              className={clsx(
+                styles.generatorSheet__row,
+                mode === "inpaint" && styles.generatorSheet__rowInpaint,
+              )}
+            >
+              {mode !== "inpaint" ? (
+                <label className={styles.generatorSheet__field}>
+                  <span>{t("ratio")}</span>
+                  {ratioSelect}
+                </label>
+              ) : null}
               <label className={styles.generatorSheet__field}>
                 <span>{t("resolution")}</span>
                 {qualitySelect}
@@ -466,7 +474,12 @@ export function GeneratorForm(props: GeneratorFormProps) {
         ) : (
           <div className={clsx("nodrag", styles.generatorNode__settings)}>
             {modelSelect}
-            <div className={styles.generatorNode__settingRow}>
+            <div
+              className={clsx(
+                styles.generatorNode__settingRow,
+                mode === "inpaint" && styles.generatorNode__settingRowInpaint,
+              )}
+            >
               {ratioSelect}
               {qualitySelect}
               {countSelect}

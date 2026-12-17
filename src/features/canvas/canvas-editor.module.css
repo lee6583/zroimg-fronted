@@ -457,6 +457,10 @@
   gap: 0.4rem;
 }
 
+.generatorNode__settingRowInpaint {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .generatorNode__error {
   color: var(--danger);
   font-size: 0.76rem;
@@ -598,6 +602,10 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
+}
+
+.generatorSheet__rowInpaint {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .generatorSheet__field {
