@@ -212,6 +212,25 @@ test("场景保存剔除运行时字段并可还原", () => {
   assert.deepEqual(empty.viewport, { x: 0, y: 0, zoom: 1 });
 });
 
+test("场景保存和恢复仅存于浏览器的生成结果", () => {
+  const browserResult = createImageNode(
+    { x: 840, y: 0 },
+    { resultId: "result-1", url: "https://cdn.example/result.png" },
+  );
+  const scene = sceneFromFlow([browserResult], [], { x: 0, y: 0, zoom: 1 });
+
+  assert.equal(scene.nodes.length, 1);
+  assert.equal(scene.nodes[0].type, "image");
+  if (scene.nodes[0].type !== "image") return;
+  assert.equal(scene.nodes[0].data.resultId, "result-1");
+  assert.equal(scene.nodes[0].data.url, "https://cdn.example/result.png");
+
+  const restored = flowFromScene(JSON.parse(JSON.stringify(scene)));
+  assert.equal(restored.nodes[0].type, "image");
+  if (restored.nodes[0].type !== "image") return;
+  assert.equal(restored.nodes[0].data.resultId, "result-1");
+});
+
 test("只轮询未落图的进行中任务", () => {
   const base = { x: 0, y: 0 };
   const waiting = createGeneratorNode(base, options, { taskNo: "t1", status: "processing" });
