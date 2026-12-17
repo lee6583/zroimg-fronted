@@ -21,7 +21,12 @@ type CanvasListProps = {
 type BoardCardProps = {
   board: CanvasBoard;
   isBusy: boolean;
+  isEditing: boolean;
+  editTitle: string;
   onRename: (id: string, title: string) => Promise<boolean>;
+  onEditTitleChange: (title: string) => void;
+  onStartEdit: (board: CanvasBoard) => void;
+  onCancelEdit: () => void;
   onDelete: (board: CanvasBoard) => void;
 };
 
@@ -57,6 +62,8 @@ export function CanvasList(props: CanvasListProps) {
   const [error, setError] = useState("");
   const [isCreating, setCreating] = useState(false);
   const [busyId, setBusyId] = useState("");
+  const [editingId, setEditingId] = useState("");
+  const [editTitle, setEditTitle] = useState("");
   const [deleteCandidate, setDeleteCandidate] = useState<CanvasBoard | null>(null);
 
   if (!config.enabled) {
@@ -91,6 +98,7 @@ export function CanvasList(props: CanvasListProps) {
     try {
       const updated = await canvasBoardsApi.rename(id, { title });
       setBoards((current) => current.map((item) => (item.id === id ? updated : item)));
+      setEditingId("");
       return true;
     } catch (renameError) {
       setError(translateApiError(renameError, tError));
@@ -98,6 +106,17 @@ export function CanvasList(props: CanvasListProps) {
     } finally {
       setBusyId("");
     }
+  }
+
+  function startRename(board: CanvasBoard) {
+    setError("");
+    setEditingId(board.id);
+    setEditTitle(board.title);
+  }
+
+  function cancelRename() {
+    setEditingId("");
+    setEditTitle("");
   }
 
   async function remove(board: CanvasBoard) {
@@ -138,7 +157,12 @@ export function CanvasList(props: CanvasListProps) {
               key={board.id}
               board={board}
               isBusy={busyId === board.id}
+              isEditing={editingId === board.id}
+              editTitle={editTitle}
               onRename={rename}
+              onEditTitleChange={setEditTitle}
+              onStartEdit={startRename}
+              onCancelEdit={cancelRename}
               onDelete={setDeleteCandidate}
             />
           ))}
@@ -186,27 +210,24 @@ export function CanvasList(props: CanvasListProps) {
 function BoardCard(props: BoardCardProps) {
   const board = props.board;
   const isBusy = props.isBusy;
+  const isEditing = props.isEditing;
+  const editTitle = props.editTitle;
   const onRename = props.onRename;
+  const onEditTitleChange = props.onEditTitleChange;
+  const onStartEdit = props.onStartEdit;
+  const onCancelEdit = props.onCancelEdit;
   const onDelete = props.onDelete;
   const t = useTranslations("canvas.list");
   const format = useFormatter();
 
-  const [isEditing, setEditing] = useState(false);
-  const [title, setTitle] = useState(board.title);
   const formId = useId();
   const cover = getCover(board);
   const nodes = t("nodes", { count: board.nodeCount });
   const time = format.dateTime(parseJavaDateTime(board.updateTime), "datetime");
 
-  function startEdit() {
-    setTitle(board.title);
-    setEditing(true);
-  }
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const isSaved = await onRename(board.id, title.trim());
-    if (isSaved) setEditing(false);
+    await onRename(board.id, editTitle.trim());
   }
 
   return (
@@ -225,11 +246,11 @@ function BoardCard(props: BoardCardProps) {
           <form id={formId} className={styles.canvasList__renameForm} onSubmit={submit}>
             <input
               className={styles.canvasList__input}
-              value={title}
+              value={editTitle}
               maxLength={60}
               autoFocus
               aria-label={t("nameLabel")}
-              onChange={(event) => setTitle(event.target.value)}
+              onChange={(event) => onEditTitleChange(event.target.value)}
             />
           </form>
         ) : (
@@ -266,7 +287,7 @@ function BoardCard(props: BoardCardProps) {
                 aria-label={t("cancel")}
                 title={t("cancel")}
                 className={styles.canvasList__iconButton}
-                onClick={() => setEditing(false)}
+                onClick={onCancelEdit}
               >
                 <X size={15} />
               </button>
@@ -279,7 +300,7 @@ function BoardCard(props: BoardCardProps) {
                 title={t("rename")}
                 className={styles.canvasList__iconButton}
                 disabled={isBusy}
-                onClick={startEdit}
+                onClick={() => onStartEdit(board)}
               >
                 <Pencil size={15} />
               </button>
