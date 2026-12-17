@@ -9,6 +9,7 @@ import styles from "./canvas-editor.module.css";
 
 type GeneratorSheetProps = {
   nodeId: string | null;
+  notice: string;
   onClose: () => void;
 };
 
@@ -46,6 +47,11 @@ export function GeneratorSheet(props: GeneratorSheetProps) {
       {node ? (
         <div className={styles.generatorSheet}>
           <GeneratorForm id={node.id} data={node.data} variant="sheet" />
+          {props.notice ? (
+            <p className={styles.generatorNode__error} role="status">
+              {props.notice}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </Sheet>

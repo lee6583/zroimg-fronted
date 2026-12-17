@@ -197,6 +197,7 @@
       "promptRequired": "Enter a prompt",
       "maxPending": "{count, plural, one {Each canvas can run up to # generation task at a time} other {Each canvas can run up to # generation tasks at a time}}",
       "referenceNotReady": "Reference image isn't ready",
+      "referenceUnavailable": "Couldn't read the reference image. Upload the original and try again.",
       "fileType": "Only PNG, JPEG, and WebP images are supported",
       "fileSize": "Each image must be 20 MB or smaller"
     },

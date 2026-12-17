@@ -8,7 +8,7 @@ export function useBrowserResultUrl(id: string | null, url: string, enabled: boo
 
   useEffect(() => {
     const resultId = id;
-    if (!enabled || !resultId || !url) return;
+    if (!enabled || !resultId) return;
     const validId = resultId;
 
     let cancelled = false;
@@ -17,7 +17,7 @@ export function useBrowserResultUrl(id: string | null, url: string, enabled: boo
     async function load() {
       try {
         let stored = await readBrowserResult(validId);
-        if (!stored) {
+        if (!stored && url) {
           await saveBrowserResult({ id: validId, url, fileName: `zroimg-${validId}` });
           stored = await readBrowserResult(validId);
         }
