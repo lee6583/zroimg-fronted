@@ -74,6 +74,12 @@ function getModel(models: VideoModel[], modelCode: string) {
 }
 
 /** 图生视频最多参考图数量；旧接口不返回时按 1 张。 */
+function videoModelLabel(model: VideoModel) {
+  return model.provider === "rose"
+    ? model.modelName.replace(/^Rose\s*·\s*/i, "") || model.modelCode
+    : model.modelName;
+}
+
 function getMaxReferences(model: VideoModel | null) {
   const value = model?.supportParams.maxReferenceImages;
   if (value === undefined || value === null) {
@@ -514,14 +520,13 @@ export function VideoSettings(props: VideoSettingsProps) {
   }
 
   const modelGroup = (
-    <SettingGroup title={t("settings.model")}>
+    <SettingGroup title={t("settings.model")} hint={model?.remark?.trim()}>
       <AppSelect
         value={form.model}
         onChange={selectModel}
         options={props.models.map((item) => ({
           value: item.modelCode,
-          label: item.modelName,
-          description: item.remark ?? undefined,
+          label: videoModelLabel(item),
         }))}
       />
     </SettingGroup>
@@ -764,7 +769,7 @@ export function VideoSettings(props: VideoSettingsProps) {
 
   if (isMobile) {
     const summary = [
-      model?.modelName,
+      model ? videoModelLabel(model) : "",
       form.mode === "image_to_video" ? text.modeLabel(form.mode) : hasAv ? t("rose.mediaMode") : "",
       form.ratio,
       form.resolution ? text.resolutionLabel(form.resolution) : "",
