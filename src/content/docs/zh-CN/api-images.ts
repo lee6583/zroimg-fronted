@@ -11,6 +11,7 @@ export const apiImages: DocsPageContent = {
 POST /open/v1/images/generations
 ~~~
 提交成功返回 \`202 Accepted\` 和一个任务对象。任务在后台运行，用 [任务接口](/docs/api/tasks) 查询结果。提交时会立即从余额扣费，任务失败自动退还。通过 API 创建的图片任务会归入网页端的「Open API」对话，在网页上也能看到。
+将示例中的 \`YOUR_IMAGE_MODEL_ID\` 替换为 [模型列表](/docs/api/models) 返回的 \`id\`（通常以 \`gm_\` 开头）。画质、比例和数量也要与所选模型匹配。
 ::: example imagesSubmit
 ## 请求头 {#headers}
 | 请求头 | 必填 | 说明 |
@@ -22,7 +23,7 @@ POST /open/v1/images/generations
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | \`model\` | string | 是 | 模型 ID，来自 [模型列表](/docs/api/models) 中 \`type\` 为 \`image\` 的模型 |
-| \`prompt\` | string | 是 | 提示词（不限制长度，受上游模型自身限制） |
+| \`prompt\` | string | 是 | 提示词，最多 200,000 个字符；模型可能有更低上限 |
 | \`mode\` | string | 否 | \`text_to_image\`、\`image_to_image\` 或 \`inpaint\`；省略时自动推断：有 \`mask_url\` 为 \`inpaint\`，有 \`image_urls\` 为 \`image_to_image\`，否则为 \`text_to_image\` |
 | \`ratio\` | string | 否 | 画面比例，必须是模型 \`ratios\` 中的值，例如 \`1:1\`、\`16:9\` |
 | \`quality\` | string | 否 | 画质，必须是模型 \`qualities\` 中的值 |
@@ -37,7 +38,7 @@ POST /open/v1/images/generations
   "id": "GT2026102716412174278429",
   "object": "generation.task",
   "status": "pending",
-  "model": "gpt-image-2",
+  "model": "gm_example_image",
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",

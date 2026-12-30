@@ -8,6 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 import { requestJava } from "@/server/java-api";
 import { getRegisterConfig } from "@/server/register-config";
 import type { CreditPackage } from "@/types/orders";
+import { ModelPricing } from "./model-pricing";
 import styles from "./pricing.module.css";
 
 export const dynamic = "force-dynamic";
@@ -143,6 +144,7 @@ export default async function PricingPage() {
                 );
               })}
             </div>
+            <ModelPricing />
           </div>
         </section>
       </main>

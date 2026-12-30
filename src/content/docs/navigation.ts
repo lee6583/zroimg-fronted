@@ -20,7 +20,7 @@ export const docsSections: DocsSection[] = [
 export const docsSlugs: DocsSlug[] = docsSections.flatMap((section) => section.slugs);
 
 // 内置文档最近一次实质更新的日期，sitemap 使用；改文档内容时同步修改。
-export const docsLastModified = "2026-10-27";
+export const docsLastModified = "2026-12-30";
 
 export function isDocsSlug(value: string): value is DocsSlug {
   const slugs: readonly string[] = docsSlugs;

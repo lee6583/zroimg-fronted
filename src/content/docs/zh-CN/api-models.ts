@@ -13,12 +13,13 @@ GET /open/v1/models
 返回当前可以调用的全部模型。模型、参数和价格会随平台配置调整，**请在程序中读取这个接口来决定可用参数**，不要写死。
 ::: example listModels
 ## 响应 {#response}
+以下是结构示例；实际模型 ID、参数和价格以接口当前返回值为准。
 ~~~json
 {
   "object": "list",
   "data": [
     {
-      "id": "gpt-image-2",
+      "id": "gm_example_image",
       "object": "model",
       "name": "GPT Image 2",
       "type": "image",
@@ -65,7 +66,7 @@ GET /open/v1/models
 ## 模型对象 {#model-object}
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| \`id\` | string | 模型 ID（与网页端相同），提交任务时作为 \`model\` 参数 |
+| \`id\` | string | 站内模型 ID（通常以 \`gm_\` 开头）。提交时使用这个值，而不是展示名称或上游型号。 |
 | \`object\` | string | 固定为 \`model\` |
 | \`name\` | string | 展示名称 |
 | \`type\` | string | \`image\` 或 \`video\` |
@@ -94,6 +95,7 @@ GET /open/v1/models
 - \`second\`：每秒单价 × 视频时长 \`duration\`。
 - \`request\`：每条视频固定收费。
 按 \`price_cent\` 计价，单位人民币分。图生视频可能另按每张参考图收取 \`reference_image_price_cent\`。兼容字段 \`points\` 和 \`reference_image_points\` 与对应金额数值相同。
+如果视频价格条目返回 \`unit_price_milli_yuan\`，优先使用它：单位为千分之一人民币元。按该单价乘以输出秒数，再四舍五入到人民币分。例如 75 × 3 秒为 ¥0.225，实扣 ¥0.23。兼容用的 \`price_cent\` 和 \`points\` 仍为整数分。
 最终扣费金额以提交接口返回的 \`cost_cent\` 为准，规则与网页端一致，见 [余额与计费](/docs/billing#pricing-units)。
 `,
 };

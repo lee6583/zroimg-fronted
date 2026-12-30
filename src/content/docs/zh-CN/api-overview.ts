@@ -8,7 +8,7 @@ export const apiOverview: DocsPageContent = {
     "ZroImg 开放 API 入门：Base URL、API 密钥认证、异步任务模型、幂等提交、速率限制与错误格式，附完整的 Python 和 JavaScript 轮询示例。",
   body: `
 ## 简介 {#introduction}
-ZroImg 开放 API 让你在自己的程序中调用平台上的图片和视频生成模型。API 采用 REST 风格，请求和响应都是 JSON，消耗的是你账户中的积分，规则与网页端一致（见 [余额与计费](/docs/billing)）。
+ZroImg 开放 API 让你在自己的程序中调用平台上的图片和视频生成模型。API 采用 REST 风格，请求和响应都是 JSON，使用的是你账户的人民币余额，规则与网页端一致（见 [余额与计费](/docs/billing)）。
 ## Base URL {#base-url}
 所有接口都以下面的地址为前缀：
 ~~~text
@@ -53,7 +53,7 @@ Authorization: Bearer zk-xxxxxxxxxxxxxxxxxxxxxxxx
 ~~~http
 Idempotency-Key: 6f1c2a9e-3d4b-4c8e-9a51-2b7d0e8f1a33
 ~~~
-- 24 小时内用同一个 API 密钥、相同的 \`Idempotency-Key\` 重复提交，会直接返回第一次创建的任务（仍是 \`202\`，响应头带 \`Idempotent-Replayed: true\`），不会重复扣费。
+- 24 小时内在同一账户下用相同的 \`Idempotency-Key\` 重复提交，会直接返回第一次创建的任务（仍是 \`202\`，响应头带 \`Idempotent-Replayed: true\`），不会重复扣费。
 - 第一次请求还在处理中时重复提交，返回 \`409 idempotency_conflict\`，稍等后用同一个值重试即可。
 - 第一次请求失败（没有创建任务、没有扣费）时，可以用同一个值重新提交。
 - 每个新任务都应该使用新的 \`Idempotency-Key\`（最长 128 个字符）；只有「重试同一次提交」时才复用。
@@ -80,7 +80,7 @@ Idempotency-Key: 6f1c2a9e-3d4b-4c8e-9a51-2b7d0e8f1a33
 ## 时间格式 {#timestamps}
 开放 API 响应中的时间字段（\`created_at\`、\`finished_at\`、\`expires_at\`）都是 Unix 时间戳，单位为秒。
 ## 完整示例 {#end-to-end}
-下面的程序提交一个图片生成任务，轮询直到完成，下载全部结果并打印剩余余额。它处理了 \`429\` 重试和失败任务，可以直接作为接入的起点。把 \`API_KEY\` 替换为你的密钥即可运行。
+下面的程序先从模型列表选择可用的文生图模型，再提交任务，轮询直到完成，下载全部结果并打印剩余余额。它处理了 \`429\` 重试和失败任务，可以直接作为接入的起点。把 \`API_KEY\` 替换为你的密钥即可运行。
 ::: example endToEnd
 `,
 };

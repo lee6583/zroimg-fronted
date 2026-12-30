@@ -53,7 +53,7 @@ Retrying a submit request after a network timeout may create two tasks and charg
 ~~~http
 Idempotency-Key: 6f1c2a9e-3d4b-4c8e-9a51-2b7d0e8f1a33
 ~~~
-- Resubmitting with the same API key and the same \`Idempotency-Key\` within 24 hours returns the task created the first time (still \`202\`, with the response header \`Idempotent-Replayed: true\`), with no duplicate charge.
+- Resubmitting under the same account with the same \`Idempotency-Key\` within 24 hours returns the task created the first time (still \`202\`, with the response header \`Idempotent-Replayed: true\`), with no duplicate charge.
 - If you resubmit while the first request is still being processed, the API returns \`409 idempotency_conflict\`; wait a moment and retry with the same value.
 - If the first request failed (no task was created and nothing was charged), you can resubmit with the same value.
 - Every new task should use a new \`Idempotency-Key\` (up to 128 characters); reuse a key only when retrying the same submission.
@@ -80,7 +80,7 @@ Use \`code\` to determine the error type; \`message\` is for display and trouble
 ## Timestamps {#timestamps}
 Time fields in open API responses (\`created_at\`, \`finished_at\`, \`expires_at\`) are all Unix timestamps in seconds.
 ## End-to-end example {#end-to-end}
-The program below submits an image generation task, polls until it completes, downloads all results and prints the remaining balance. It handles \`429\` retries and failed tasks, so you can use it directly as a starting point for your integration. Replace \`API_KEY\` with your key to run it.
+The program below picks an available text-to-image model from the model list, submits a task, polls until it completes, downloads all results and prints the remaining balance. It handles \`429\` retries and failed tasks, so you can use it directly as a starting point for your integration. Replace \`API_KEY\` with your key to run it.
 ::: example endToEnd
 `,
 };
