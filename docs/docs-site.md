@@ -33,6 +33,7 @@ src/content/docs/
 - 新增页面：在 `types.ts` 的 `DocsSlug` 和 `navigation.ts` 中登记，三种语言各加一个模块，更新 `docsLastModified`。sitemap 自动包含所有 slug。
 - 页面标题、描述直接写在内容模块里（不是 `messages/*.json`），用于 `<title>`、meta description、页首导语、首页卡片。框架文案（侧边栏分组名、目录、上一页/下一页、复制按钮）在 `messages/<locale>/docs.json`。
 - 开放 API 的 Base URL 来自 `src/lib/open-api.ts` 的 `openApiBaseUrl`（`NEXT_PUBLIC_OPEN_API_BASE_URL`，默认 `https://api.zroimg.com`）；正文里用 `${openApiBaseUrl}` 插值。示例密钥统一用 `placeholderApiKey`（`zk-xxxx…`）。
+- 提交示例使用 `GET /open/v1/models` 返回的 `id`，不能把展示名或上游型号写成 `model`；网页创作区独有的参数不写进开放 API 请求示例。
 
 ## 3. Markdown 语法
 
