@@ -36,7 +36,7 @@
     "referenceTrimmed": "Эта модель принимает до {max, number} референсов. Последние {removed, number} удалены.",
     "referenceLimit": "Можно загрузить до {max, number} референсов. Лишние файлы пропущены.",
     "resolutionAuto": "Авто",
-    "priceDetail": "≈ {total, number, currency} · {billing, select, request {{unit, number, currency} за видео} other {{unit, number, currency}/с × {seconds, number} с}}{refs, plural, =0 {} other { + референсы: # × {refPoints, number, currency}}}",
+    "priceDetail": "≈ {total, number, currency} · {billing, select, request {{unit, number, currencyRate} за видео} other {{unit, number, currencyRate}/с × {seconds, number} с}}{refs, plural, =0 {} other { + референсы: # × {refPoints, number, currency}}}",
     "fileTooLarge": "Файл «{name}» больше {max} МБ и не был загружен",
     "fileTypeInvalid": "Файл «{name}» не поддерживается. Используйте PNG, JPEG или WebP",
     "uploadFailed": "Не удалось загрузить «{name}»: {reason}",

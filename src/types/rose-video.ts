@@ -25,6 +25,7 @@ export type RoseVideoCapabilities = {
   maxMediaMs: number;
   audioRequiresImage: boolean;
   videoSurchargeCents: number;
+  unitPriceMilliYuan?: number | null;
   chargeReferenceSeconds: boolean;
   framePromptLimit: number;
 };

@@ -36,7 +36,7 @@
     "referenceTrimmed": "新模型最多支持 {max, number} 张参考图，已移除最后 {removed, number} 张",
     "referenceLimit": "最多上传 {max, number} 张参考图，超出的图片未上传",
     "resolutionAuto": "自动",
-    "priceDetail": "预计 {total, number, currency} · {billing, select, request {每条 {unit, number, currency}} other {{unit, number, currency}/秒 × {seconds, number} 秒}}{refs, plural, =0 {} other { + 参考图 # 张 × {refPoints, number, currency}}}",
+    "priceDetail": "预计 {total, number, currency} · {billing, select, request {每条 {unit, number, currencyRate}} other {{unit, number, currencyRate}/秒 × {seconds, number} 秒}}{refs, plural, =0 {} other { + 参考图 # 张 × {refPoints, number, currency}}}",
     "fileTooLarge": "「{name}」超过 {max} MB，未上传",
     "fileTypeInvalid": "「{name}」格式不支持，仅支持 PNG、JPEG、WebP",
     "uploadFailed": "「{name}」上传失败：{reason}",
