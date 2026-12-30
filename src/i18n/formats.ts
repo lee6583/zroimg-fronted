@@ -28,6 +28,7 @@ export const formats = {
     count: { maximumFractionDigits: 0 },
     // 订单金额：人民币
     currency: { style: "currency", currency: "CNY" },
+    currencyRate: { style: "currency", currency: "CNY", maximumFractionDigits: 3 },
     percent: { style: "percent", maximumFractionDigits: 0 },
   },
 } satisfies Formats;

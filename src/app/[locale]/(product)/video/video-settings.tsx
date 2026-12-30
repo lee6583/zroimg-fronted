@@ -571,7 +571,10 @@ export function VideoSettings(props: VideoSettingsProps) {
     priceText = t("settings.priceDetail", {
       total: centsToYuan(estimate.requiredPoints),
       billing: estimate.billingUnit === "request" ? "request" : "second",
-      unit: centsToYuan(estimate.unitPoints),
+      unit:
+        estimate.unitPriceMilliYuan == null
+          ? centsToYuan(estimate.unitPoints)
+          : estimate.unitPriceMilliYuan / 1000,
       seconds: estimate.durationSeconds ?? form.duration ?? 0,
       refs: estimate.referencePoints ? (estimate.referenceCount ?? 0) : 0,
       refPoints: centsToYuan(estimate.unitReferencePoints ?? 0),

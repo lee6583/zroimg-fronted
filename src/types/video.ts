@@ -55,6 +55,7 @@ type VideoPriceEstimate = {
   modelCode: string;
   priceVersion: string;
   unitPoints: number;
+  unitPriceMilliYuan?: number | null;
   billingUnit: string;
   referencePoints: number | null;
   referenceVideoPoints?: number | null;
