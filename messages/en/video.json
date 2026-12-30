@@ -36,7 +36,7 @@
     "referenceTrimmed": "This model accepts up to {max, number} reference images. The last {removed, number} were removed.",
     "referenceLimit": "You can upload up to {max, number} reference images. Extra files were skipped.",
     "resolutionAuto": "Auto",
-    "priceDetail": "Est. {total, number} credits · {billing, select, request {{unit, number} per video} other {{unit, number}/s × {seconds, number}s}}{refs, plural, =0 {} other { + # references × {refPoints, number}}}",
+    "priceDetail": "Est. {total, number, currency} · {billing, select, request {{unit, number, currency} per video} other {{unit, number, currency}/s × {seconds, number}s}}{refs, plural, =0 {} other { + # references × {refPoints, number, currency}}}",
     "fileTooLarge": "\"{name}\" is larger than {max} MB and was not uploaded",
     "fileTypeInvalid": "\"{name}\" is not supported. Use PNG, JPEG, or WebP",
     "uploadFailed": "Failed to upload \"{name}\": {reason}",
@@ -47,7 +47,7 @@
     "promptRequired": "Enter a video prompt",
     "paramsIncomplete": "Video parameters aren't fully configured",
     "referenceRequired": "Image to video requires a reference image",
-    "insufficientPoints": "Not enough credits. You need {points, number} more.",
+    "insufficientPoints": "Insufficient balance. You need {points, number, currency} more.",
     "referenceMin": "This model needs at least {min, number} reference images"
   },
   "frame": {
@@ -85,7 +85,7 @@
     "duration": "Duration",
     "ratio": "Aspect ratio",
     "resolution": "Resolution",
-    "points": "Credits used",
+    "points": "Amount charged",
     "createdAt": "Created",
     "references": "{count, plural, one {# reference image} other {# reference images}}",
     "moreReferences": "+{count, number}"
@@ -103,5 +103,42 @@
     "retryIncomplete": "Task parameters are incomplete. Resubmit from video settings.",
     "download": "Download",
     "downloadLabel": "Download video"
+  },
+  "rose": {
+    "mediaMode": "Reference to video",
+    "minimumOutput": "This combination of references requires a video of at least 5 seconds",
+    "referenceMode": "Reference mode",
+    "frames": "Start and end frames",
+    "standard": "General references",
+    "first_frame": "Start frame",
+    "last_frame": "End frame (optional)",
+    "video": "Reference videos",
+    "audio": "Reference audio",
+    "options": "Optional settings",
+    "default": "Model default",
+    "enabled": "On",
+    "disabled": "Off",
+    "referencesCleared": "Previous references cleared",
+    "countLimit": "You can add {max, number} more files",
+    "invalidReference": "The file format or duration does not meet this model’s requirements",
+    "fileLimit": "Up to {count, number} files, {size, number} MB each",
+    "totalDuration": "; up to {seconds, number} seconds total",
+    "videoSurcharge": " · Includes ¥{price, number} for reference video",
+    "fields": {
+      "generate_audio": "Generate audio",
+      "watermark": "Watermark",
+      "interpolate": "Frame interpolation",
+      "face_privacy": "Face privacy",
+      "face_split": "Face separation",
+      "seed": "Seed",
+      "fps": "Frame rate",
+      "width": "Width",
+      "height": "Height",
+      "sampler_steps": "Sampling steps",
+      "prompt_extend": "Prompt expansion",
+      "negative_prompt": "Negative prompt",
+      "preset": "Preset",
+      "task_type": "Task type"
+    }
   }
 }

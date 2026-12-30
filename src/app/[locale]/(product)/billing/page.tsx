@@ -1,3 +1,4 @@
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { FileClock } from "lucide-react";
 import type { Metadata } from "next";
@@ -116,7 +117,7 @@ export default async function BillingPage(props: BillingPageProps) {
   }
 
   function formatAmount(order: RechargeOrder) {
-    return format.number(order.amountCent / 100, "currency");
+    return format.number(centsToYuan(order.amountCent), "currency");
   }
 
   function payChannelLabel(order: RechargeOrder) {
@@ -187,7 +188,7 @@ export default async function BillingPage(props: BillingPageProps) {
                   <td className={table.dataTable__num}>{formatAmount(order)}</td>
                   <td className={table.dataTable__num}>
                     <span className={styles.billing__credits}>
-                      {format.number(order.credits, "points")}
+                      {format.number(centsToYuan(order.credits), "currency")}
                     </span>
                   </td>
                   <td className={table.dataTable__muted}>{payChannelLabel(order)}</td>
@@ -221,7 +222,7 @@ export default async function BillingPage(props: BillingPageProps) {
               <div className={styles.billing__cardAmounts}>
                 <span className={styles.billing__cardAmount}>{formatAmount(order)}</span>
                 <span className={styles.billing__credits}>
-                  {t("list.pointsValue", { points: order.credits })}
+                  {t("list.pointsValue", { points: centsToYuan(order.credits) })}
                 </span>
               </div>
               <dl className={styles.billing__cardMeta}>

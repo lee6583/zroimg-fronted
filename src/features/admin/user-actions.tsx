@@ -1,5 +1,6 @@
 "use client";
 
+import { formatCny, parseYuanInput } from "@/utils/money";
 import clsx from "clsx";
 import { Ban, CircleCheck, Eye, EyeOff, Pencil, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -79,14 +80,14 @@ export function UserActions(props: UserActionsProps) {
 
     if (!hasAmount && !hasPassword) {
       setError(true);
-      setMessage("请输入调整积分或新密码");
+      setMessage("请输入目标余额或新密码");
       return;
     }
 
-    const targetPoints = Number(amount);
-    if (hasAmount && (!Number.isInteger(targetPoints) || targetPoints < 0)) {
+    const targetPoints = parseYuanInput(amount);
+    if (hasAmount && targetPoints === null) {
       setError(true);
-      setMessage("调整积分必须是非负整数");
+      setMessage("余额必须是非负金额，最多两位小数");
       return;
     }
     if (hasPassword && password.length < 8) {
@@ -99,7 +100,7 @@ export function UserActions(props: UserActionsProps) {
     setMessage("");
 
     try {
-      if (hasAmount && targetPoints !== user.totalPoints) {
+      if (targetPoints !== null && targetPoints !== user.totalPoints) {
         await adminUsersApi.adjustPoints(user.id, { amount: targetPoints - user.totalPoints });
       }
       if (hasPassword) {
@@ -228,9 +229,7 @@ export function UserActions(props: UserActionsProps) {
                 >
                   <X size={18} />
                 </button>
-                <span className={styles.userActions__balance}>
-                  {user.totalPoints.toLocaleString("zh-CN")} 积分
-                </span>
+                <span className={styles.userActions__balance}>{formatCny(user.totalPoints)}</span>
               </div>
             </header>
 
@@ -238,10 +237,13 @@ export function UserActions(props: UserActionsProps) {
               <div className={styles.userActions__body}>
                 <div className={styles.userActions__section}>
                   <label className={styles.userActions__singleControl}>
-                    <span>调整积分</span>
+                    <span>目标余额（元）</span>
                     <input
                       className="field"
                       type="number"
+                      inputMode="decimal"
+                      min={0}
+                      step="0.01"
                       value={amount}
                       onChange={(event) =>
                         setAmount(event.target.value.replace(/^(-?)0+(?=\d)/, "$1"))

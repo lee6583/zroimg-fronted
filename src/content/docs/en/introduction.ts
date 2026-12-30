@@ -35,7 +35,7 @@ The canvas is ideal for work that involves repeated comparison, combination and 
 - **Notes**: capture ideas and prompt snippets.
 Canvas content is saved automatically, so you can pick up where you left off next time.
 ### AI prompt polish {#prompt-polish}
-Click "AI polish" next to the prompt input, and the system expands your description into a complete prompt with details on subject, setting, lighting, composition, style and more. Polishing costs a small number of credits (as shown on the button), and credits are refunded automatically if polishing fails.
+Click "AI polish" next to the prompt input, and the system expands your description into a complete prompt with details on subject, setting, lighting, composition, style and more. Polishing costs a small number of credits (as shown on the button), and charges are refunded automatically if polishing fails.
 ### Public gallery and submissions {#gallery}
 You can submit your generated works to the public gallery. Submissions go through review first and are shown publicly only after an administrator approves them; rejected or withdrawn works can be resubmitted.
 ## Who it's for {#who}
@@ -44,7 +44,7 @@ You can submit your generated works to the public gallery. Submissions go throug
 - **Developers**: integrate image and video generation into your own products or automation workflows via the [open API](/docs/api/overview).
 ## Next steps {#next-steps}
 - Read the [Quickstart](/docs/quickstart) to complete your first generation in a few minutes.
-- Learn about [Credits and billing](/docs/billing) to understand how each generation is charged and when credits are refunded.
+- Learn about [Balance and billing](/docs/billing) to understand how each generation is charged and when charges are refunded.
 - Developers can go straight to the [API overview](/docs/api/overview).
 `,
 };

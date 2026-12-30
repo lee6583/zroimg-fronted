@@ -28,10 +28,10 @@ Optional parameters that are omitted use the model's \`defaults\`. Request heade
 > Whether a video includes audio is currently determined by the model; the API does not yet provide a toggle.
 ## Billing {#billing}
 A video model's \`pricing.unit\` may be:
-- \`second\`: billed per second; credits = credits per second × \`duration\`.
-- \`request\`: billed per request; a fixed number of credits per video.
-- Image-to-video may charge an extra \`reference_image_points\` per reference image.
-Credits are deducted immediately on submission according to \`cost_points\` and refunded automatically on failure. See [Credits and billing](/docs/billing) for details.
+- \`second\`: billed per second; cost = price per second × \`duration\`.
+- \`request\`: billed per request; a fixed number of price per video.
+- Image-to-video may charge an extra \`reference_image_price_cent\` per reference image.
+Charges are deducted immediately on submission according to \`cost_cent\` and refunded automatically on failure. See [Balance and billing](/docs/billing) for details.
 ## Results {#result}
 After the task succeeds, the \`data\` returned by \`GET /tasks/{id}\` contains results with \`type\` \`video\`:
 ~~~json

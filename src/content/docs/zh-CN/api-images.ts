@@ -4,13 +4,13 @@ export const apiImages: DocsPageContent = {
   navTitle: "图片生成",
   title: "图片生成 API",
   description:
-    "POST /open/v1/images/generations 提交文生图、参考图生图和局部重绘任务，返回异步任务对象和本次消耗的积分；支持 Idempotency-Key 防止重复扣费。",
+    "POST /open/v1/images/generations 提交文生图、参考图生图和局部重绘任务，返回异步任务对象和本次费用；支持 Idempotency-Key 防止重复扣费。",
   body: `
 ## 提交图片生成任务 {#create}
 ~~~http
 POST /open/v1/images/generations
 ~~~
-提交成功返回 \`202 Accepted\` 和一个任务对象。任务在后台运行，用 [任务接口](/docs/api/tasks) 查询结果。提交时会立即扣除积分，任务失败自动退还。通过 API 创建的图片任务会归入网页端的「Open API」对话，在网页上也能看到。
+提交成功返回 \`202 Accepted\` 和一个任务对象。任务在后台运行，用 [任务接口](/docs/api/tasks) 查询结果。提交时会立即从余额扣费，任务失败自动退还。通过 API 创建的图片任务会归入网页端的「Open API」对话，在网页上也能看到。
 ::: example imagesSubmit
 ## 请求头 {#headers}
 | 请求头 | 必填 | 说明 |
@@ -41,6 +41,8 @@ POST /open/v1/images/generations
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
+  "currency": "CNY",
+  "cost_cent": 15,
   "cost_points": 15,
   "created_at": 1793090482,
   "finished_at": null,
@@ -52,7 +54,9 @@ POST /open/v1/images/generations
 | 字段 | 说明 |
 | --- | --- |
 | \`id\` | 任务 ID，用于 \`GET /tasks/{id}\` |
-| \`cost_points\` | 本次扣除的积分 |
+| \`currency\` | 币种，固定为 \`CNY\` |
+| \`cost_cent\` | 本次扣费，单位人民币分 |
+| \`cost_points\` | 旧字段，数值与 \`cost_cent\` 相同 |
 | \`created_at\` | 创建时间，Unix 时间戳（秒） |
 使用相同 \`Idempotency-Key\` 重放时同样返回 \`202\` 和第一次创建的任务，响应头带 \`Idempotent-Replayed: true\`。
 ## 参考图生图与局部重绘 {#image-to-image}

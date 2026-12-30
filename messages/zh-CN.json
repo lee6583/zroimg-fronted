@@ -23,7 +23,7 @@
       "verification": "安全验证",
       "submit": "注册",
       "submitting": "注册中...",
-      "rewardTitle": "注册即送 {points, number} 积分",
+      "rewardTitle": "注册即送 {points, number, currency}",
       "rewardText": "首次注册自动到账，立即开始创作。",
       "closed": {
         "title": "暂未开放注册",
@@ -91,17 +91,17 @@
       "columns": {
         "orderNo": "订单号",
         "amount": "金额",
-        "points": "积分",
+        "points": "到账金额",
         "payChannel": "支付方式",
         "status": "状态",
         "createTime": "创建时间",
         "payTime": "支付时间",
         "actions": "操作"
       },
-      "pointsValue": "{points, number} 积分",
+      "pointsValue": "{points, number, currency}",
       "empty": {
         "title": "还没有订单",
-        "text": "购买积分后，订单记录和到账状态会显示在这里。",
+        "text": "充值后，订单记录和到账状态会显示在这里。",
         "action": "去充值"
       },
       "actions": {
@@ -130,16 +130,16 @@
         "amount": "支付金额",
         "rechargeAmount": "充值本金",
         "fee": "充值手续费",
-        "points": "到账积分",
+        "points": "到账金额",
         "payChannel": "支付方式",
         "status": "订单状态",
         "createTime": "创建时间",
         "expireTime": "过期时间"
       },
-      "pointsValue": "{points, number} 积分",
+      "pointsValue": "{points, number, currency}",
       "actions": {
         "viewOrders": "查看我的订单",
-        "buyAgain": "重新购买积分",
+        "buyAgain": "重新充值",
         "pay": "确认支付",
         "paying": "发起支付中",
         "cancel": "取消支付",
@@ -180,7 +180,7 @@
       "redo": "重做",
       "fitView": "适应视图",
       "reload": "重新加载",
-      "balance": "余额 {points, number} 积分",
+      "balance": "余额 {points, number, currency}",
       "status": {
         "saved": "已保存",
         "dirty": "未保存",
@@ -209,7 +209,7 @@
       "removeMask": "移除蒙版",
       "editMask": "编辑蒙版",
       "count": "{count, plural, other {# 张}}",
-      "price": "预计 {points, number} 积分 · 余额 {balance, number}",
+      "price": "预计 {points, number, currency} · 余额 {balance, number, currency}",
       "generate": "生成",
       "delete": "删除",
       "edit": "编辑",
@@ -280,9 +280,9 @@
   },
   "credits": {
     "meta": {
-      "title": "购买积分"
+      "title": "余额充值"
     },
-    "title": "购买积分",
+    "title": "余额充值",
     "overview": {
       "label": "订单与余额概况",
       "pendingOrders": "待支付订单",
@@ -298,10 +298,9 @@
       }
     },
     "packages": {
-      "title": "套餐购买",
+      "title": "充值套餐",
       "popular": "最受欢迎",
-      "points": "{points, number} 积分",
-      "payableWithFee": "含手续费，实付 {amount}",
+      "points": "到账 {points, number, currency}",
       "buy": "立即购买",
       "creating": "创建中",
       "unavailable": "暂不可购买"
@@ -310,26 +309,24 @@
       "name": "企业协作",
       "line": "为团队、品牌和长期项目准备更充足的创作额度。",
       "features": {
-        "points": "{points, number} 积分，适合团队协同创作",
         "materials": "覆盖批量物料、活动视觉与品牌素材",
         "members": "适合多成员长期稳定产出",
         "projects": "适合企业项目预研与正式投放"
       }
     },
     "custom": {
-      "title": "自定义购买",
+      "title": "自定义充值",
       "amountLabel": "自定义金额",
       "currencySymbol": "¥",
-      "placeholder": "输入购买金额",
-      "credits": "到账积分",
-      "fee": "手续费",
+      "placeholder": "输入充值金额",
+      "credits": "到账余额",
       "payable": "实付金额",
       "submit": "确认支付 {amount}",
       "submitShort": "立即支付",
       "creating": "创建中",
-      "summary": "实付 {amount} · {points, number} 积分",
+      "summary": "实付 {amount} · 到账 {points, number, currency}",
       "invalidAmount": "请输入 {min} - {max} 之间的金额",
-      "overMax": "单次购买金额不能超过 {max}"
+      "overMax": "单次充值金额不能超过 {max}"
     }
   },
   "dashboard": {
@@ -341,13 +338,13 @@
       "generated": "生成总数",
       "monthlyGenerated": "本月生成",
       "favorites": "收藏总数",
-      "balance": "剩余积分"
+      "balance": "当前余额"
     },
     "quickActions": {
       "label": "快捷入口",
       "generate": "图片生成",
       "video": "视频创作",
-      "credits": "购买积分",
+      "credits": "余额充值",
       "orders": "我的订单"
     },
     "recent": {
@@ -357,10 +354,10 @@
     "checkIn": {
       "title": "每日签到",
       "streak": "连续 {days, number} 天",
-      "reward": "+{points, number} 积分",
+      "reward": "+{points, number, currency}",
       "weekLabel": "本周签到",
       "weekDays": "本周 {days, number} 天",
-      "dailyPoints": "每日 +{points, number} 积分",
+      "dailyPoints": "每日 +{points, number, currency}",
       "actions": {
         "claim": "立即签到",
         "claimed": "今日已签到",
@@ -378,7 +375,7 @@
       "navTitle": "文档首页",
       "eyebrow": "ZroImg 文档",
       "title": "ZroImg 产品文档",
-      "description": "了解 ZroImg 的图片与视频生成、无限画布和积分规则，并通过开放 API 把生成能力接入你自己的应用。"
+      "description": "了解 ZroImg 的图片与视频生成、无限画布和余额计费规则，并通过开放 API 把生成能力接入你自己的应用。"
     },
     "sections": {
       "guide": "使用指南",
@@ -386,7 +383,7 @@
       "endpoints": "API 接口"
     },
     "sectionDescriptions": {
-      "guide": "第一次使用 ZroImg？从平台介绍和快速上手开始，再了解积分如何计费。",
+      "guide": "第一次使用 ZroImg？从平台介绍和快速上手开始，再了解费用如何计算。",
       "api": "开始调用前先了解认证、异步任务模型、幂等、限流和错误码。",
       "endpoints": "每个接口的参数、响应和可直接运行的 cURL、Python、JavaScript 示例。"
     },
@@ -438,7 +435,7 @@
       "emailAlreadyRegistered": "该邮箱已注册",
       "verificationCodeInvalid": "验证码错误或已过期",
       "sliderVerificationFailed": "安全验证未通过，请重新验证",
-      "pointsInsufficient": "积分不足，请先充值",
+      "pointsInsufficient": "余额不足，请先充值",
       "fileTooLarge": "文件大小超过限制",
       "unsupportedFileType": "不支持的文件类型"
     },
@@ -623,22 +620,22 @@
     },
     "settings": {
       "title": "生图设置",
-      "summary": "{ratio} · 预计 {points, number} 积分",
+      "summary": "{ratio} · 预计 {points, number, currency}",
       "compactSummary": "{model} · {ratio} · {quality} · {count, plural, other {# 张}}",
       "mode": "模式",
       "model": "模型",
       "ratio": "比例",
       "resolution": "分辨率",
       "count": "生成数量",
-      "estimating": "正在计算积分",
-      "estimate": "预计消耗 {points, number} 积分",
+      "estimating": "正在计算费用",
+      "estimate": "预计消耗 {points, number, currency}",
       "done": "完成"
     },
     "composer": {
       "placeholder": "描述你想要的图片...",
       "placeholderEdit": "描述你想让参考图发生什么变化...",
-      "cost": "预计 {points, number} 积分",
-      "insufficient": "积分不足",
+      "cost": "预计 {points, number, currency}",
+      "insufficient": "余额不足",
       "referenceName": "参考图 {id}",
       "removeReference": "移除参考图",
       "upload": "上传参考图",
@@ -660,7 +657,7 @@
         "city": "未来城市的日落景色",
         "sakura": "水彩风格的樱花园"
       },
-      "detail": "{quality} · {ratio} · {count, plural, other {# 张}} · {points, number} 积分",
+      "detail": "{quality} · {ratio} · {count, plural, other {# 张}} · {points, number, currency}",
       "meta": "{status} · {detail}",
       "waiting": "正在生成画面",
       "retrying": "上次请求未成功，正在自动重试",
@@ -774,8 +771,8 @@
           "text": "适合头像、封面、海报、商品图和社媒配图，让作品能直接进入使用场景。"
         },
         "credits": {
-          "title": "灵活积分",
-          "text": "按需购买积分，用多少生成多少；适合轻量尝试，也适合持续创作。"
+          "title": "按需充值",
+          "text": "按需充值，用多少生成多少；适合轻量尝试，也适合持续创作。"
         }
       }
     },
@@ -811,7 +808,7 @@
         "noDrawing": "不需要会画画，也能把脑海里的构图讲清楚。",
         "explore": "从头像、商品图到海报封面，都能快速探索方向。",
         "history": "每一次生成都会留下记录，满意的图可以继续编辑。",
-        "credits": "积分按需购买，适合偶尔创作，也适合长期产出。"
+        "credits": "余额按需充值，适合偶尔创作，也适合长期产出。"
       }
     },
     "vision": {
@@ -824,7 +821,7 @@
       "product": "产品",
       "legal": "法律",
       "pricing": "定价",
-      "credits": "积分购买",
+      "credits": "余额充值",
       "contact": "联系我们",
       "terms": "服务条款",
       "privacy": "隐私政策",
@@ -853,11 +850,11 @@
   "metadata": {
     "site": {
       "title": "ZroImg - AI 图片生成平台",
-      "description": "ZroImg 是基于 gpt-image-2 的 AI 图片生成平台：对话式创作、多种风格、参考图再创作与高清输出，按需购买积分。"
+      "description": "ZroImg 是基于 gpt-image-2 的 AI 图片生成平台：对话式创作、多种风格、参考图再创作与高清输出，按需充值。"
     },
     "home": {
       "title": "ZroImg - 一念之间，万象生成",
-      "description": "输入一句描述，让 AI 创造独一无二的视觉作品。对话式创作、批量探索、参考图再创作，积分按需购买。"
+      "description": "输入一句描述，让 AI 创造独一无二的视觉作品。对话式创作、批量探索、参考图再创作，余额按需充值。"
     },
     "gallery": {
       "title": "作品画廊",
@@ -865,11 +862,11 @@
     },
     "pricing": {
       "title": "定价",
-      "description": "ZroImg 积分套餐与价格：注册即可免费体验，按需购买积分，无需订阅。"
+      "description": "ZroImg 充值套餐与价格：注册即可免费体验，按需充值，无需订阅。"
     },
     "docs": {
       "title": "文档",
-      "description": "ZroImg 产品文档：平台介绍、快速上手、积分与计费，以及图片与视频生成开放 API 的认证、接口、错误码和完整代码示例。"
+      "description": "ZroImg 产品文档：平台介绍、快速上手、余额与计费，以及图片与视频生成开放 API 的认证、接口、错误码和完整代码示例。"
     },
     "licenses": {
       "title": "开源许可",
@@ -942,7 +939,7 @@
         "history": "创作历史",
         "favorites": "收藏合集",
         "submissions": "我的投稿",
-        "credits": "积分购买",
+        "credits": "余额充值",
         "billing": "我的订单",
         "tickets": "意见反馈",
         "settings": "账户设置"
@@ -958,7 +955,7 @@
     },
     "me": {
       "title": "我的",
-      "points": "积分余额",
+      "points": "账户余额",
       "language": "语言",
       "darkMode": "深色模式"
     }
@@ -966,13 +963,13 @@
   "pricing": {
     "title": "选择适合你的创作方案",
     "popular": "最受欢迎",
-    "points": "{points, number} 积分",
+    "points": "到账 {points, number, currency}",
     "buy": "立即购买",
     "free": {
       "code": "Free",
       "name": "免费体验",
-      "credits": "免费注册，按需购买积分",
-      "creditsReward": "注册即送 {points, number} 积分",
+      "credits": "免费注册，按需充值",
+      "creditsReward": "注册即送 {points, number, currency}",
       "action": "注册体验",
       "features": {
         "start": "注册后即可开始体验",
@@ -1026,7 +1023,7 @@
     },
     "apiKeys": {
       "title": "API 密钥",
-      "intro": "使用 API 密钥在你自己的程序中调用 ZroImg 开放 API，消耗的是当前账户的积分。请妥善保管密钥，不要在网页或 App 中公开。<docs>查看 API 文档</docs>",
+      "intro": "使用 API 密钥在你自己的程序中调用 ZroImg 开放 API，消耗的是当前账户余额。请妥善保管密钥，不要在网页或 App 中公开。<docs>查看 API 文档</docs>",
       "loading": "正在加载 API 密钥…",
       "retry": "重试",
       "limit": "{max, plural, other {每个账户最多同时拥有 # 个有效密钥。请先吊销不再使用的密钥再创建新密钥。}}",
@@ -1146,7 +1143,7 @@
     },
     "type": {
       "bug": "问题反馈",
-      "billing": "订单与积分",
+      "billing": "订单与余额",
       "generation": "图片生成",
       "account": "账户问题",
       "suggestion": "功能建议",
@@ -1241,8 +1238,8 @@
       "label": "{name} 的头像"
     },
     "polish": {
-      "tooltip": "{points, plural, =0 {AI 润色} other {AI 润色 · 消耗 # 积分}}",
-      "tooltipWithReferences": "{points, plural, =0 {AI 润色 · 将参考已上传的图片} other {AI 润色 · 将参考已上传的图片 · 消耗 # 积分}}",
+      "tooltip": "{points, plural, =0 {AI 润色} other {AI 润色 · 消耗 {points, number, currency}}}",
+      "tooltipWithReferences": "{points, plural, =0 {AI 润色 · 将参考已上传的图片} other {AI 润色 · 将参考已上传的图片 · 消耗 {points, number, currency}}}",
       "polishing": "正在润色…",
       "empty": "请先输入提示词，再使用 AI 润色",
       "notConfigured": "AI 润色暂未开放"
@@ -1286,7 +1283,7 @@
       "referenceTrimmed": "新模型最多支持 {max, number} 张参考图，已移除最后 {removed, number} 张",
       "referenceLimit": "最多上传 {max, number} 张参考图，超出的图片未上传",
       "resolutionAuto": "自动",
-      "priceDetail": "预计 {total, number} 积分 · {billing, select, request {每条 {unit, number} 积分} other {{unit, number} 积分/秒 × {seconds, number} 秒}}{refs, plural, =0 {} other { + 参考图 # 张 × {refPoints, number}}}",
+      "priceDetail": "预计 {total, number, currency} · {billing, select, request {每条 {unit, number, currency}} other {{unit, number, currency}/秒 × {seconds, number} 秒}}{refs, plural, =0 {} other { + 参考图 # 张 × {refPoints, number, currency}}}",
       "fileTooLarge": "「{name}」超过 {max} MB，未上传",
       "fileTypeInvalid": "「{name}」格式不支持，仅支持 PNG、JPEG、WebP",
       "uploadFailed": "「{name}」上传失败：{reason}",
@@ -1297,7 +1294,7 @@
       "promptRequired": "请输入视频提示词",
       "paramsIncomplete": "视频参数尚未配置完整",
       "referenceRequired": "图生视频需要上传参考图片",
-      "insufficientPoints": "积分不足，还需要 {points, number} 积分",
+      "insufficientPoints": "余额不足，还差 {points, number, currency}",
       "referenceMin": "当前模型至少需要 {min, number} 张参考图"
     },
     "frame": {
@@ -1335,7 +1332,7 @@
       "duration": "时长",
       "ratio": "比例",
       "resolution": "分辨率",
-      "points": "消耗积分",
+      "points": "扣费金额",
       "createdAt": "创建时间",
       "references": "参考图 {count, number} 张",
       "moreReferences": "+{count, number}"
@@ -1353,6 +1350,43 @@
       "retryIncomplete": "任务参数不完整，请在视频设置中重新提交",
       "download": "下载",
       "downloadLabel": "下载视频"
+    },
+    "rose": {
+      "mediaMode": "参考素材生成",
+      "minimumOutput": "当前参考素材组合要求成片至少 5 秒",
+      "referenceMode": "参考方式",
+      "frames": "首尾帧",
+      "standard": "普通参考",
+      "first_frame": "首帧",
+      "last_frame": "尾帧（可选）",
+      "video": "参考视频",
+      "audio": "参考音频",
+      "options": "可选参数",
+      "default": "由模型决定",
+      "enabled": "开启",
+      "disabled": "关闭",
+      "referencesCleared": "已清空原参考素材",
+      "countLimit": "还可上传 {max, number} 份素材",
+      "invalidReference": "素材格式或时长不符合当前模型要求",
+      "fileLimit": "最多 {count, number} 份，每份不超过 {size, number} MB",
+      "totalDuration": "，累计不超过 {seconds, number} 秒",
+      "videoSurcharge": " · 含参考视频费用 ¥{price, number}",
+      "fields": {
+        "generate_audio": "生成音频",
+        "watermark": "水印",
+        "interpolate": "插帧",
+        "face_privacy": "人脸隐私",
+        "face_split": "人脸分离",
+        "seed": "随机种子",
+        "fps": "帧率",
+        "width": "宽度",
+        "height": "高度",
+        "sampler_steps": "采样步数",
+        "prompt_extend": "扩写提示词",
+        "negative_prompt": "负面提示词",
+        "preset": "预设",
+        "task_type": "任务类型"
+      }
     }
   }
 }

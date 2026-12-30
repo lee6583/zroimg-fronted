@@ -8,7 +8,7 @@ export const apiOverview: DocsPageContent = {
     "ZroImg 开放 API 入门：Base URL、API 密钥认证、异步任务模型、幂等提交、速率限制与错误格式，附完整的 Python 和 JavaScript 轮询示例。",
   body: `
 ## 简介 {#introduction}
-ZroImg 开放 API 让你在自己的程序中调用平台上的图片和视频生成模型。API 采用 REST 风格，请求和响应都是 JSON，消耗的是你账户中的积分，规则与网页端一致（见 [积分与计费](/docs/billing)）。
+ZroImg 开放 API 让你在自己的程序中调用平台上的图片和视频生成模型。API 采用 REST 风格，请求和响应都是 JSON，消耗的是你账户中的积分，规则与网页端一致（见 [余额与计费](/docs/billing)）。
 ## Base URL {#base-url}
 所有接口都以下面的地址为前缀：
 ~~~text
@@ -22,7 +22,7 @@ ${openApiBaseUrl}/open/v1
 | \`GET /tasks/{id}\` | [查询任务状态与结果](/docs/api/tasks) |
 | \`GET /tasks\` | [列出任务](/docs/api/tasks#list-tasks) |
 | \`POST /prompts/polish\` | [AI 润色提示词](/docs/api/polish) |
-| \`GET /balance\` | [查询积分余额](/docs/api/balance) |
+| \`GET /balance\` | [查询账户余额](/docs/api/balance) |
 ## 认证 {#authentication}
 API 使用 API 密钥认证。登录后在 [账户设置 → API 密钥](/settings#api-keys) 创建密钥，密钥以 \`zk-\` 开头，**只在创建时完整显示一次**，请立即保存（服务端只保存哈希，丢失后只能重新创建）。每个账户最多同时拥有 10 个有效密钥（未吊销且未过期），可以设置有效期，也可以随时吊销，吊销立即生效。
 每个请求都在 \`Authorization\` 请求头中携带密钥（也可以使用 \`X-API-Key: zk-...\` 请求头）：
@@ -33,23 +33,23 @@ Authorization: Bearer zk-xxxxxxxxxxxxxxxxxxxxxxxx
 用余额接口验证密钥是否可用：
 ::: example balance
 > [!WARNING]
-> API 密钥等同于你的账户积分，请只在服务端使用。不要把密钥写进网页、App 或公开的代码仓库；一旦泄露，请立即在账户设置中吊销并创建新的密钥。
+> API 密钥可以使用你的账户余额，请只在服务端使用。不要把密钥写进网页、App 或公开的代码仓库；一旦泄露，请立即在账户设置中吊销并创建新的密钥。
 ## 异步任务模型 {#async-tasks}
 图片和视频生成需要较长时间，所以 API 采用「提交 + 轮询」的异步模型：
-1. 调用 \`POST /images/generations\` 或 \`POST /videos/generations\` 提交任务。服务端校验参数并扣除积分后立即返回 \`202 Accepted\`，响应中包含任务 \`id\` 和本次消耗的 \`cost_points\`。
+1. 调用 \`POST /images/generations\` 或 \`POST /videos/generations\` 提交任务。服务端校验参数并从余额扣费后立即返回 \`202 Accepted\`，响应中包含任务 \`id\` 和本次消耗的 \`cost_cent\`。
 2. 每隔 3–5 秒调用 \`GET /tasks/{id}\` 查询任务状态。图片通常需要 30–90 秒，视频通常需要几分钟。
-3. 状态变为 \`succeeded\` 时，从 \`data\` 中读取结果地址并下载；变为 \`failed\` 时，从 \`error.message\` 读取原因，积分已自动退还。
+3. 状态变为 \`succeeded\` 时，从 \`data\` 中读取结果地址并下载；变为 \`failed\` 时，从 \`error.message\` 读取原因，费用已自动退回余额。
 任务状态：
 | 状态 | 含义 |
 | --- | --- |
 | \`pending\` | 已提交，排队中或等待自动重试 |
 | \`processing\` | 生成中，\`progress\` 可能包含进度 |
 | \`succeeded\` | 生成成功，\`data\` 中是结果 |
-| \`failed\` | 生成失败，\`error\` 中是原因；积分已自动退还 |
+| \`failed\` | 生成失败，\`error\` 中是原因；费用已自动退回余额 |
 > [!NOTE]
 > 结果地址是带签名的临时链接，无需认证即可下载，有效期约 24 小时（见 \`data[].expires_at\`）。需要长期保存请下载到自己的存储；链接过期后重新调用 \`GET /tasks/{id}\` 可以获得新的链接。暂不支持 Webhook 回调，请使用轮询。
 ## 幂等提交 {#idempotency}
-网络超时后重试提交接口，可能会创建两个任务并扣两次积分。为避免这种情况，提交时在请求头中带上 \`Idempotency-Key\`（建议使用 UUID）：
+网络超时后重试提交接口，可能会创建两个任务并扣费两次。为避免这种情况，提交时在请求头中带上 \`Idempotency-Key\`（建议使用 UUID）：
 ~~~http
 Idempotency-Key: 6f1c2a9e-3d4b-4c8e-9a51-2b7d0e8f1a33
 ~~~
@@ -71,7 +71,7 @@ Idempotency-Key: 6f1c2a9e-3d4b-4c8e-9a51-2b7d0e8f1a33
 {
   "error": {
     "code": "insufficient_points",
-    "message": "积分不足：本次需要 40 积分，当前余额 12",
+    "message": "余额不足：本次需要 ¥0.40，当前余额 ¥0.12",
     "type": "invalid_request_error"
   }
 }
@@ -80,7 +80,7 @@ Idempotency-Key: 6f1c2a9e-3d4b-4c8e-9a51-2b7d0e8f1a33
 ## 时间格式 {#timestamps}
 开放 API 响应中的时间字段（\`created_at\`、\`finished_at\`、\`expires_at\`）都是 Unix 时间戳，单位为秒。
 ## 完整示例 {#end-to-end}
-下面的程序提交一个图片生成任务，轮询直到完成，下载全部结果并打印剩余积分。它处理了 \`429\` 重试和失败任务，可以直接作为接入的起点。把 \`API_KEY\` 替换为你的密钥即可运行。
+下面的程序提交一个图片生成任务，轮询直到完成，下载全部结果并打印剩余余额。它处理了 \`429\` 重试和失败任务，可以直接作为接入的起点。把 \`API_KEY\` 替换为你的密钥即可运行。
 ::: example endToEnd
 `,
 };

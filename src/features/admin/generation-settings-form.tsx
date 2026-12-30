@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan, requireYuanInput } from "@/utils/money";
 import { RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -45,6 +46,7 @@ type PolishInput = {
   field: PolishField;
   label: string;
   suffix: string;
+  money?: boolean;
   min: number;
   max: number;
 };
@@ -62,8 +64,22 @@ const limitInputs: LimitInput[] = [
 ];
 
 const polishInputs: PolishInput[] = [
-  { field: "polishImagePoints", label: "图片润色消耗", suffix: "积分/次", min: 0, max: 1000 },
-  { field: "polishVideoPoints", label: "视频润色消耗", suffix: "积分/次", min: 0, max: 1000 },
+  {
+    field: "polishImagePoints",
+    label: "图片润色消耗",
+    suffix: "元/次",
+    min: 0,
+    max: 10,
+    money: true,
+  },
+  {
+    field: "polishVideoPoints",
+    label: "视频润色消耗",
+    suffix: "元/次",
+    min: 0,
+    max: 10,
+    money: true,
+  },
   { field: "polishImageMaxChars", label: "图片润色最大字数", suffix: "字", min: 50, max: 2000 },
   { field: "polishVideoMaxChars", label: "视频润色最大字数", suffix: "字", min: 50, max: 2000 },
 ];
@@ -79,8 +95,8 @@ function readForm(settings: GenerationSettingsConfig): FormState {
     isAutoRetry: settings.autoRetryEnabled ?? true,
     maxRetries: String(settings.maxRetries ?? 3),
     isReadTimeoutRetry: settings.retryOnImageReadTimeout ?? false,
-    polishImagePoints: String(settings.polishImagePoints ?? 1),
-    polishVideoPoints: String(settings.polishVideoPoints ?? 1),
+    polishImagePoints: String(centsToYuan(settings.polishImagePoints ?? 1)),
+    polishVideoPoints: String(centsToYuan(settings.polishVideoPoints ?? 1)),
     polishImageMaxChars: String(settings.polishImageMaxChars ?? 800),
     polishVideoMaxChars: String(settings.polishVideoMaxChars ?? 800),
     polishConnectionId: settings.polishConnectionId ?? "",
@@ -138,8 +154,8 @@ export function GenerationSettingsForm(props: GenerationSettingsFormProps) {
         autoRetryEnabled: form.isAutoRetry,
         maxRetries: Number(form.maxRetries),
         retryOnImageReadTimeout: form.isReadTimeoutRetry,
-        polishImagePoints: Number(form.polishImagePoints),
-        polishVideoPoints: Number(form.polishVideoPoints),
+        polishImagePoints: requireYuanInput(form.polishImagePoints, "图片润色价格"),
+        polishVideoPoints: requireYuanInput(form.polishVideoPoints, "视频润色价格"),
         polishImageMaxChars: Number(form.polishImageMaxChars),
         polishVideoMaxChars: Number(form.polishVideoMaxChars),
         polishConnectionId: form.polishConnectionId || null,
@@ -280,10 +296,10 @@ export function GenerationSettingsForm(props: GenerationSettingsFormProps) {
               <Affix suffix={input.suffix}>
                 <input
                   type="number"
-                  inputMode="numeric"
+                  inputMode={input.money ? "decimal" : "numeric"}
                   min={input.min}
                   max={input.max}
-                  step={1}
+                  step={input.money ? 0.01 : 1}
                   value={form[input.field]}
                   onChange={(event) => updateForm({ [input.field]: event.target.value })}
                 />

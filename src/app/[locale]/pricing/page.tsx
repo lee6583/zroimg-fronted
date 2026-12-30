@@ -1,3 +1,4 @@
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import type { Metadata } from "next";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -52,7 +53,7 @@ export default async function PricingPage() {
                   <p className={styles.pricing__price}>{format.number(0, "currency")}</p>
                   <p className={styles.pricing__credits}>
                     {rewardPoints > 0
-                      ? t("free.creditsReward", { points: rewardPoints })
+                      ? t("free.creditsReward", { points: centsToYuan(rewardPoints) })
                       : t("free.credits")}
                   </p>
                 </div>
@@ -100,7 +101,7 @@ export default async function PricingPage() {
                     </p>
                     <div className={styles.pricing__priceRow}>
                       <p className={styles.pricing__price}>
-                        {format.number(item.amountCent / 100, "currency")}
+                        {format.number(centsToYuan(item.amountCent), "currency")}
                       </p>
                       <p
                         className={clsx(
@@ -108,7 +109,7 @@ export default async function PricingPage() {
                           highlighted && styles.pricing__creditsHighlighted,
                         )}
                       >
-                        {t("points", { points: item.credits })}
+                        {t("points", { points: centsToYuan(item.amountCent) })}
                       </p>
                     </div>
                     <ul

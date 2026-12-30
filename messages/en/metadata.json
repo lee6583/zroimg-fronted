@@ -1,11 +1,11 @@
 {
   "site": {
     "title": "ZroImg - AI image generator",
-    "description": "ZroImg is an AI image generator powered by gpt-image-2: conversational creation, many styles, reference remixing and HD output with pay-as-you-go credits."
+    "description": "ZroImg is an AI image generator powered by gpt-image-2: conversational creation, many styles, reference remixing and HD output with pay-as-you-go billing."
   },
   "home": {
     "title": "ZroImg - One thought, endless images",
-    "description": "Describe it in a sentence and let AI create a one-of-a-kind visual. Conversational creation, batch exploration and reference remixing with pay-as-you-go credits."
+    "description": "Describe it in a sentence and let AI create a one-of-a-kind visual. Conversational creation, batch exploration and reference remixing with pay-as-you-go billing."
   },
   "gallery": {
     "title": "Gallery",
@@ -13,11 +13,11 @@
   },
   "pricing": {
     "title": "Pricing",
-    "description": "ZroImg credit packages and prices: try it free after signing up, buy credits as you need them, no subscription."
+    "description": "ZroImg top-up packages and prices: try it free after signing up, top up as needed, no subscription."
   },
   "docs": {
     "title": "Documentation",
-    "description": "ZroImg documentation: platform introduction, quickstart, credits and billing, plus the image and video generation API reference with authentication, errors and code examples."
+    "description": "ZroImg documentation: platform introduction, quickstart, balance and billing, plus the image and video generation API reference with authentication, errors and code examples."
   },
   "licenses": {
     "title": "Open source licenses",

@@ -1,3 +1,4 @@
+import { centsToYuan } from "@/utils/money";
 import { Bot, User } from "lucide-react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
@@ -103,7 +104,7 @@ function TaskMessage(props: TaskMessageProps) {
     quality,
     ratio: task.ratio ?? "",
     count: task.count,
-    points: task.requiredPoints,
+    points: centsToYuan(task.requiredPoints),
   });
   let waitText = t("waiting");
   if (isRetrying) {

@@ -1,11 +1,12 @@
 "use client";
 
+import { centsToYuan, parseYuanInput } from "@/utils/money";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { adminSettingsApi } from "@/api/admin/settings";
 import type { RegistrationSettingsConfig } from "@/types/admin";
 import { getErrorMessage } from "@/utils/error";
-import { parseRewardPointsInput, registerRewardPointsRange } from "@/utils/registration";
+import { registerRewardPointsRange } from "@/utils/registration";
 import { Affix, Field, FormCard, SwitchRow } from "./admin-form";
 import workspace from "./admin-workspace.module.css";
 
@@ -16,7 +17,7 @@ type RegistrationSettingsFormProps = {
 function readForm(settings: RegistrationSettingsConfig) {
   return {
     isEnabled: settings.registrationEnabled,
-    rewardPoints: String(settings.registerRewardPoints),
+    rewardPoints: String(centsToYuan(settings.registerRewardPoints)),
   };
 }
 
@@ -28,12 +29,12 @@ export function RegistrationSettingsForm(props: RegistrationSettingsFormProps) {
   const [message, setMessage] = useState("");
   const [isSaving, setSaving] = useState(false);
 
-  const rewardPoints = parseRewardPointsInput(form.rewardPoints);
+  const rewardPoints = parseYuanInput(form.rewardPoints);
 
   async function saveSettings() {
-    if (rewardPoints === null) {
+    if (rewardPoints === null || rewardPoints > registerRewardPointsRange.max) {
       setMessage(
-        `新用户初始积分必须是 ${registerRewardPointsRange.min} 到 ${registerRewardPointsRange.max} 之间的整数`,
+        `新用户奖励必须在 0 到 ${centsToYuan(registerRewardPointsRange.max)} 元之间，最多两位小数`,
       );
       return;
     }
@@ -75,16 +76,16 @@ export function RegistrationSettingsForm(props: RegistrationSettingsFormProps) {
 
       <div className={workspace.formGrid}>
         <Field
-          label="新用户初始积分"
-          hint={`${registerRewardPointsRange.min} – ${registerRewardPointsRange.max}，0 表示不赠送，注册页会隐藏赠送提示`}
+          label="新用户奖励"
+          hint={`0 – ${centsToYuan(registerRewardPointsRange.max)} 元，0 表示不赠送，注册页会隐藏赠送提示`}
         >
-          <Affix suffix="积分">
+          <Affix suffix="元">
             <input
               type="number"
-              inputMode="numeric"
+              inputMode="decimal"
               min={registerRewardPointsRange.min}
-              max={registerRewardPointsRange.max}
-              step={1}
+              max={centsToYuan(registerRewardPointsRange.max)}
+              step="0.01"
               required
               value={form.rewardPoints}
               onChange={(event) =>

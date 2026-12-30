@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -71,7 +72,7 @@ export function CheckInCard(props: CheckInCardProps) {
       <div className={styles.checkInCard__calendarWrap}>
         {reward > 0 ? (
           <span key={animationKey} className={styles.checkInCard__rewardBurst}>
-            {t("reward", { points: reward })}
+            {t("reward", { points: centsToYuan(reward) })}
           </span>
         ) : null}
         <div className={styles.checkInCard__week} aria-label={t("weekLabel")}>
@@ -99,7 +100,7 @@ export function CheckInCard(props: CheckInCardProps) {
 
       <div className={styles.checkInCard__meta}>
         <span>{t("weekDays", { days: card.weekSignDays })}</span>
-        <span>{t("dailyPoints", { points: card.dailySignPoints })}</span>
+        <span>{t("dailyPoints", { points: centsToYuan(card.dailySignPoints) })}</span>
       </div>
 
       <div className={styles.checkInCard__actions}>

@@ -38,6 +38,8 @@ export function estimateVideoTask(input: VideoTaskInput) {
     ratio: input.ratio,
     resolution: input.resolution,
     duration: input.duration,
+    references: input.references,
+    roseOptions: input.roseOptions,
     referenceCount:
       input.mode === "image_to_video" ? Math.max(referenceCount(input), 1) : undefined,
   });
@@ -69,6 +71,7 @@ export function retryInput(task: VideoTask): VideoTaskInput | null {
     }
   }
 
+  const rose = task.roseVideoInput;
   return {
     model: task.modelCode,
     mode: task.mode,
@@ -76,7 +79,9 @@ export function retryInput(task: VideoTask): VideoTaskInput | null {
     ratio: task.ratio,
     resolution: task.resolution,
     duration: task.durationSeconds,
-    referenceMediaId: referenceMediaId ?? undefined,
-    referenceMediaIds,
+    referenceMediaId: rose ? undefined : (referenceMediaId ?? undefined),
+    referenceMediaIds: rose ? undefined : referenceMediaIds,
+    references: rose?.references.map(({ mediaId, role }) => ({ mediaId, role })),
+    roseOptions: rose?.options,
   };
 }

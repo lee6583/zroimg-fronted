@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan, requireYuanInput } from "@/utils/money";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { adminSettingsApi } from "@/api/admin/settings";
@@ -305,9 +306,7 @@ export function EasyPaySettingsForm(props: EasyPaySettingsFormProps) {
     key: "",
     notifyUrl: initialSettings.notifyUrl,
     returnUrl: initialSettings.returnUrl,
-    feeRatePercent: String(initialSettings.feeRatePercent),
     timeoutMinutes: String(initialSettings.timeoutMinutes),
-    creditsPerYuan: String(initialSettings.creditsPerYuan),
     maxPendingOrders: String(initialSettings.maxPendingOrders),
     minAmount: String(initialSettings.minAmountCent / 100),
     maxAmount: String(initialSettings.maxAmountCent / 100),
@@ -338,12 +337,10 @@ export function EasyPaySettingsForm(props: EasyPaySettingsFormProps) {
         clearKey: false,
         notifyUrl: form.notifyUrl.trim(),
         returnUrl: form.returnUrl.trim(),
-        feeRatePercent: Number(form.feeRatePercent),
         timeoutMinutes: Number(form.timeoutMinutes),
-        creditsPerYuan: Number(form.creditsPerYuan),
         maxPendingOrders: Number(form.maxPendingOrders),
-        minAmountCent: Math.round(Number(form.minAmount) * 100),
-        maxAmountCent: Math.round(Number(form.maxAmount) * 100),
+        minAmountCent: requireYuanInput(form.minAmount, "最低充值金额"),
+        maxAmountCent: requireYuanInput(form.maxAmount, "最高充值金额"),
       });
       setSettings(nextSettings);
       updateForm({ key: "" });
@@ -405,19 +402,6 @@ export function EasyPaySettingsForm(props: EasyPaySettingsFormProps) {
             placeholder={settings.hasKey ? "留空保留当前密钥" : "请输入商户密钥"}
           />
         </Field>
-        <Field label="充值比例">
-          <Affix prefix="1 元 =" suffix="积分">
-            <input
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={10000}
-              required
-              value={form.creditsPerYuan}
-              onChange={(event) => updateForm({ creditsPerYuan: event.target.value })}
-            />
-          </Affix>
-        </Field>
       </div>
 
       <Advanced id="easypay">
@@ -443,20 +427,6 @@ export function EasyPaySettingsForm(props: EasyPaySettingsFormProps) {
               onChange={(event) => updateForm({ returnUrl: event.target.value })}
               placeholder={returnDefault || "默认"}
             />
-          </Field>
-          <Field label="手续费" hint="0 – 30">
-            <Affix suffix="%">
-              <input
-                type="number"
-                inputMode="decimal"
-                min={0}
-                max={30}
-                step="0.01"
-                required
-                value={form.feeRatePercent}
-                onChange={(event) => updateForm({ feeRatePercent: event.target.value })}
-              />
-            </Affix>
           </Field>
           <Field label="订单超时" hint="1 – 1440">
             <Affix suffix="分钟">
@@ -522,7 +492,9 @@ export function CheckInSettingsForm(props: CheckInSettingsFormProps) {
   const initialSettings = props.initialSettings;
 
   const router = useRouter();
-  const [dailyCredits, setDailyCredits] = useState(String(initialSettings.dailyCredits));
+  const [dailyCredits, setDailyCredits] = useState(
+    String(centsToYuan(initialSettings.dailyCredits)),
+  );
   const [message, setMessage] = useState("");
   const [isSaving, setSaving] = useState(false);
 
@@ -531,9 +503,9 @@ export function CheckInSettingsForm(props: CheckInSettingsFormProps) {
     setMessage("");
     try {
       const nextSettings = await adminSettingsApi.saveCheckIn({
-        dailyCredits: Number(dailyCredits),
+        dailyCredits: requireYuanInput(dailyCredits, "每日签到奖励"),
       });
-      setDailyCredits(String(nextSettings.dailyCredits));
+      setDailyCredits(String(centsToYuan(nextSettings.dailyCredits)));
       setMessage("已保存");
       router.refresh();
     } catch (error) {
@@ -553,13 +525,14 @@ export function CheckInSettingsForm(props: CheckInSettingsFormProps) {
       onSubmit={saveSettings}
     >
       <div className={workspace.formGrid}>
-        <Field label="每日积分" hint="1 – 10000">
-          <Affix suffix="积分">
+        <Field label="每日签到奖励" hint="0.01 – 100 元">
+          <Affix suffix="元">
             <input
               type="number"
-              inputMode="numeric"
-              min={1}
-              max={10000}
+              inputMode="decimal"
+              min={0.01}
+              max={100}
+              step="0.01"
               required
               value={dailyCredits}
               onChange={(event) => setDailyCredits(event.target.value)}

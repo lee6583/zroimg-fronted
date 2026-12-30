@@ -1,3 +1,4 @@
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { HoverText } from "@/components/ui/hover-text";
 import { Clock3, ImageOff } from "lucide-react";
@@ -350,7 +351,7 @@ export default async function HistoryPage(props: HistoryPageProps) {
                           {task.ratio || "-"}
                         </td>
                         <td className={clsx(table.dataTable__num, styles.history__cellDesktop)}>
-                          {getUnitPoints(task)}
+                          {format.number(centsToYuan(getUnitPoints(task)), "currency")}
                         </td>
                         <td className={styles.history__cellStatus}>
                           <span

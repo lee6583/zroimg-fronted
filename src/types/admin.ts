@@ -1,3 +1,4 @@
+import type { RoseVideoCapabilities } from "@/types/rose-video";
 import type { PageResult } from "@/types/api";
 import type { GalleryCategory, GalleryStatus } from "@/types/gallery";
 
@@ -105,9 +106,7 @@ type SaveEasyPaySettingsRequest = {
   clearKey: boolean;
   notifyUrl: string;
   returnUrl: string;
-  feeRatePercent: number;
   timeoutMinutes: number;
-  creditsPerYuan: number;
   maxPendingOrders: number;
   minAmountCent: number;
   maxAmountCent: number;
@@ -232,7 +231,6 @@ type SavePackageRequest = {
   name: string;
   description: string;
   amountCent: number;
-  credits: number;
   highlights: string[];
   recommended: boolean;
   enabled: boolean;
@@ -584,6 +582,8 @@ type DiscoveredModelPricing = {
 
 /** 上游目录给出的能力（目前只有 Rose 视频中转提供） */
 type DiscoveredModelCapabilities = {
+  roseVideoCapabilities?: RoseVideoCapabilities | null;
+  resolutionPrices?: Record<string, number>;
   modes: string[];
   ratios: string[];
   resolutions: string[];
@@ -623,6 +623,7 @@ type DiscoverProviderModelsRequest = {
 };
 
 type AdminGenerationModel = {
+  roseVideoCapabilities?: RoseVideoCapabilities | null;
   id: string;
   modelCode: string;
   modelName: string;
@@ -703,6 +704,7 @@ type ImageModelFields = {
 };
 
 type VideoModelFields = {
+  roseVideoCapabilities?: RoseVideoCapabilities;
   modelType: "video";
   textToVideoEnabled: boolean;
   imageToVideoEnabled: boolean;

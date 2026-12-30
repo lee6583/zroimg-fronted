@@ -42,7 +42,7 @@
   },
   "apiKeys": {
     "title": "API keys",
-    "intro": "Use API keys to call the ZroImg open API from your own code. Requests spend this account's credits. Keep keys secret and never expose them in web pages or apps. <docs>Read the API docs</docs>",
+    "intro": "Use API keys to call the ZroImg open API from your own code. Requests spend this account’s balance. Keep keys secret and never expose them in web pages or apps. <docs>Read the API docs</docs>",
     "loading": "Loading API keys…",
     "retry": "Retry",
     "limit": "{max, plural, one {An account can have at most # active key. Revoke a key you no longer use before creating a new one.} other {An account can have at most # active keys. Revoke keys you no longer use before creating a new one.}}",

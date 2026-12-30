@@ -7,13 +7,13 @@
     "generated": "Total generated",
     "monthlyGenerated": "Generated this month",
     "favorites": "Total favorites",
-    "balance": "Credits left"
+    "balance": "Current balance"
   },
   "quickActions": {
     "label": "Quick actions",
     "generate": "Image generation",
     "video": "Video creation",
-    "credits": "Buy credits",
+    "credits": "Top up",
     "orders": "My orders"
   },
   "recent": {
@@ -23,10 +23,10 @@
   "checkIn": {
     "title": "Daily check-in",
     "streak": "{days, number}-day streak",
-    "reward": "+{points, number} credits",
+    "reward": "+{points, number, currency}",
     "weekLabel": "This week",
     "weekDays": "{days, number} days this week",
-    "dailyPoints": "+{points, number} credits daily",
+    "dailyPoints": "+{points, number, currency} daily",
     "actions": {
       "claim": "Check in",
       "claimed": "Checked in today",

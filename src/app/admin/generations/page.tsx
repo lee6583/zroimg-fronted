@@ -1,3 +1,4 @@
+import { formatCny } from "@/utils/money";
 import clsx from "clsx";
 import { HoverText } from "@/components/ui/hover-text";
 import { Search } from "lucide-react";
@@ -235,7 +236,9 @@ export default async function AdminGenerationsPage(props: AdminGenerationsPagePr
                       </td>
                       <td>
                         <div className={workspace.primaryCell}>
-                          <span className={workspace.numeric}>{task.requiredPoints} 积分</span>
+                          <span className={workspace.numeric}>
+                            {formatCny(task.requiredPoints)}
+                          </span>
                           <span className={workspace.secondaryText}>
                             {readTaskOutputCount(task)} 个结果
                           </span>

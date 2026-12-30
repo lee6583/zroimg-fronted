@@ -7,13 +7,13 @@
     "generated": "Всего создано",
     "monthlyGenerated": "Создано в этом месяце",
     "favorites": "Всего в избранном",
-    "balance": "Остаток баллов"
+    "balance": "Текущий баланс"
   },
   "quickActions": {
     "label": "Быстрые действия",
     "generate": "Создание изображений",
     "video": "Создание видео",
-    "credits": "Купить баллы",
+    "credits": "Пополнить баланс",
     "orders": "Мои заказы"
   },
   "recent": {
@@ -23,10 +23,10 @@
   "checkIn": {
     "title": "Ежедневная отметка",
     "streak": "Дней подряд: {days, number}",
-    "reward": "+{points, number} баллов",
+    "reward": "+{points, number, currency}",
     "weekLabel": "Отметки за неделю",
     "weekDays": "Дней на этой неделе: {days, number}",
-    "dailyPoints": "+{points, number} баллов в день",
+    "dailyPoints": "+{points, number, currency} в день",
     "actions": {
       "claim": "Отметиться",
       "claimed": "Сегодня уже отмечено",

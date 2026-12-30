@@ -1,5 +1,7 @@
 "use client";
 
+import type { RoseVideoCapabilities } from "@/types/rose-video";
+import { centsToYuan, requireYuanInput } from "@/utils/money";
 import clsx from "clsx";
 import { ArrowLeft, Check, Plus, RefreshCw, Save } from "lucide-react";
 import { useState } from "react";
@@ -32,6 +34,7 @@ type ModelFormProps = {
 
 type FormState = {
   modelType: "image" | "video";
+  roseVideoCapabilities?: RoseVideoCapabilities;
   connectionId: string;
   providerModelCode: string;
   /** 备用中转站连接，空字符串表示没有备用 */
@@ -71,7 +74,7 @@ type PriceField = "pointsByQuality" | "pointsPerSecond" | "referencePoints";
 const tabs: { value: EditorTab; label: string }[] = [
   { value: "basic", label: "基本信息" },
   { value: "capabilities", label: "用户能力" },
-  { value: "pricing", label: "积分价格" },
+  { value: "pricing", label: "价格" },
 ];
 
 const modelTypeLabels = {
@@ -149,6 +152,7 @@ function applyCapabilities(
   form: FormState,
   capabilities: DiscoveredModelCapabilities,
   profile: GenerationModelCatalogItem | null,
+  preservePrices: boolean,
 ): FormState {
   const profileRatios = profile?.ratios ?? [];
   const profileResolutions = profile?.resolutions ?? [];
@@ -175,6 +179,21 @@ function applyCapabilities(
 
   return {
     ...form,
+    roseVideoCapabilities: capabilities.roseVideoCapabilities ?? undefined,
+    pointsPerSecond: {
+      ...form.pointsPerSecond,
+      ...Object.fromEntries(
+        resolutions.flatMap((resolution) => {
+          const amount =
+            capabilities.resolutionPrices?.[resolution] ?? capabilities.pricing?.amount;
+          return preservePrices && form.pointsPerSecond[resolution]
+            ? []
+            : typeof amount === "number" && capabilities.pricing?.currency === "CNY"
+              ? [[resolution, String(amount)]]
+              : [];
+        }),
+      ),
+    },
     textToVideoEnabled: capabilities.modes.includes("text_to_video"),
     imageToVideoEnabled: hasImageMode && profile?.imageToVideoSupported === true,
     ratios: ratios.length > 0 ? ratios : form.ratios,
@@ -188,9 +207,9 @@ function applyCapabilities(
   };
 }
 
-function stringRecord(values: Record<string, number> | undefined) {
+function priceInputRecord(values: Record<string, number> | undefined) {
   return Object.fromEntries(
-    Object.entries(values ?? {}).map(([key, value]) => [key, String(value)]),
+    Object.entries(values ?? {}).map(([key, value]) => [key, String(centsToYuan(value))]),
   );
 }
 
@@ -221,9 +240,9 @@ function createForm(item: GenerationModelCatalogItem | undefined): FormState {
     minReferenceImages: "1",
     videoBillingUnit: profileBillingUnit(item),
     maxCount: String(item?.maxCount ?? 1),
-    pointsByQuality: stringRecord(item?.defaultPoints),
-    pointsPerSecond: stringRecord(item?.defaultPointsPerSecond),
-    referencePoints: stringRecord(item?.defaultReferencePoints),
+    pointsByQuality: priceInputRecord(item?.defaultPoints),
+    pointsPerSecond: priceInputRecord(item?.defaultPointsPerSecond),
+    referencePoints: priceInputRecord(item?.defaultReferencePoints),
     remark: "",
   };
 }
@@ -241,6 +260,7 @@ function formFromModel(
     fallbackProviderModelCode: model.fallbackProviderModelCode ?? "",
     modelName: model.modelName,
     capabilityProfile: model.capabilityProfile || profile?.capabilityProfile || "",
+    roseVideoCapabilities: model.roseVideoCapabilities ?? undefined,
     verificationStatus: model.verificationStatus,
     status: model.status,
     defaultFlag: model.defaultFlag === 1 ? 1 : 0,
@@ -259,9 +279,9 @@ function formFromModel(
     minReferenceImages: String(model.minReferenceImages ?? 1),
     videoBillingUnit: model.videoBillingUnit ?? "second",
     maxCount: String(model.maxCount || profile?.maxCount || 1),
-    pointsByQuality: stringRecord(model.pointsByQuality),
-    pointsPerSecond: stringRecord(model.pointsPerSecondByResolution),
-    referencePoints: stringRecord(model.referencePointsByResolution),
+    pointsByQuality: priceInputRecord(model.pointsByQuality),
+    pointsPerSecond: priceInputRecord(model.pointsPerSecondByResolution),
+    referencePoints: priceInputRecord(model.referencePointsByResolution),
     remark: model.remark ?? "",
   };
 }
@@ -293,9 +313,9 @@ function applyProfile(form: FormState, profile: GenerationModelCatalogItem): For
     minReferenceImages: "1",
     videoBillingUnit: profileBillingUnit(profile),
     maxCount: String(profile.maxCount ?? 1),
-    pointsByQuality: stringRecord(profile.defaultPoints),
-    pointsPerSecond: stringRecord(profile.defaultPointsPerSecond),
-    referencePoints: stringRecord(profile.defaultReferencePoints),
+    pointsByQuality: priceInputRecord(profile.defaultPoints),
+    pointsPerSecond: priceInputRecord(profile.defaultPointsPerSecond),
+    referencePoints: priceInputRecord(profile.defaultReferencePoints),
     verificationStatus: "unverified",
     status: "disabled",
     defaultFlag: 0,
@@ -406,6 +426,7 @@ export function ModelForm(props: ModelFormProps) {
       updateForm({
         connectionId: "",
         providerModelCode: "",
+        roseVideoCapabilities: undefined,
         verificationStatus: "unverified",
         status: "disabled",
         defaultFlag: 0,
@@ -430,13 +451,19 @@ export function ModelForm(props: ModelFormProps) {
       compatible.modelType !== form.modelType
     ) {
       setForm((current) => {
-        const base = { ...current, connectionId, providerModelCode: "" };
+        const base = {
+          ...current,
+          connectionId,
+          providerModelCode: "",
+          roseVideoCapabilities: undefined,
+        };
         return applyProfile(base, compatible);
       });
     } else if (!isSameConnection) {
       updateForm({
         connectionId,
         providerModelCode: "",
+        roseVideoCapabilities: undefined,
         verificationStatus: "unverified",
         status: "disabled",
         defaultFlag: 0,
@@ -453,6 +480,10 @@ export function ModelForm(props: ModelFormProps) {
       const next: FormState = {
         ...current,
         providerModelCode,
+        roseVideoCapabilities:
+          current.roseVideoCapabilities?.model === providerModelCode
+            ? current.roseVideoCapabilities
+            : undefined,
         verificationStatus: isVerifiedPick ? "verified" : "unverified",
         status: isVerifiedPick ? current.status : "disabled",
         defaultFlag: isVerifiedPick ? current.defaultFlag : 0,
@@ -467,7 +498,14 @@ export function ModelForm(props: ModelFormProps) {
       return next;
     }
     if (picked?.capabilities) {
-      return applyCapabilities(next, picked.capabilities, profile);
+      return applyCapabilities(
+        next,
+        picked.capabilities,
+        compatibleProfile(catalog, next, "rose") ?? profile,
+        (model?.providerModelCode === next.providerModelCode &&
+          String(model.connectionId) === next.connectionId) ||
+          next.roseVideoCapabilities?.model === next.providerModelCode,
+      );
     }
     if (profile?.adapter === "grok") {
       const limit = Math.min(
@@ -510,9 +548,13 @@ export function ModelForm(props: ModelFormProps) {
       setDiscovered(models);
       setDiscoveredConnectionId(connectionId);
       setDiscoveryState(models.length > 0 ? "success" : "empty");
-      const isListed = models.some((item) => item.id === form.providerModelCode.trim());
-      if (isListed) {
-        updateForm({ verificationStatus: "verified" });
+      const selected = models.find((item) => item.id === form.providerModelCode.trim());
+      if (selected) {
+        setForm((current) =>
+          current.connectionId !== connectionId
+            ? current
+            : fillModelDefaults({ ...current, verificationStatus: "verified" }, selected),
+        );
       } else {
         updateForm({
           providerModelCode: models.length > 0 ? "" : form.providerModelCode,
@@ -598,14 +640,11 @@ export function ModelForm(props: ModelFormProps) {
     if (form.modelType === "image") {
       const qualityPrices = form.qualities.map((quality) => ({
         quality,
-        points: readInteger(
+        points: requireYuanInput(
           form.pointsByQuality[quality] ?? "",
-          `${qualityLabels[quality] ?? quality}积分`,
+          `${qualityLabels[quality] ?? quality}单价`,
         ),
       }));
-      if (qualityPrices.some((item) => item.points < 0)) {
-        throw new Error("积分不能小于 0");
-      }
       return {
         ...base,
         modelType: "image",
@@ -617,21 +656,18 @@ export function ModelForm(props: ModelFormProps) {
       };
     }
 
-    const unitLabel = form.videoBillingUnit === "request" ? "每条积分" : "每秒积分";
+    const unitLabel = form.videoBillingUnit === "request" ? "每条单价" : "每秒单价";
     const videoPrices = form.resolutions.map((resolution) => ({
       resolution,
-      pointsPerSecond: readInteger(
+      pointsPerSecond: requireYuanInput(
         form.pointsPerSecond[resolution] ?? "",
         `${resolutionLabel(resolution)}${unitLabel}`,
       ),
-      referencePoints: readInteger(
+      referencePoints: requireYuanInput(
         form.referencePoints[resolution] || "0",
-        `${resolutionLabel(resolution)}参考图积分`,
+        `${resolutionLabel(resolution)}参考图单价`,
       ),
     }));
-    if (videoPrices.some((item) => item.pointsPerSecond < 0 || item.referencePoints < 0)) {
-      throw new Error("积分不能小于 0");
-    }
     if (!form.textToVideoEnabled && !form.imageToVideoEnabled) {
       throw new Error("文生视频和图生视频至少开放一个");
     }
@@ -649,6 +685,10 @@ export function ModelForm(props: ModelFormProps) {
       minReferenceImages: readInteger(form.minReferenceImages, "最少参考图"),
       videoBillingUnit: form.videoBillingUnit,
       videoPrices,
+      roseVideoCapabilities:
+        form.roseVideoCapabilities?.model === form.providerModelCode.trim()
+          ? form.roseVideoCapabilities
+          : undefined,
     };
   }
 
@@ -728,6 +768,8 @@ export function ModelForm(props: ModelFormProps) {
       ...form,
       connectionId: connection.id,
       providerModelCode,
+      roseVideoCapabilities:
+        canKeepCode && !result.isConfigChanged ? form.roseVideoCapabilities : undefined,
       verificationStatus,
       status,
       defaultFlag,
@@ -755,6 +797,7 @@ export function ModelForm(props: ModelFormProps) {
       updateForm({
         connectionId: "",
         providerModelCode: "",
+        roseVideoCapabilities: undefined,
         verificationStatus: "unverified",
         status: "disabled",
         defaultFlag: 0,
@@ -1131,6 +1174,39 @@ export function ModelForm(props: ModelFormProps) {
               onChange={(checked) => updateForm({ imageToVideoEnabled: checked })}
             />
           </div>
+          {form.roseVideoCapabilities ? (
+            <div className={workspace.formGrid}>
+              {(["image", "video", "audio"] as const).map((kind) => {
+                const limit = form.roseVideoCapabilities?.limits[kind];
+                if (!limit) return null;
+                return (
+                  <Field
+                    key={kind}
+                    label={{ image: "参考图", video: "参考视频", audio: "参考音频" }[kind]}
+                  >
+                    <span>
+                      {limit.count} 份 · 每份 {Math.round((limit.bytes / 1048576) * 10) / 10} MB
+                      {limit.totalMs ? ` · 累计 ${limit.totalMs / 1000} 秒` : ""}
+                    </span>
+                  </Field>
+                );
+              })}
+              {form.roseVideoCapabilities.roles.includes("first_frame") ? (
+                <Field label="首尾帧">
+                  <span>支持</span>
+                </Field>
+              ) : null}
+              {form.roseVideoCapabilities.videoSurchargeCents > 0 ? (
+                <Field label="带参考视频">
+                  <span>每条加 ¥{centsToYuan(form.roseVideoCapabilities.videoSurchargeCents)}</span>
+                </Field>
+              ) : form.roseVideoCapabilities.chargeReferenceSeconds ? (
+                <Field label="带参考视频">
+                  <span>按参考视频实际秒数加收</span>
+                </Field>
+              ) : null}
+            </div>
+          ) : null}
           <ChipGroup
             label="支持比例"
             options={ratioOptions}
@@ -1300,10 +1376,12 @@ export function ModelForm(props: ModelFormProps) {
           {form.resolutions.map((resolution) => (
             <div key={resolution} className={clsx(workspace.formGrid, workspace.formGridNarrow)}>
               <Field label={`${resolutionLabel(resolution)} ${isPerRequest ? "每条" : "每秒"}`}>
-                <Affix suffix={isPerRequest ? "积分 / 条" : "积分 / 秒"}>
+                <Affix suffix={isPerRequest ? "元 / 条" : "元 / 秒"}>
                   <input
                     type="number"
                     min={0}
+                    step="0.01"
+                    inputMode="decimal"
                     value={form.pointsPerSecond[resolution] ?? ""}
                     onChange={(event) =>
                       updatePrice("pointsPerSecond", resolution, event.target.value)
@@ -1312,10 +1390,12 @@ export function ModelForm(props: ModelFormProps) {
                 </Affix>
               </Field>
               <Field label={`${resolutionLabel(resolution)} 参考图`} hint="按参考图张数累加">
-                <Affix suffix="积分 / 张">
+                <Affix suffix="元 / 张">
                   <input
                     type="number"
                     min={0}
+                    step="0.01"
+                    inputMode="decimal"
                     value={form.referencePoints[resolution] ?? ""}
                     onChange={(event) =>
                       updatePrice("referencePoints", resolution, event.target.value)
@@ -1335,10 +1415,12 @@ export function ModelForm(props: ModelFormProps) {
         <div className={clsx(workspace.formGrid, workspace.formGridNarrow)}>
           {form.qualities.map((quality) => (
             <Field key={quality} label={qualityLabels[quality] ?? quality}>
-              <Affix suffix="积分 / 张">
+              <Affix suffix="元 / 张">
                 <input
                   type="number"
                   min={0}
+                  step="0.01"
+                  inputMode="decimal"
                   value={form.pointsByQuality[quality] ?? ""}
                   onChange={(event) => updatePrice("pointsByQuality", quality, event.target.value)}
                 />

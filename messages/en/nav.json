@@ -42,7 +42,7 @@
       "history": "History",
       "favorites": "Collections",
       "submissions": "My submissions",
-      "credits": "Buy credits",
+      "credits": "Top up",
       "billing": "My orders",
       "tickets": "Feedback",
       "settings": "Account settings"
@@ -58,7 +58,7 @@
   },
   "me": {
     "title": "Me",
-    "points": "Credit balance",
+    "points": "Account balance",
     "language": "Language",
     "darkMode": "Dark mode"
   }

@@ -34,7 +34,7 @@ const adminNavGroups: NavGroup[] = [
     items: [
       { key: "/admin/users", label: "用户管理", href: "/admin/users", icon: Users },
       { key: "/admin/orders", label: "订单管理", href: "/admin/orders", icon: ReceiptText },
-      { key: "/admin/packages", label: "积分套餐", href: "/admin/packages", icon: Coins },
+      { key: "/admin/packages", label: "充值套餐", href: "/admin/packages", icon: Coins },
     ],
   },
   {

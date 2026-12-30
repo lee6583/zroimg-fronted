@@ -1,3 +1,4 @@
+import { formatCny } from "@/utils/money";
 import clsx from "clsx";
 import { Eye, Search } from "lucide-react";
 import Link from "next/link";
@@ -121,7 +122,7 @@ export default async function AdminUsersPage(props: AdminUsersPageProps) {
                   <th className={workspace.cellStart}>用户</th>
                   <th className={workspace.cellStart}>用户 ID</th>
                   <th>角色</th>
-                  <th>积分余额</th>
+                  <th>账户余额</th>
                   <th>状态</th>
                   <th>注册时间</th>
                   <th>操作</th>
@@ -154,9 +155,7 @@ export default async function AdminUsersPage(props: AdminUsersPageProps) {
                       </span>
                     </td>
                     <td>{roleLabel(user.role)}</td>
-                    <td className={workspace.numeric}>
-                      {user.totalPoints.toLocaleString("zh-CN")}
-                    </td>
+                    <td className={workspace.numeric}>{formatCny(user.totalPoints)}</td>
                     <td>
                       <span
                         className={clsx(

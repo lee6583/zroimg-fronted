@@ -1,10 +1,11 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { SlidersHorizontal, Sparkles } from "lucide-react";
 import type { ClipboardEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { uploadMediaFile } from "@/api/media/uploads";
+import { uploadMediaFile, uploadReferenceMedia } from "@/api/media/uploads";
 import { AppSelect } from "@/components/ui/app-select";
 import { Sheet, useIsMobile } from "@/components/ui/sheet";
 import { PolishButton } from "@/features/polish/polish-button";
@@ -13,6 +14,8 @@ import { getPastedImages } from "@/utils/clipboard-images";
 import { isSupportedImageType, maxImageBytes } from "@/utils/media";
 import { isContinuousDurations, trimReferences } from "@/utils/video-task";
 import type { VideoGenerationMode, VideoModel, VideoPriceEstimate } from "@/types/video";
+import type { RoseReferenceKind, RoseReferenceRole, RoseVideoOptions } from "@/types/rose-video";
+import { RoseVideoOptionsFields } from "./rose-video-options";
 import { VideoReferences } from "./video-references";
 import type { PendingReference } from "./video-references";
 import type { VideoReference } from "./video-references";
@@ -31,6 +34,8 @@ type VideoForm = {
   ratio: string;
   resolution: string;
   references: VideoReference[];
+  roseOptions?: RoseVideoOptions;
+  frameMode?: boolean;
 };
 
 type SettingGroupProps = {
@@ -106,16 +111,23 @@ function createForm(model: VideoModel | null, prompt = ""): VideoForm {
     mode = defaultMode;
   }
   const resolutions = params.resolutionsByMode[mode] ?? params.resolutions;
+  const resolution = firstText(resolutions, params.defaults.resolution);
 
   return {
     model: model.modelCode,
     prompt,
     mode,
-    duration: firstNumber(params.durations, params.defaults.duration),
+    duration: firstNumber(modelDurations(model, resolution), params.defaults.duration),
     ratio: firstText(params.ratios, params.defaults.ratio),
-    resolution: firstText(resolutions, params.defaults.resolution),
+    resolution,
     references: [],
   };
+}
+
+function modelDurations(model: VideoModel | null, resolution: string) {
+  const params = model?.supportParams;
+  const allowed = params?.roseVideoCapabilities?.resolutionDurations[resolution];
+  return (params?.durations ?? []).filter((duration) => !allowed || allowed.includes(duration));
 }
 
 export function VideoSettings(props: VideoSettingsProps) {
@@ -141,15 +153,21 @@ export function VideoSettings(props: VideoSettingsProps) {
   const [message, setMessage] = useState("");
   const [isSubmitting, setSubmitting] = useState(false);
   const [isUploading, setUploading] = useState(false);
+  const [pendingKind, setPendingKind] = useState<RoseReferenceKind>("image");
+  const [pendingRole, setPendingRole] = useState<RoseReferenceRole>("reference");
   const [pendingReferences, setPendingReferences] = useState<PendingReference[]>([]);
   const [referenceError, setReferenceError] = useState("");
-  const [estimate, setEstimate] = useState<VideoPriceEstimate | null>(null);
+  const [quote, setQuote] = useState<{ key: string; price: VideoPriceEstimate } | null>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const polish = usePromptPolish({
     scene: "video",
     prompt: form.prompt,
     referenceMediaIds:
-      form.mode === "image_to_video" ? form.references.map((reference) => reference.id) : [],
+      form.mode === "image_to_video"
+        ? form.references
+            .filter((reference) => !reference.kind || reference.kind === "image")
+            .map((reference) => reference.id)
+        : [],
     textareaRef: promptRef,
     onApply: (prompt) => updateForm({ prompt }),
     onNotice: setMessage,
@@ -157,22 +175,60 @@ export function VideoSettings(props: VideoSettingsProps) {
 
   const model = getModel(props.models, form.model);
   const params = model?.supportParams || null;
+  const rose = params?.roseVideoCapabilities;
   const modes = model?.supportModes.filter(isVideoMode) ?? [];
   const canUseReferenceImage = form.mode === "image_to_video";
   const resolutions = params?.resolutionsByMode[form.mode] ?? params?.resolutions ?? [];
-  const maxReferences = getMaxReferences(model);
+  const maxReferences = rose
+    ? Math.min(getMaxReferences(model), rose.limits.image?.count ?? 0)
+    : getMaxReferences(model);
   const minReferences = getMinReferences(model);
-  const referenceIds = form.references.map((reference) => reference.id);
-  const durations = params?.durations ?? [];
-  const isDurationSlider = durations.length > 8 && isContinuousDurations(durations);
+  const imageReferences = form.references.filter((ref) => !ref.kind || ref.kind === "image");
+  const referenceIds = imageReferences.map((reference) => reference.id);
+  const hasAv = imageReferences.length !== form.references.length;
+  const requiresFiveSeconds = rose?.model === "sd2.5-g" && (hasAv || imageReferences.length > 9);
+  const durations = modelDurations(model, form.resolution).filter(
+    (duration) => !requiresFiveSeconds || duration >= 5,
+  );
+  const isDurationSlider =
+    durations.length > 8 &&
+    isContinuousDurations(durations) &&
+    form.duration !== null &&
+    durations.includes(form.duration);
   const estimateKey = [
     form.model,
     form.mode,
     form.ratio,
     form.resolution,
     form.duration,
-    canUseReferenceImage ? referenceIds.length : 0,
+    rose
+      ? JSON.stringify([form.references.map(({ id, role }) => [id, role]), form.roseOptions])
+      : canUseReferenceImage
+        ? referenceIds.length
+        : 0,
   ].join("|");
+
+  const estimate = quote?.key === estimateKey ? quote.price : null;
+
+  function buildInput(): VideoTaskInput | null {
+    if (!form.model || !form.mode || !form.ratio || !form.resolution || form.duration === null) {
+      return null;
+    }
+    return {
+      model: form.model,
+      mode: form.mode,
+      prompt: form.prompt.trim(),
+      ratio: form.ratio,
+      resolution: form.resolution,
+      duration: form.duration,
+      referenceMediaId: !rose && canUseReferenceImage ? referenceIds[0] : undefined,
+      referenceMediaIds: !rose && canUseReferenceImage ? referenceIds : undefined,
+      references: rose
+        ? form.references.map((ref) => ({ mediaId: ref.id, role: ref.role ?? "reference" }))
+        : undefined,
+      roseOptions: rose ? form.roseOptions : undefined,
+    };
+  }
 
   // 参数变化后向后端试算价格（前端不维护计价公式），失败时不显示价格
   useEffect(() => {
@@ -186,11 +242,11 @@ export function VideoSettings(props: VideoSettingsProps) {
       try {
         const price = await estimateVideoTask(input);
         if (isActive) {
-          setEstimate(price);
+          setQuote({ key: estimateKey, price });
         }
       } catch {
         if (isActive) {
-          setEstimate(null);
+          setQuote(null);
         }
       }
     }, estimateDelayMs);
@@ -203,22 +259,6 @@ export function VideoSettings(props: VideoSettingsProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [estimateKey]);
 
-  function buildInput(): VideoTaskInput | null {
-    if (!form.model || !form.mode || !form.ratio || !form.resolution || form.duration === null) {
-      return null;
-    }
-    return {
-      model: form.model,
-      mode: form.mode,
-      prompt: form.prompt.trim(),
-      ratio: form.ratio,
-      resolution: form.resolution,
-      duration: form.duration,
-      referenceMediaId: canUseReferenceImage ? referenceIds[0] : undefined,
-      referenceMediaIds: canUseReferenceImage ? referenceIds : undefined,
-    };
-  }
-
   function updateForm(nextForm: Partial<VideoForm>) {
     setForm((currentForm) => ({
       ...currentForm,
@@ -228,10 +268,15 @@ export function VideoSettings(props: VideoSettingsProps) {
 
   // 切换模型：沿用提示词；新模型支持图生视频时保留参考图，超出上限的按上传顺序裁掉并提示
   function selectModel(modelCode: string) {
+    if (isUploading) return;
     const nextModel = getModel(props.models, modelCode);
     const nextForm = createForm(nextModel, form.prompt);
     const nextModes = nextModel?.supportModes.filter(isVideoMode) ?? [];
-    const canKeepReferences = form.references.length > 0 && nextModes.includes("image_to_video");
+    const canKeepReferences =
+      !rose &&
+      !nextModel?.supportParams.roseVideoCapabilities &&
+      imageReferences.length > 0 &&
+      nextModes.includes("image_to_video");
     let notice = "";
 
     if (canKeepReferences && nextModel) {
@@ -249,35 +294,67 @@ export function VideoSettings(props: VideoSettingsProps) {
       }
     }
 
+    nextForm.duration = firstNumber(
+      modelDurations(nextModel, nextForm.resolution),
+      nextForm.duration,
+    );
+    if (!canKeepReferences && form.references.length > 0) notice = t("rose.referencesCleared");
+    setReferenceError("");
     setForm(nextForm);
     setMessage(notice);
   }
 
   function selectMode(mode: VideoGenerationMode) {
+    if (isUploading) return;
     const shouldClearReference = mode !== "image_to_video";
     const nextResolutions = params?.resolutionsByMode[mode] ?? params?.resolutions ?? [];
+    const resolution = firstText(nextResolutions, form.resolution);
     updateForm({
       mode,
-      resolution: firstText(nextResolutions, form.resolution),
-      references: shouldClearReference ? [] : form.references,
+      resolution,
+      duration: firstNumber(modelDurations(model, resolution), form.duration),
+      frameMode: shouldClearReference ? false : form.frameMode,
+      references: shouldClearReference
+        ? form.references.filter((r) => r.kind && r.kind !== "image")
+        : form.references,
     });
   }
 
   // 按选择顺序逐张上传，只上传剩余名额内的图片；上传中显示本地预览，失败原因显示在参考图区域内
-  async function uploadReferences(files: File[]) {
-    const slots = Math.max(maxReferences - form.references.length, 0);
+  async function uploadReferences(
+    files: File[],
+    kind: RoseReferenceKind = "image",
+    role: RoseReferenceRole = "reference",
+  ) {
+    if (isUploading) return;
+    const limit = rose?.limits[kind];
+    if (rose && !limit) return;
+    const used = form.references.filter((r) => (r.kind ?? "image") === kind);
+    const maxCount =
+      role !== "reference" ? 1 : kind === "image" ? maxReferences : (limit?.count ?? 0);
+    let slots = Math.max(maxCount - used.filter((r) => (r.role ?? "reference") === role).length, 0);
+    if (rose?.maxFiles)
+      slots = Math.max(0, Math.min(slots, rose.maxFiles - form.references.length));
+    if (kind !== "image" && rose?.maxMediaFiles) {
+      slots = Math.max(
+        0,
+        Math.min(slots, rose.maxMediaFiles - (form.references.length - imageReferences.length)),
+      );
+    }
     const accepted = files.slice(0, slots);
     const errors: string[] = [];
     if (files.length > accepted.length) {
-      errors.push(t("settings.referenceLimit", { max: maxReferences }));
+      errors.push(t("rose.countLimit", { max: slots }));
     }
 
-    const maxMb = String(Math.round(maxImageBytes / 1024 / 1024));
+    const maxBytes = limit?.bytes ?? maxImageBytes;
+    const maxMb = String(Math.floor((maxBytes / 1048576) * 10) / 10);
+    let runningDuration = used.reduce((sum, ref) => sum + (ref.durationMs ?? 0), 0);
     const valid: File[] = [];
     for (const file of accepted) {
-      if (!isSupportedImageType(file.type)) {
+      if (kind === "image" && !isSupportedImageType(file.type)) {
         errors.push(t("settings.fileTypeInvalid", { name: file.name }));
-      } else if (file.size <= 0 || file.size > maxImageBytes) {
+      } else if (file.size <= 0 || file.size > maxBytes) {
         errors.push(t("settings.fileTooLarge", { name: file.name, max: maxMb }));
       } else {
         valid.push(file);
@@ -293,15 +370,37 @@ export function VideoSettings(props: VideoSettingsProps) {
     const pending = valid.map((file) => ({
       key: `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`,
       name: file.name,
-      previewUrl: URL.createObjectURL(file),
+      previewUrl: kind === "image" ? URL.createObjectURL(file) : undefined,
     }));
+    setPendingKind(kind);
+    setPendingRole(role);
     setPendingReferences(pending);
     setUploading(true);
     try {
       for (const [index, file] of valid.entries()) {
         try {
-          const asset = await uploadMediaFile(file);
-          const reference = { id: asset.id, name: asset.originalName || file.name };
+          const asset =
+            kind === "image" ? await uploadMediaFile(file) : await uploadReferenceMedia(file, kind);
+          const duration = asset.durationMs ?? 0;
+          if (
+            limit &&
+            (!limit.mimes.includes(asset.mimeType) ||
+              (kind !== "image" &&
+                (!duration ||
+                  duration < limit.minMs ||
+                  (limit.maxMs > 0 && duration > limit.maxMs) ||
+                  (limit.totalMs > 0 && runningDuration + duration > limit.totalMs))))
+          ) {
+            throw new Error(t("rose.invalidReference"));
+          }
+          runningDuration += duration;
+          const reference = {
+            id: asset.id,
+            name: asset.originalName || file.name,
+            kind,
+            role,
+            durationMs: asset.durationMs,
+          };
           setForm((currentForm) => {
             const nextReferences = [...currentForm.references, reference];
             return { ...currentForm, references: nextReferences };
@@ -318,7 +417,7 @@ export function VideoSettings(props: VideoSettingsProps) {
       }
     } finally {
       for (const item of pending) {
-        URL.revokeObjectURL(item.previewUrl);
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
       }
       setPendingReferences([]);
       setUploading(false);
@@ -331,6 +430,7 @@ export function VideoSettings(props: VideoSettingsProps) {
     if (images.length === 0) return;
 
     event.preventDefault();
+    if (isUploading || form.frameMode) return;
     const supportsImage = model?.supportModes.includes("image_to_video") ?? false;
     if (!supportsImage) {
       setReferenceError(t("settings.pasteUnsupported"));
@@ -371,7 +471,12 @@ export function VideoSettings(props: VideoSettingsProps) {
       setMessage(t("errors.paramsIncomplete"));
       return;
     }
-    if (canUseReferenceImage && form.references.length < minReferences) {
+    if (requiresFiveSeconds && form.duration < 5) {
+      setMessage(t("rose.minimumOutput"));
+      if (isMobile) setSheetOpen(true);
+      return;
+    }
+    if (canUseReferenceImage && imageReferences.length < minReferences) {
       let requiredMessage = t("errors.referenceRequired");
       if (minReferences > 1) {
         requiredMessage = t("errors.referenceMin", { min: minReferences });
@@ -422,7 +527,7 @@ export function VideoSettings(props: VideoSettingsProps) {
     </SettingGroup>
   );
 
-  const durationValue = form.duration ?? params?.durationMin ?? 1;
+  const durationValue = form.duration ?? durations[0] ?? 1;
   let durationControl = (
     <div className={styles.videoPage__optionGridThree}>
       {durations.map((duration) => (
@@ -441,8 +546,8 @@ export function VideoSettings(props: VideoSettingsProps) {
       <div className={styles.videoPage__durationControl}>
         <input
           type="range"
-          min={params?.durationMin ?? 1}
-          max={params?.durationMax ?? 15}
+          min={durations[0] ?? 1}
+          max={durations.at(-1) ?? 15}
           step={1}
           value={durationValue}
           onChange={(event) => updateForm({ duration: Number(event.target.value) })}
@@ -456,7 +561,7 @@ export function VideoSettings(props: VideoSettingsProps) {
   let referenceTitle = t("settings.reference");
   if (maxReferences > 1) {
     referenceTitle = t("settings.referenceCount", {
-      count: form.references.length,
+      count: imageReferences.length,
       max: maxReferences,
     });
   }
@@ -464,13 +569,16 @@ export function VideoSettings(props: VideoSettingsProps) {
   let priceText = "";
   if (estimate) {
     priceText = t("settings.priceDetail", {
-      total: estimate.requiredPoints,
+      total: centsToYuan(estimate.requiredPoints),
       billing: estimate.billingUnit === "request" ? "request" : "second",
-      unit: estimate.unitPoints,
+      unit: centsToYuan(estimate.unitPoints),
       seconds: estimate.durationSeconds ?? form.duration ?? 0,
       refs: estimate.referencePoints ? (estimate.referenceCount ?? 0) : 0,
-      refPoints: estimate.unitReferencePoints ?? 0,
+      refPoints: centsToYuan(estimate.unitReferencePoints ?? 0),
     });
+  }
+  if (estimate?.referenceVideoPoints) {
+    priceText += t("rose.videoSurcharge", { price: centsToYuan(estimate.referenceVideoPoints) });
   }
   const priceLine = priceText ? (
     <p className={styles.videoPage__price} title={priceText}>
@@ -484,29 +592,127 @@ export function VideoSettings(props: VideoSettingsProps) {
         <div className={styles.videoPage__optionGridThree}>
           {modes.map((mode) => (
             <Option key={mode} active={form.mode === mode} onClick={() => selectMode(mode)}>
-              {text.modeLabel(mode)}
+              {mode === "text_to_video" && hasAv ? t("rose.mediaMode") : text.modeLabel(mode)}
             </Option>
           ))}
         </div>
       </SettingGroup>
 
-      <SettingGroup title={t("settings.duration")}>{durationControl}</SettingGroup>
+      <SettingGroup title={t("settings.duration")}>
+        {durationControl}
+        {requiresFiveSeconds && form.duration !== null && form.duration < 5 ? (
+          <p className={styles.videoPage__referenceError}>{t("rose.minimumOutput")}</p>
+        ) : null}
+      </SettingGroup>
 
-      {canUseReferenceImage ? (
+      {rose && canUseReferenceImage && rose.roles.includes("first_frame") ? (
+        <SettingGroup title={t("rose.referenceMode")}>
+          <div className={styles.videoPage__optionGridTwo}>
+            {[false, true].map((frameMode) => (
+              <Option
+                key={String(frameMode)}
+                active={Boolean(form.frameMode) === frameMode}
+                onClick={() => {
+                  if (isUploading || Boolean(form.frameMode) === frameMode) return;
+                  updateForm({ frameMode, references: [] });
+                  setReferenceError("");
+                  if (form.references.length) setMessage(t("rose.referencesCleared"));
+                }}
+              >
+                {t(frameMode ? "rose.frames" : "rose.standard")}
+              </Option>
+            ))}
+          </div>
+        </SettingGroup>
+      ) : null}
+
+      {canUseReferenceImage && !form.frameMode ? (
         <SettingGroup title={referenceTitle} hint={t("settings.referenceHint")}>
           <VideoReferences
-            references={form.references}
+            references={imageReferences}
             maxCount={maxReferences}
-            pending={pendingReferences}
+            pending={
+              pendingKind === "image" && pendingRole === "reference" ? pendingReferences : []
+            }
             isUploading={isUploading}
             onUpload={uploadReferences}
             onRemove={removeReference}
           />
-          {referenceError ? (
-            <p className={styles.videoPage__referenceError} role="alert">
-              {referenceError}
-            </p>
-          ) : null}
+        </SettingGroup>
+      ) : null}
+
+      {rose && canUseReferenceImage && form.frameMode ? (
+        <div className={styles.videoPage__optionGridTwo}>
+          {(["first_frame", "last_frame"] as const)
+            .filter((role) => rose.roles.includes(role))
+            .map((role) => (
+              <SettingGroup key={role} title={t(`rose.${role}`)}>
+                <VideoReferences
+                  references={imageReferences.filter((ref) => ref.role === role)}
+                  pending={pendingRole === role ? pendingReferences : []}
+                  maxCount={1}
+                  isUploading={isUploading}
+                  onUpload={(files) => void uploadReferences(files, "image", role)}
+                  onRemove={removeReference}
+                />
+              </SettingGroup>
+            ))}
+        </div>
+      ) : null}
+
+      {rose && !form.frameMode
+        ? (["video", "audio"] as const).map((kind) => {
+            const limit = rose.limits[kind];
+            if (!limit) return null;
+            const refs = form.references.filter((ref) => ref.kind === kind);
+            return (
+              <SettingGroup key={kind} title={t(`rose.${kind}`)}>
+                <VideoReferences
+                  kind={kind}
+                  references={refs}
+                  pending={pendingKind === kind ? pendingReferences : []}
+                  maxCount={limit.count}
+                  accept={limit.mimes.join(",")}
+                  isUploading={isUploading}
+                  onUpload={(files) => void uploadReferences(files, kind)}
+                  onRemove={removeReference}
+                />
+                <p className={styles.videoPage__referenceSpec}>
+                  {t("rose.fileLimit", {
+                    count: limit.count,
+                    size: Math.floor((limit.bytes / 1048576) * 10) / 10,
+                  })}
+                  {limit.totalMs ? t("rose.totalDuration", { seconds: limit.totalMs / 1000 }) : ""}
+                </p>
+              </SettingGroup>
+            );
+          })
+        : null}
+
+      {referenceError ? (
+        <p className={styles.videoPage__referenceError} role="alert">
+          {referenceError}
+        </p>
+      ) : null}
+
+      {rose &&
+      rose.fields.some(
+        (field) =>
+          !["model", "prompt", "duration", "resolution", "aspect_ratio", "references"].includes(
+            field,
+          ),
+      ) ? (
+        <SettingGroup title={t("rose.options")}>
+          <RoseVideoOptionsFields
+            capabilities={rose}
+            options={form.roseOptions ?? {}}
+            onChange={(key, value) => {
+              const options = { ...form.roseOptions };
+              if (value === undefined) delete options[key];
+              else options[key] = value;
+              updateForm({ roseOptions: options });
+            }}
+          />
         </SettingGroup>
       ) : null}
 
@@ -526,7 +732,12 @@ export function VideoSettings(props: VideoSettingsProps) {
             <Option
               key={resolution}
               active={form.resolution === resolution}
-              onClick={() => updateForm({ resolution })}
+              onClick={() =>
+                updateForm({
+                  resolution,
+                  duration: firstNumber(modelDurations(model, resolution), form.duration),
+                })
+              }
             >
               {text.resolutionLabel(resolution)}
             </Option>
@@ -551,7 +762,7 @@ export function VideoSettings(props: VideoSettingsProps) {
   if (isMobile) {
     const summary = [
       model?.modelName,
-      form.mode === "image_to_video" ? text.modeLabel(form.mode) : "",
+      form.mode === "image_to_video" ? text.modeLabel(form.mode) : hasAv ? t("rose.mediaMode") : "",
       form.ratio,
       form.resolution ? text.resolutionLabel(form.resolution) : "",
       form.duration === null ? "" : t("durationShort", { seconds: form.duration }),

@@ -1,7 +1,7 @@
 // 后台 /admin 只有中文，继续直接使用下面两个中文 label 表。
 export const feedbackTypeLabels = {
   bug: "问题反馈",
-  billing: "订单与积分",
+  billing: "订单与余额",
   generation: "图片生成",
   account: "账户问题",
   suggestion: "功能建议",

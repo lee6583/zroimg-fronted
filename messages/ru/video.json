@@ -36,7 +36,7 @@
     "referenceTrimmed": "Эта модель принимает до {max, number} референсов. Последние {removed, number} удалены.",
     "referenceLimit": "Можно загрузить до {max, number} референсов. Лишние файлы пропущены.",
     "resolutionAuto": "Авто",
-    "priceDetail": "≈ {total, number} кр. · {billing, select, request {{unit, number} за видео} other {{unit, number}/с × {seconds, number} с}}{refs, plural, =0 {} other { + референсы: # × {refPoints, number}}}",
+    "priceDetail": "≈ {total, number, currency} · {billing, select, request {{unit, number, currency} за видео} other {{unit, number, currency}/с × {seconds, number} с}}{refs, plural, =0 {} other { + референсы: # × {refPoints, number, currency}}}",
     "fileTooLarge": "Файл «{name}» больше {max} МБ и не был загружен",
     "fileTypeInvalid": "Файл «{name}» не поддерживается. Используйте PNG, JPEG или WebP",
     "uploadFailed": "Не удалось загрузить «{name}»: {reason}",
@@ -47,7 +47,7 @@
     "promptRequired": "Введите промпт для видео",
     "paramsIncomplete": "Параметры видео заданы не полностью",
     "referenceRequired": "Для режима «изображение в видео» загрузите референс",
-    "insufficientPoints": "Недостаточно баллов, не хватает ещё {points, number}",
+    "insufficientPoints": "Недостаточно средств, не хватает {points, number, currency}",
     "referenceMin": "Этой модели нужно не менее {min, number} референсов"
   },
   "frame": {
@@ -85,7 +85,7 @@
     "duration": "Длительность",
     "ratio": "Соотношение сторон",
     "resolution": "Разрешение",
-    "points": "Потрачено баллов",
+    "points": "Списанная сумма",
     "createdAt": "Создано",
     "references": "{count, plural, one {# референс} few {# референса} many {# референсов} other {# референса}}",
     "moreReferences": "+{count, number}"
@@ -103,5 +103,42 @@
     "retryIncomplete": "Параметры задачи неполные. Отправьте её заново в настройках видео",
     "download": "Скачать",
     "downloadLabel": "Скачать видео"
+  },
+  "rose": {
+    "mediaMode": "Видео по референсам",
+    "minimumOutput": "Эта комбинация референсов требует видео длительностью не менее 5 секунд",
+    "referenceMode": "Режим референса",
+    "frames": "Начальный и конечный кадры",
+    "standard": "Обычные референсы",
+    "first_frame": "Начальный кадр",
+    "last_frame": "Конечный кадр (необязательно)",
+    "video": "Видеореференсы",
+    "audio": "Аудиореференсы",
+    "options": "Дополнительные параметры",
+    "default": "По умолчанию",
+    "enabled": "Вкл.",
+    "disabled": "Выкл.",
+    "referencesCleared": "Предыдущие референсы удалены",
+    "countLimit": "Можно добавить ещё {max, number} файлов",
+    "invalidReference": "Формат или длительность файла не подходит для этой модели",
+    "fileLimit": "До {count, number} файлов по {size, number} МБ",
+    "totalDuration": "; суммарно до {seconds, number} с",
+    "videoSurcharge": " · Включает ¥{price, number} за видеореференс",
+    "fields": {
+      "generate_audio": "Генерация звука",
+      "watermark": "Водяной знак",
+      "interpolate": "Интерполяция кадров",
+      "face_privacy": "Приватность лиц",
+      "face_split": "Разделение лиц",
+      "seed": "Зерно",
+      "fps": "Частота кадров",
+      "width": "Ширина",
+      "height": "Высота",
+      "sampler_steps": "Шаги сэмплирования",
+      "prompt_extend": "Расширение промпта",
+      "negative_prompt": "Негативный промпт",
+      "preset": "Пресет",
+      "task_type": "Тип задачи"
+    }
   }
 }

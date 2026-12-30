@@ -14,7 +14,7 @@
   },
   "type": {
     "bug": "Bug report",
-    "billing": "Orders and credits",
+    "billing": "Orders and balance",
     "generation": "Image generation",
     "account": "Account issue",
     "suggestion": "Feature suggestion",

@@ -22,6 +22,8 @@ Returns the current status of a task. Both image and video tasks use this endpoi
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
+  "currency": "CNY",
+  "cost_cent": 15,
   "cost_points": 15,
   "created_at": 1793090482,
   "finished_at": 1793090513,
@@ -48,7 +50,9 @@ Returns the current status of a task. Both image and video tasks use this endpoi
 | \`type\` | string | \`image\` or \`video\` |
 | \`mode\` | string | Generation mode actually used |
 | \`prompt\` | string | Submitted prompt |
-| \`cost_points\` | integer | Credits charged on submission; refunded automatically for failed tasks |
+| \`currency\` | string | Currency, always \`CNY\` |
+| \`cost_cent\` | integer | Charge for this request in CNY cents |
+| \`cost_points\` | integer | Legacy alias for \`cost_cent\` |
 | \`created_at\` | integer | Creation time, Unix timestamp (seconds) |
 | \`finished_at\` | integer \\| null | Time the task succeeded or failed; \`null\` while still running |
 | \`error\` | object \\| null | \`{ "message": "..." }\` only on failure |
@@ -77,7 +81,7 @@ curl -L -o result.png "https://api.zroimg.com/open/v1/files/36?exp=1793178000&si
 - \`Range\` requests are supported (videos can resume downloads and support seeking); append \`&download=1\` to the URL to download it as an attachment.
 Download results you need to keep long-term to your own storage, and don't show these links directly to end users.
 ## Failed tasks {#failed}
-When \`status\` is \`failed\`, \`error.message\` explains the reason, and the credits in \`cost_points\` have already been refunded to your account automatically; no further action is needed. You can adjust the parameters and resubmit.
+When \`status\` is \`failed\`, \`error.message\` explains the reason, and the amount in \`cost_points\` have already been refunded to your account automatically; no further action is needed. You can adjust the parameters and resubmit.
 ## List tasks {#list-tasks}
 ~~~http
 GET /open/v1/tasks?limit=20&page=1&status=succeeded&type=image

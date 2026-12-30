@@ -42,7 +42,7 @@
       "history": "创作历史",
       "favorites": "收藏合集",
       "submissions": "我的投稿",
-      "credits": "积分购买",
+      "credits": "余额充值",
       "billing": "我的订单",
       "tickets": "意见反馈",
       "settings": "账户设置"
@@ -58,7 +58,7 @@
   },
   "me": {
     "title": "我的",
-    "points": "积分余额",
+    "points": "账户余额",
     "language": "语言",
     "darkMode": "深色模式"
   }

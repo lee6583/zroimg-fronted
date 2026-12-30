@@ -29,10 +29,11 @@ GET /open/v1/models
       "maxReferenceImages": 1,
       "defaults": { "mode": "text_to_image", "ratio": "1:1", "quality": "low", "count": 1 },
       "pricing": {
+        "currency": "CNY",
         "unit": "image",
         "items": [
-          { "mode": "text_to_image", "quality": "low", "points": 10 },
-          { "mode": "text_to_image", "quality": "medium", "points": 15 }
+          { "mode": "text_to_image", "quality": "low", "price_cent": 10, "points": 10 },
+          { "mode": "text_to_image", "quality": "medium", "price_cent": 15, "points": 15 }
         ]
       },
       "description": "Модель генерации изображений по умолчанию"
@@ -49,10 +50,11 @@ GET /open/v1/models
       "maxReferenceImages": 9,
       "defaults": { "mode": "text_to_video", "ratio": "16:9", "resolution": "720p", "duration": 6 },
       "pricing": {
+        "currency": "CNY",
         "unit": "request",
         "items": [
-          { "mode": "text_to_video", "resolution": "720p", "points": 40, "unit": "request" },
-          { "mode": "image_to_video", "resolution": "720p", "points": 40, "unit": "request", "reference_image_points": 0 }
+          { "mode": "text_to_video", "resolution": "720p", "price_cent": 40, "points": 40, "unit": "request" },
+          { "mode": "image_to_video", "resolution": "720p", "price_cent": 40, "points": 40, "unit": "request", "reference_image_price_cent": 0, "reference_image_points": 0 }
         ]
       }
     }
@@ -87,11 +89,11 @@ GET /open/v1/models
 | \`image_to_video\` | Видео | Генерация видео на основе референсных изображений |
 Уровни качества изображений \`low\`, \`medium\` и \`high\` соответствуют выходному разрешению примерно 1K, 2K и 4K; \`auto\` тарифицируется как \`medium\`.
 ## Поля тарификации {#pricing}
-\`pricing.unit\` определяет, как считаются баллы:
-- \`image\`: баллы за одно изображение × количество изображений \`n\`.
-- \`second\`: баллы за секунду × длительность видео \`duration\`.
-- \`request\`: фиксированное количество баллов за одно видео.
-\`pricing.items\` содержит цены \`points\` в разрезе режима и качества (для изображений) или режима и разрешения (для видео). Позиции для генерации видео по изображению могут содержать \`reference_image_points\` — дополнительные баллы за каждое референсное изображение.
-Итоговая сумма списания — это \`cost_points\` из ответа метода отправки; правила те же, что и на сайте, см. [Баллы и оплата](/docs/billing#pricing-units).
+\`pricing.unit\` определяет, как рассчитываются расходы:
+- \`image\`: цена за одно изображение × количество изображений \`n\`.
+- \`second\`: цена за секунду × длительность видео \`duration\`.
+- \`request\`: фиксированное стоимость за одно видео.
+Цена \`price_cent\` указана в фэнях CNY. При генерации видео по изображениям может взиматься доплата \`reference_image_price_cent\` за каждый референс. Поля \`points\` и \`reference_image_points\` для совместимости содержат те же значения.
+Итоговая сумма списания — это \`cost_cent\` из ответа метода отправки; правила те же, что и на сайте, см. [Баланс и оплата](/docs/billing#pricing-units).
 `,
 };

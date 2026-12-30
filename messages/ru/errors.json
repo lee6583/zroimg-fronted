@@ -26,7 +26,7 @@
     "emailAlreadyRegistered": "Эта эл. почта уже зарегистрирована",
     "verificationCodeInvalid": "Неверный или просроченный код подтверждения",
     "sliderVerificationFailed": "Проверка безопасности не пройдена. Попробуйте ещё раз",
-    "pointsInsufficient": "Недостаточно баллов. Сначала пополните баланс",
+    "pointsInsufficient": "Недостаточно средств. Сначала пополните баланс",
     "fileTooLarge": "Размер файла превышает лимит",
     "unsupportedFileType": "Неподдерживаемый тип файла"
   },

@@ -42,7 +42,7 @@
   },
   "apiKeys": {
     "title": "API 密钥",
-    "intro": "使用 API 密钥在你自己的程序中调用 ZroImg 开放 API，消耗的是当前账户的积分。请妥善保管密钥，不要在网页或 App 中公开。<docs>查看 API 文档</docs>",
+    "intro": "使用 API 密钥在你自己的程序中调用 ZroImg 开放 API，消耗的是当前账户余额。请妥善保管密钥，不要在网页或 App 中公开。<docs>查看 API 文档</docs>",
     "loading": "正在加载 API 密钥…",
     "retry": "重试",
     "limit": "{max, plural, other {每个账户最多同时拥有 # 个有效密钥。请先吊销不再使用的密钥再创建新密钥。}}",

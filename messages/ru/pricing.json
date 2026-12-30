@@ -1,13 +1,13 @@
 {
   "title": "Выберите подходящий тариф",
   "popular": "Самый популярный",
-  "points": "Баллов: {points, number}",
+  "points": "Зачисление: {points, number, currency}",
   "buy": "Купить",
   "free": {
     "code": "Free",
     "name": "Бесплатный пробный",
-    "credits": "Бесплатная регистрация, баллы — по мере необходимости",
-    "creditsReward": "{points, plural, one {# балл} few {# балла} many {# баллов} other {# балла}} за регистрацию",
+    "credits": "Бесплатная регистрация, пополнение по мере необходимости",
+    "creditsReward": "{points, number, currency} за регистрацию",
     "action": "Зарегистрироваться",
     "features": {
       "start": "Начните пробовать сразу после регистрации",

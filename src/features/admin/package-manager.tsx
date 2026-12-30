@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan, requireYuanInput } from "@/utils/money";
 import clsx from "clsx";
 import { Pencil, Plus, Power, Save, Star, Trash2, X } from "lucide-react";
 import { useState } from "react";
@@ -17,7 +18,6 @@ type PackageForm = {
   name: string;
   description: string;
   amount: string;
-  credits: string;
   highlights: string;
   recommended: boolean;
   enabled: boolean;
@@ -30,7 +30,6 @@ function emptyForm(): PackageForm {
     name: "",
     description: "",
     amount: "",
-    credits: "",
     highlights: "",
     recommended: false,
     enabled: true,
@@ -43,8 +42,7 @@ function formFromPackage(packageItem: AdminPackage): PackageForm {
     code: packageItem.code,
     name: packageItem.name,
     description: packageItem.description ?? "",
-    amount: (packageItem.amountCent / 100).toFixed(2),
-    credits: String(packageItem.credits),
+    amount: centsToYuan(packageItem.amountCent).toFixed(2),
     highlights: (packageItem.highlights ?? []).join("\n"),
     recommended: packageItem.recommended,
     enabled: packageItem.enabled,
@@ -53,15 +51,11 @@ function formFromPackage(packageItem: AdminPackage): PackageForm {
 }
 
 function buildInput(form: PackageForm): SavePackageRequest {
-  const amount = Number(form.amount);
-  const credits = Number(form.credits);
+  const amountCent = requireYuanInput(form.amount, "套餐金额");
   const sort = Number(form.sort);
 
-  if (!Number.isFinite(amount) || amount <= 0) {
+  if (amountCent <= 0) {
     throw new Error("套餐金额必须大于 0");
-  }
-  if (!Number.isFinite(credits) || !Number.isInteger(credits) || credits <= 0) {
-    throw new Error("套餐积分必须是大于 0 的整数");
   }
   if (!Number.isFinite(sort) || !Number.isInteger(sort)) {
     throw new Error("排序值必须是整数");
@@ -80,8 +74,7 @@ function buildInput(form: PackageForm): SavePackageRequest {
     code: form.code.trim(),
     name: form.name.trim(),
     description: form.description.trim(),
-    amountCent: Math.round(amount * 100),
-    credits,
+    amountCent,
     highlights,
     recommended: form.recommended,
     enabled: form.enabled,
@@ -227,7 +220,7 @@ export function PackageManager(props: PackageManagerProps) {
     <div className={workspace.workspace}>
       <header className={workspace.header}>
         <div className={workspace.headerCopy}>
-          <h1 className="page-title">积分套餐</h1>
+          <h1 className="page-title">充值套餐</h1>
         </div>
         <div className={workspace.headerActions}>
           <button className={workspace.primaryAction} type="button" onClick={startCreate}>
@@ -245,7 +238,6 @@ export function PackageManager(props: PackageManagerProps) {
               <colgroup>
                 <col />
                 <col className={workspace.colSm} />
-                <col className={workspace.colSm} />
                 <col className={workspace.colStatus} />
                 <col className={workspace.colSm} />
                 <col className={workspace.colSm} />
@@ -255,7 +247,6 @@ export function PackageManager(props: PackageManagerProps) {
                 <tr>
                   <th>套餐</th>
                   <th>价格</th>
-                  <th>积分</th>
                   <th>状态</th>
                   <th>推荐</th>
                   <th>排序</th>
@@ -280,9 +271,6 @@ export function PackageManager(props: PackageManagerProps) {
                       </div>
                     </td>
                     <td className={workspace.numeric}>{packageItem.amountText}</td>
-                    <td className={workspace.numeric}>
-                      {packageItem.credits.toLocaleString("zh-CN")}
-                    </td>
                     <td>
                       <span
                         className={clsx(
@@ -358,7 +346,7 @@ export function PackageManager(props: PackageManagerProps) {
             </table>
           </div>
         ) : (
-          <div className={workspace.empty}>还没有积分套餐</div>
+          <div className={workspace.empty}>还没有充值套餐</div>
         )}
       </section>
 
@@ -378,7 +366,7 @@ export function PackageManager(props: PackageManagerProps) {
           >
             <header className={workspace.drawerHeader}>
               <h2 id="package-editor-title" className={workspace.drawerTitle}>
-                {editingId ? "编辑积分套餐" : "新建积分套餐"}
+                {editingId ? "编辑充值套餐" : "新建充值套餐"}
               </h2>
               <button
                 className={workspace.iconAction}
@@ -422,17 +410,7 @@ export function PackageManager(props: PackageManagerProps) {
                       value={form.amount}
                       onChange={(event) => updateForm("amount", event.target.value)}
                     />
-                    <span className={workspace.fieldHint}>保存时自动转换为分</span>
-                  </label>
-                  <label className={workspace.fieldGroup}>
-                    <span className={workspace.fieldLabel}>积分数量</span>
-                    <input
-                      className={workspace.formField}
-                      type="number"
-                      min="1"
-                      value={form.credits}
-                      onChange={(event) => updateForm("credits", event.target.value)}
-                    />
+                    <span className={workspace.fieldHint}>到账余额等于实付金额，最多两位小数</span>
                   </label>
                   <label className={workspace.fieldGroup}>
                     <span className={workspace.fieldLabel}>排序</span>

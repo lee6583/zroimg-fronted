@@ -26,7 +26,7 @@
     "emailAlreadyRegistered": "This email is already registered",
     "verificationCodeInvalid": "Verification code is incorrect or expired",
     "sliderVerificationFailed": "Security check failed. Please try again.",
-    "pointsInsufficient": "Not enough credits. Please top up first.",
+    "pointsInsufficient": "Insufficient balance. Top up first.",
     "fileTooLarge": "File is too large",
     "unsupportedFileType": "Unsupported file type"
   },

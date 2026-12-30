@@ -22,6 +22,8 @@ GET /open/v1/tasks/{id}
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
+  "currency": "CNY",
+  "cost_cent": 15,
   "cost_points": 15,
   "created_at": 1793090482,
   "finished_at": 1793090513,
@@ -48,7 +50,9 @@ GET /open/v1/tasks/{id}
 | \`type\` | string | \`image\` или \`video\` |
 | \`mode\` | string | Фактически использованный режим генерации |
 | \`prompt\` | string | Отправленный промпт |
-| \`cost_points\` | integer | Баллы, списанные при отправке; для неудавшихся задач возвращаются автоматически |
+| \`currency\` | string | Валюта, всегда \`CNY\` |
+| \`cost_cent\` | integer | Сумма списания в фэнях CNY |
+| \`cost_points\` | integer | Поле для совместимости, равно \`cost_cent\` |
 | \`created_at\` | integer | Время создания, Unix-время (в секундах) |
 | \`finished_at\` | integer \\| null | Время успешного или неуспешного завершения; \`null\`, пока задача не завершена |
 | \`error\` | object \\| null | Только при ошибке — \`{ "message": "..." }\` |
@@ -77,7 +81,7 @@ curl -L -o result.png "https://api.zroimg.com/open/v1/files/36?exp=1793178000&si
 - Поддерживаются запросы \`Range\` (видео можно докачивать и перематывать при просмотре); если добавить к адресу \`&download=1\`, файл скачается как вложение.
 Результаты, которые нужно хранить долго, скачивайте в своё хранилище и не показывайте эти ссылки напрямую конечным пользователям.
 ## Неудавшиеся задачи {#failed}
-Если \`status\` равен \`failed\`, причина указана в \`error.message\`, а баллы в размере \`cost_points\` уже автоматически возвращены на аккаунт — никаких действий не требуется. Можно изменить параметры и отправить задачу заново.
+Если \`status\` равен \`failed\`, причина указана в \`error.message\`, а средства в размере \`cost_points\` уже автоматически возвращены на аккаунт — никаких действий не требуется. Можно изменить параметры и отправить задачу заново.
 ## Список задач {#list-tasks}
 ~~~http
 GET /open/v1/tasks?limit=20&page=1&status=succeeded&type=image
