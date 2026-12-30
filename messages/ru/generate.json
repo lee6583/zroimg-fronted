@@ -34,7 +34,7 @@
   },
   "settings": {
     "title": "Настройки генерации",
-    "summary": "{ratio} · Ориентировочно {points, number} баллов",
+    "summary": "{ratio} · Ориентировочно {points, number, currency}",
     "compactSummary": "{model} · {ratio} · {quality} · {count, plural, one {# изобр.} few {# изобр.} many {# изобр.} other {# изобр.}}",
     "mode": "Режим",
     "model": "Модель",
@@ -42,14 +42,14 @@
     "resolution": "Разрешение",
     "count": "Количество изображений",
     "estimating": "Расчёт стоимости",
-    "estimate": "Ориентировочная стоимость: {points, number} баллов",
+    "estimate": "Ориентировочная стоимость: {points, number, currency}",
     "done": "Готово"
   },
   "composer": {
     "placeholder": "Опишите нужное изображение...",
     "placeholderEdit": "Опишите, что нужно изменить на референсе...",
-    "cost": "Ориентировочно {points, number} баллов",
-    "insufficient": "Недостаточно баллов",
+    "cost": "Ориентировочно {points, number, currency}",
+    "insufficient": "Недостаточно средств",
     "referenceName": "Референс {id}",
     "removeReference": "Удалить референс",
     "upload": "Загрузить референс",
@@ -71,7 +71,7 @@
       "city": "Закат над городом будущего",
       "sakura": "Сад сакуры в стиле акварели"
     },
-    "detail": "{quality} · {ratio} · {count, plural, one {# изобр.} few {# изобр.} many {# изобр.} other {# изобр.}} · {points, number} баллов",
+    "detail": "{quality} · {ratio} · {count, plural, one {# изобр.} few {# изобр.} many {# изобр.} other {# изобр.}} · {points, number, currency}",
     "meta": "{status} · {detail}",
     "waiting": "Создаём изображение",
     "retrying": "Прошлый запрос не удался, выполняется автоматический повтор",

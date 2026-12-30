@@ -1,3 +1,4 @@
+import { centsToYuan } from "@/utils/money";
 import { useTranslations } from "next-intl";
 import { translateApiError } from "@/i18n/api-error";
 import { isVideoMode, VideoPointsShortageError } from "./video-submit";
@@ -16,7 +17,7 @@ export function useVideoText() {
 
   function errorText(error: unknown) {
     if (error instanceof VideoPointsShortageError) {
-      return t("errors.insufficientPoints", { points: error.shortagePoints });
+      return t("errors.insufficientPoints", { points: centsToYuan(error.shortagePoints) });
     }
     return translateApiError(error, tError);
   }

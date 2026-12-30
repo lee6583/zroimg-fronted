@@ -36,7 +36,7 @@
     "referenceTrimmed": "新模型最多支持 {max, number} 张参考图，已移除最后 {removed, number} 张",
     "referenceLimit": "最多上传 {max, number} 张参考图，超出的图片未上传",
     "resolutionAuto": "自动",
-    "priceDetail": "预计 {total, number} 积分 · {billing, select, request {每条 {unit, number} 积分} other {{unit, number} 积分/秒 × {seconds, number} 秒}}{refs, plural, =0 {} other { + 参考图 # 张 × {refPoints, number}}}",
+    "priceDetail": "预计 {total, number, currency} · {billing, select, request {每条 {unit, number, currency}} other {{unit, number, currency}/秒 × {seconds, number} 秒}}{refs, plural, =0 {} other { + 参考图 # 张 × {refPoints, number, currency}}}",
     "fileTooLarge": "「{name}」超过 {max} MB，未上传",
     "fileTypeInvalid": "「{name}」格式不支持，仅支持 PNG、JPEG、WebP",
     "uploadFailed": "「{name}」上传失败：{reason}",
@@ -47,7 +47,7 @@
     "promptRequired": "请输入视频提示词",
     "paramsIncomplete": "视频参数尚未配置完整",
     "referenceRequired": "图生视频需要上传参考图片",
-    "insufficientPoints": "积分不足，还需要 {points, number} 积分",
+    "insufficientPoints": "余额不足，还差 {points, number, currency}",
     "referenceMin": "当前模型至少需要 {min, number} 张参考图"
   },
   "frame": {
@@ -85,7 +85,7 @@
     "duration": "时长",
     "ratio": "比例",
     "resolution": "分辨率",
-    "points": "消耗积分",
+    "points": "扣费金额",
     "createdAt": "创建时间",
     "references": "参考图 {count, number} 张",
     "moreReferences": "+{count, number}"
@@ -103,5 +103,42 @@
     "retryIncomplete": "任务参数不完整，请在视频设置中重新提交",
     "download": "下载",
     "downloadLabel": "下载视频"
+  },
+  "rose": {
+    "mediaMode": "参考素材生成",
+    "minimumOutput": "当前参考素材组合要求成片至少 5 秒",
+    "referenceMode": "参考方式",
+    "frames": "首尾帧",
+    "standard": "普通参考",
+    "first_frame": "首帧",
+    "last_frame": "尾帧（可选）",
+    "video": "参考视频",
+    "audio": "参考音频",
+    "options": "可选参数",
+    "default": "由模型决定",
+    "enabled": "开启",
+    "disabled": "关闭",
+    "referencesCleared": "已清空原参考素材",
+    "countLimit": "还可上传 {max, number} 份素材",
+    "invalidReference": "素材格式或时长不符合当前模型要求",
+    "fileLimit": "最多 {count, number} 份，每份不超过 {size, number} MB",
+    "totalDuration": "，累计不超过 {seconds, number} 秒",
+    "videoSurcharge": " · 含参考视频费用 ¥{price, number}",
+    "fields": {
+      "generate_audio": "生成音频",
+      "watermark": "水印",
+      "interpolate": "插帧",
+      "face_privacy": "人脸隐私",
+      "face_split": "人脸分离",
+      "seed": "随机种子",
+      "fps": "帧率",
+      "width": "宽度",
+      "height": "高度",
+      "sampler_steps": "采样步数",
+      "prompt_extend": "扩写提示词",
+      "negative_prompt": "负面提示词",
+      "preset": "预设",
+      "task_type": "任务类型"
+    }
   }
 }

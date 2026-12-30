@@ -4,7 +4,7 @@ export const apiVideos: DocsPageContent = {
   navTitle: "视频生成",
   title: "视频生成 API",
   description:
-    "POST /open/v1/videos/generations 提交文生视频和图生视频任务，可指定时长、比例、分辨率和多张参考图，返回异步任务对象与本次消耗的积分。",
+    "POST /open/v1/videos/generations 提交文生视频和图生视频任务，可指定时长、比例、分辨率和多张参考图，返回异步任务对象与本次费用。",
   body: `
 ## 提交视频生成任务 {#create}
 ~~~http
@@ -28,10 +28,10 @@ POST /open/v1/videos/generations
 > 是否带音频目前由模型决定，接口暂不提供开关。
 ## 计费 {#billing}
 视频模型的 \`pricing.unit\` 可能是：
-- \`second\`：按秒计费，积分 = 每秒积分 × \`duration\`。
-- \`request\`：按条计费，每条视频固定积分。
-- 图生视频可能对每张参考图额外收取 \`reference_image_points\`。
-提交时立即按 \`cost_points\` 扣除积分，失败自动退还。详见 [积分与计费](/docs/billing)。
+- \`second\`：按秒计费，费用 = 每秒单价 × \`duration\`。
+- \`request\`：按条计费，每条视频固定收费。
+- 图生视频可能对每张参考图额外收取 \`reference_image_price_cent\`。
+提交时立即按 \`cost_cent\` 从余额扣费，失败自动退还。详见 [余额与计费](/docs/billing)。
 ## 结果 {#result}
 任务成功后，\`GET /tasks/{id}\` 返回的 \`data\` 中包含 \`type\` 为 \`video\` 的结果：
 ~~~json

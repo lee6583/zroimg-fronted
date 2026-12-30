@@ -1,5 +1,6 @@
 "use client";
 
+import { formatCny } from "@/utils/money";
 import clsx from "clsx";
 import { Plus, Settings2, Star, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -57,16 +58,16 @@ function pricingText(model: AdminGenerationModel) {
   if (model.modelType === "video") {
     const unit = model.videoBillingUnit === "request" ? "条" : "秒";
     const parts = model.supportedResolutions.map((resolution) => {
-      const points = model.pointsPerSecondByResolution[resolution] ?? "-";
+      const points = model.pointsPerSecondByResolution[resolution];
       const label = resolution === "adaptive" ? "自动" : resolution;
-      return `${label} ${points}/${unit}`;
+      return `${label} ${points == null ? "-" : formatCny(points)}/${unit}`;
     });
     return parts.join(" · ");
   }
 
   const parts = model.supportedQualities.map((quality) => {
-    const points = model.pointsByQuality[quality] ?? "-";
-    return `${qualityLabels[quality] ?? quality} ${points}`;
+    const points = model.pointsByQuality[quality];
+    return `${qualityLabels[quality] ?? quality} ${points == null ? "-" : formatCny(points)}`;
   });
   return parts.join(" · ");
 }

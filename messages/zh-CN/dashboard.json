@@ -7,13 +7,13 @@
     "generated": "生成总数",
     "monthlyGenerated": "本月生成",
     "favorites": "收藏总数",
-    "balance": "剩余积分"
+    "balance": "当前余额"
   },
   "quickActions": {
     "label": "快捷入口",
     "generate": "图片生成",
     "video": "视频创作",
-    "credits": "购买积分",
+    "credits": "余额充值",
     "orders": "我的订单"
   },
   "recent": {
@@ -23,10 +23,10 @@
   "checkIn": {
     "title": "每日签到",
     "streak": "连续 {days, number} 天",
-    "reward": "+{points, number} 积分",
+    "reward": "+{points, number, currency}",
     "weekLabel": "本周签到",
     "weekDays": "本周 {days, number} 天",
-    "dailyPoints": "每日 +{points, number} 积分",
+    "dailyPoints": "每日 +{points, number, currency}",
     "actions": {
       "claim": "立即签到",
       "claimed": "今日已签到",

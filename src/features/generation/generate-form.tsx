@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { Menu, MessageSquarePlus, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -51,7 +52,7 @@ type GenerateFormProps = {
 
 const maxGenerationInputs = 1;
 // Java 积分不足时返回的固定 message（尚无 errorCode），只用于判断，不直接展示。
-const insufficientPointsMessage = "积分不足";
+const insufficientBalanceMessages = new Set(["余额不足", "积分不足"]);
 
 export function GenerateForm(props: GenerateFormProps) {
   const initialChats = props.initialChats;
@@ -119,7 +120,7 @@ export function GenerateForm(props: GenerateFormProps) {
     .filter(isTaskPending)
     .map((task) => `${task.id}:${task.status}`)
     .join("|");
-  const summary = t("settings.summary", { ratio: options.ratio, points: estimate });
+  const summary = t("settings.summary", { ratio: options.ratio, points: centsToYuan(estimate) });
   const activeModel = modelOptions.find((item) => item.modelCode === options.modelCode);
   const compactSummary = t("settings.compactSummary", {
     model: activeModel?.modelName ?? options.modelCode,
@@ -514,7 +515,7 @@ export function GenerateForm(props: GenerateFormProps) {
   }
 
   function showError(error: unknown) {
-    if (error instanceof Error && error.message === insufficientPointsMessage) {
+    if (error instanceof Error && insufficientBalanceMessages.has(error.message)) {
       setErrorCost(estimate);
       setNotice(null);
       return;

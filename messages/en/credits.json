@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Buy Credits"
+    "title": "Top up"
   },
-  "title": "Buy Credits",
+  "title": "Top up",
   "overview": {
     "label": "Orders and balance overview",
     "pendingOrders": "Pending orders",
@@ -18,10 +18,9 @@
     }
   },
   "packages": {
-    "title": "Packages",
+    "title": "Top-up packages",
     "popular": "Most popular",
-    "points": "{points, number} credits",
-    "payableWithFee": "Fee included, total {amount}",
+    "points": "Adds {points, number, currency}",
     "buy": "Buy now",
     "creating": "Creating",
     "unavailable": "Unavailable"
@@ -30,25 +29,23 @@
     "name": "Enterprise",
     "line": "More creative capacity for teams, brands, and long-term projects.",
     "features": {
-      "points": "{points, number} credits, ideal for team collaboration",
       "materials": "Covers bulk assets, campaign visuals, and brand materials",
       "members": "Built for steady, long-term output across many members",
       "projects": "Ideal for project pre-research and live campaigns"
     }
   },
   "custom": {
-    "title": "Custom amount",
+    "title": "Custom top-up",
     "amountLabel": "Custom amount",
     "currencySymbol": "¥",
-    "placeholder": "Enter amount",
-    "credits": "Credits received",
-    "fee": "Fee",
+    "placeholder": "Enter a top-up amount",
+    "credits": "Amount added",
     "payable": "Total payable",
     "submit": "Confirm payment of {amount}",
     "submitShort": "Pay now",
     "creating": "Creating",
-    "summary": "Pay {amount} · {points, number} credits",
+    "summary": "Pay {amount} · Adds {points, number, currency}",
     "invalidAmount": "Enter an amount between {min} and {max}",
-    "overMax": "A single purchase can't exceed {max}"
+    "overMax": "The top-up amount cannot exceed {max}"
   }
 }

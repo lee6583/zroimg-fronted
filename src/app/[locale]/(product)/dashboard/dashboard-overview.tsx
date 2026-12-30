@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import Image from "next/image";
 import {
   CalendarDays,
@@ -88,7 +89,7 @@ export function DashboardOverview(props: DashboardOverviewProps) {
   }
 
   function formatCount(value: number) {
-    return format.number(value, "points");
+    return format.number(value, "count");
   }
 
   return (
@@ -112,7 +113,7 @@ export function DashboardOverview(props: DashboardOverviewProps) {
           />
           <MetricCard
             label={t("metrics.balance")}
-            value={formatCount(balance)}
+            value={format.number(centsToYuan(balance), "currency")}
             icon={WalletCards}
           />
         </div>

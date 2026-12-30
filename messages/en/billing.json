@@ -18,17 +18,17 @@
     "columns": {
       "orderNo": "Order No.",
       "amount": "Amount",
-      "points": "Credits",
+      "points": "Amount added",
       "payChannel": "Payment method",
       "status": "Status",
       "createTime": "Created",
       "payTime": "Paid",
       "actions": "Actions"
     },
-    "pointsValue": "{points, number} credits",
+    "pointsValue": "{points, number, currency}",
     "empty": {
       "title": "No orders yet",
-      "text": "After you buy credits, your orders and their status will show up here.",
+      "text": "Your top-up orders and their status will appear here.",
       "action": "Top up"
     },
     "actions": {
@@ -57,16 +57,16 @@
       "amount": "Amount paid",
       "rechargeAmount": "Top-up amount",
       "fee": "Top-up fee",
-      "points": "Credits received",
+      "points": "Amount added",
       "payChannel": "Payment method",
       "status": "Order status",
       "createTime": "Created",
       "expireTime": "Expires"
     },
-    "pointsValue": "{points, number} credits",
+    "pointsValue": "{points, number, currency}",
     "actions": {
       "viewOrders": "View my orders",
-      "buyAgain": "Buy credits again",
+      "buyAgain": "Top up again",
       "pay": "Confirm payment",
       "paying": "Starting payment",
       "cancel": "Cancel payment",

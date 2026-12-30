@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { getPastedImages } from "@/utils/clipboard-images";
 import {
@@ -79,7 +80,7 @@ export function PromptComposer({ textarea, ...props }: PromptComposerProps) {
     element.style.height = `${element.scrollHeight}px`;
   }, [prompt]);
 
-  let costText = t("composer.cost", { points: estimate });
+  let costText = t("composer.cost", { points: centsToYuan(estimate) });
   if (hasCostError) {
     costText = t("composer.insufficient");
   }

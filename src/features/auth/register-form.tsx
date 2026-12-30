@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import { useEffect, useRef, useState } from "react";
 import { Gift, Hash, Mail, ShieldCheck, UserRound } from "lucide-react";
 import type { Messages } from "next-intl";
@@ -390,7 +391,7 @@ export function RegisterForm(props: RegisterFormProps) {
           <Gift className={styles.authForm__rewardIcon} />
           <div>
             <p className={styles.authForm__rewardTitle}>
-              {t("rewardTitle", { points: rewardPoints })}
+              {t("rewardTitle", { points: centsToYuan(rewardPoints) })}
             </p>
             <p className={styles.authForm__rewardText}>{t("rewardText")}</p>
           </div>

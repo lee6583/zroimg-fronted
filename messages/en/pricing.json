@@ -1,13 +1,13 @@
 {
   "title": "Choose the plan that fits you",
   "popular": "Most popular",
-  "points": "{points, number} credits",
+  "points": "Adds {points, number, currency}",
   "buy": "Buy now",
   "free": {
     "code": "Free",
     "name": "Free Trial",
-    "credits": "Free sign-up, buy credits as needed",
-    "creditsReward": "{points, plural, one {# credit} other {# credits}} on sign-up",
+    "credits": "Sign up for free and top up as needed",
+    "creditsReward": "Get {points, number, currency} on sign-up",
     "action": "Sign up to try",
     "features": {
       "start": "Start exploring right after sign-up",

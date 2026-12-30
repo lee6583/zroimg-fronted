@@ -1,3 +1,4 @@
+import { formatCny } from "@/utils/money";
 import clsx from "clsx";
 import { Search } from "lucide-react";
 import Link from "next/link";
@@ -160,9 +161,7 @@ export default async function AdminOrdersPage(props: AdminOrdersPageProps) {
                         <span className={workspace.truncate}>
                           {order.packageName || "自定义充值"}
                         </span>
-                        <span className={workspace.secondaryText}>
-                          {order.credits.toLocaleString("zh-CN")} 积分
-                        </span>
+                        <span className={workspace.secondaryText}>{formatCny(order.credits)}</span>
                       </div>
                     </td>
                     <td>
@@ -188,7 +187,7 @@ export default async function AdminOrdersPage(props: AdminOrdersPageProps) {
                             className={workspace.secondaryText}
                             title={order.creditsErrorReason}
                           >
-                            积分发放失败
+                            余额入账失败
                           </span>
                         ) : null}
                       </div>

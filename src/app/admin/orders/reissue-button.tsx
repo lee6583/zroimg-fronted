@@ -39,7 +39,7 @@ export function ReissueButton(props: ReissueButtonProps) {
         onClick={reissueCredits}
       >
         <RotateCcw size={14} aria-hidden="true" />
-        {isPending ? "补发中" : "补发积分"}
+        {isPending ? "补发中" : "补发余额"}
       </button>
       {message ? <p className="text-sm text-red-600">{message}</p> : null}
     </div>

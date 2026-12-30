@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { useFormatter, useTranslations } from "next-intl";
@@ -187,7 +188,7 @@ export function MobileTabBar<K extends string>(props: MobileTabBarProps<K>) {
           </div>
           <Link href="/credits" className={mobileMenuStyles.mobileMenu__points} onClick={closeMe}>
             <span className={mobileMenuStyles.mobileMenu__pointsValue}>
-              {format.number(account.totalPoints, "points")}
+              {format.number(centsToYuan(account.totalPoints), "currency")}
             </span>
             <span className={mobileMenuStyles.mobileMenu__pointsLabel}>{t("me.points")}</span>
           </Link>

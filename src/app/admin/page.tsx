@@ -1,3 +1,4 @@
+import { formatCny } from "@/utils/money";
 import clsx from "clsx";
 import { ArrowDownRight, ArrowUpRight, ChevronRight, Minus } from "lucide-react";
 import Link from "next/link";
@@ -286,7 +287,7 @@ export default async function AdminPage(props: AdminPageProps) {
                     <th className={styles.numericCell}>成功</th>
                     <th className={styles.numericCell}>失败</th>
                     <th className={styles.numericCell}>成功率</th>
-                    <th className={styles.numericCell}>消耗积分</th>
+                    <th className={styles.numericCell}>扣费</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -312,7 +313,7 @@ export default async function AdminPage(props: AdminPageProps) {
                         {formatNumber(row.failed)}
                       </td>
                       <td className={styles.numericCell}>{formatRate(row.successRate)}</td>
-                      <td className={styles.numericCell}>{formatNumber(row.points)}</td>
+                      <td className={styles.numericCell}>{formatCny(row.points)}</td>
                     </tr>
                   ))}
                 </tbody>

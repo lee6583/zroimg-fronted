@@ -23,14 +23,14 @@ response = requests.get(
     timeout=30,
 )
 response.raise_for_status()
-print(response.json())  # {"points": 1280}`,
+print(response.json())  # {"currency": "CNY", "balance_cent": 1280, "points": 1280}`,
   javascript: `const API_KEY = "${key}";
 
 const response = await fetch("${apiUrl}/balance", {
   headers: { Authorization: "Bearer " + API_KEY },
 });
 if (!response.ok) throw new Error(await response.text());
-console.log(await response.json()); // { points: 1280 }`,
+console.log(await response.json()); // { currency: "CNY", balance_cent: 1280, points: 1280 }`,
 };
 
 const listModels: CodeExample = {
@@ -96,7 +96,7 @@ response = requests.post(
 )
 response.raise_for_status()
 task = response.json()
-print(task["id"], task["status"], task["cost_points"])`,
+print(task["id"], task["status"], task["cost_cent"])`,
   javascript: `const API_KEY = "${key}";
 
 const response = await fetch("${apiUrl}/images/generations", {
@@ -117,7 +117,7 @@ const response = await fetch("${apiUrl}/images/generations", {
 });
 if (!response.ok) throw new Error(await response.text());
 const task = await response.json();
-console.log(task.id, task.status, task.cost_points);`,
+console.log(task.id, task.status, task.cost_cent);`,
 };
 
 const imagesEdit: CodeExample = {
@@ -205,7 +205,7 @@ response = requests.post(
 )
 response.raise_for_status()
 task = response.json()
-print(task["id"], task["cost_points"])`,
+print(task["id"], task["cost_cent"])`,
   javascript: `const API_KEY = "${key}";
 const VIDEO_MODEL = "YOUR_VIDEO_MODEL_ID"; // an id with type "video" from GET /models
 
@@ -226,7 +226,7 @@ const response = await fetch("${apiUrl}/videos/generations", {
 });
 if (!response.ok) throw new Error(await response.text());
 const task = await response.json();
-console.log(task.id, task.cost_points);`,
+console.log(task.id, task.cost_cent);`,
 };
 
 const taskGet: CodeExample = {
@@ -316,7 +316,7 @@ response = requests.post(
 response.raise_for_status()
 result = response.json()
 print(result["prompt"])
-print("cost:", result["cost_points"], "balance:", result["balance"])`,
+print("cost:", result["cost_cent"], "balance:", result["balance_cent"])`,
   javascript: `const API_KEY = "${key}";
 
 const response = await fetch("${apiUrl}/prompts/polish", {
@@ -330,7 +330,7 @@ const response = await fetch("${apiUrl}/prompts/polish", {
 if (!response.ok) throw new Error(await response.text());
 const result = await response.json();
 console.log(result.prompt);
-console.log("cost:", result.cost_points, "balance:", result.balance);`,
+console.log("cost:", result.cost_cent, "balance:", result.balance_cent);`,
 };
 
 const endToEnd: CodeExample = {
@@ -390,7 +390,7 @@ def wait(task_id, interval=4, timeout=900):
 
 if __name__ == "__main__":
     task = submit("An isometric cozy reading room, warm evening light, highly detailed")
-    print(f"submitted {task['id']}, cost {task['cost_points']} points")
+    print(f"submitted {task['id']}, cost {task['cost_cent']} CNY cents")
 
     result = wait(task["id"])
     for index, item in enumerate(result["data"]):
@@ -401,7 +401,7 @@ if __name__ == "__main__":
             file.write(content)
         print("saved", filename)
 
-    print("balance:", call("GET", "/balance")["points"])`,
+    print("balance (CNY cents):", call("GET", "/balance")["balance_cent"])`,
   javascript: `// Generate an image with the ZroImg API and save the results.
 // Node.js 18+ (built-in fetch). Save as generate.mjs and run: node generate.mjs
 import { writeFile } from "node:fs/promises";
@@ -459,7 +459,7 @@ async function wait(taskId, intervalMs = 4000, timeoutMs = 900_000) {
 }
 
 const task = await submit("An isometric cozy reading room, warm evening light, highly detailed");
-console.log("submitted", task.id, "cost", task.cost_points, "points");
+console.log("submitted", task.id, "cost", task.cost_cent, "CNY cents");
 
 const result = await wait(task.id);
 for (const [index, item] of result.data.entries()) {
@@ -470,8 +470,8 @@ for (const [index, item] of result.data.entries()) {
   console.log("saved", filename);
 }
 
-const { points } = await call("GET", "/balance");
-console.log("balance:", points);`,
+const { balance_cent } = await call("GET", "/balance");
+console.log("balance (CNY cents):", balance_cent);`,
 };
 
 export const codeExamples = {

@@ -165,6 +165,7 @@ type MediaPreview = {
 };
 
 type MediaAsset = {
+  durationMs?: number | null;
   id: string;
   originalName: string | null;
   mediaType: string;

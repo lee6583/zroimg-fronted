@@ -24,8 +24,8 @@ export const formats = {
     weekday: { weekday: "short" },
   },
   number: {
-    // 积分：整数，带千分位
-    points: { maximumFractionDigits: 0 },
+    // 次数和订单笔数：整数，带千分位
+    count: { maximumFractionDigits: 0 },
     // 订单金额：人民币
     currency: { style: "currency", currency: "CNY" },
     percent: { style: "percent", maximumFractionDigits: 0 },

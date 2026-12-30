@@ -9,14 +9,14 @@ export const quickstart: DocsPageContent = {
 ## 1. Sign up and log in {#register}
 1. Open the [sign-up page](/register), enter your email and complete verification.
 2. Set a username and password; you are logged in automatically once registration is complete.
-3. New users may receive sign-up bonus credits; see the sign-up page for the current offer.
+3. New users may receive sign-up funds; see the sign-up page for the current offer.
 > [!TIP]
 > If you forget your password, use "Forgot password" on the [login page](/login) to reset it with an email verification code.
 ## 2. Get credits {#credits}
 Generating images and videos and using AI polish all consume credits. Ways to get credits:
 - **Daily check-in**: on the [Dashboard](/dashboard), click "Check in" to claim today's credits.
-- **Buy a credit package**: choose a package on [Buy credits](/credits) and pay with Alipay / WeChat Pay; credits are added automatically once payment succeeds. See [Pricing](/pricing) for packages and prices.
-For detailed rules, see [Credits and billing](/docs/billing).
+- **Buy a credit package**: choose a package on [Top up](/credits) and pay with Alipay / WeChat Pay; credits are added automatically once payment succeeds. See [Pricing](/pricing) for packages and prices.
+For detailed rules, see [Balance and billing](/docs/billing).
 ## 3. Generate your first image {#first-image}
 1. Go to [Image generation](/generate).
 2. Describe the scene you want in the input box at the bottom, for example: **A red fox sitting in the snow in a cedar forest at dawn, soft side lighting, 35mm film look**.
@@ -37,14 +37,14 @@ For detailed rules, see [Credits and billing](/docs/billing).
 4. Select an image to inpaint: paint over the area to change and enter a new description.
 5. The canvas saves automatically, so you can come back and continue at any time.
 ## 6. Polish prompts with AI {#polish}
-If you're not sure how to write a prompt, start with a simple idea and click "AI polish" next to the input box. The polished result replaces the input content, and you can edit it further before generating. The button shows how many credits each polish costs.
+If you're not sure how to write a prompt, start with a simple idea and click "AI polish" next to the input box. The polished result replaces the input content, and you can edit it further before generating. The button shows how much each polish costs.
 ## 7. Manage your works {#manage}
 - [Creation history](/history): view all tasks, their status and credits spent; failed tasks show the reason.
 - [Favorites](/favorites): keep the works you like in one place.
 - [My submissions](/submissions): check the review status of works submitted to the public gallery.
 - [Feedback](/tickets): submit a ticket if you run into problems or have questions about charges.
 ## Next steps {#next-steps}
-- Learn about [Credits and billing](/docs/billing).
+- Learn about [Balance and billing](/docs/billing).
 - Want to use generation in your own programs? Create an API key in [Account settings](/settings#api-keys), then read the [API overview](/docs/api/overview).
 `,
 };

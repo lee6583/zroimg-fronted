@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -116,7 +117,9 @@ export function GenerationSettings(props: GenerationSettingsProps) {
       <SettingGroup
         title={t("settings.count")}
         hint={
-          isEstimating ? t("settings.estimating") : t("settings.estimate", { points: estimate })
+          isEstimating
+            ? t("settings.estimating")
+            : t("settings.estimate", { points: centsToYuan(estimate) })
         }
       >
         <div className={styles.generateForm__optionGridThree}>

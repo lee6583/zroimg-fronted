@@ -28,18 +28,3 @@ export function normalizeRegisterConfig(raw: unknown): RegisterConfig {
     rewardPoints,
   };
 }
-
-/** 后台输入框的值 -> 合法积分；非整数或越界返回 null。 */
-export function parseRewardPointsInput(input: string) {
-  const text = input.trim();
-  if (!/^\d+$/.test(text)) {
-    return null;
-  }
-
-  const points = Number(text);
-  if (points < registerRewardPointsRange.min || points > registerRewardPointsRange.max) {
-    return null;
-  }
-
-  return points;
-}

@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { LoaderCircle, WandSparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -23,11 +24,11 @@ export function PolishButton(props: PolishButtonProps) {
   const t = useTranslations("ui.polish");
   if (!polish.isEnabled) return null;
 
-  let label = t("tooltip", { points: polish.points });
+  let label = t("tooltip", { points: centsToYuan(polish.points) });
   if (polish.isPolishing) {
     label = t("polishing");
   } else if (polish.usesReferences) {
-    label = t("tooltipWithReferences", { points: polish.points });
+    label = t("tooltipWithReferences", { points: centsToYuan(polish.points) });
   }
 
   return (

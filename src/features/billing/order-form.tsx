@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan, parseYuanInput } from "@/utils/money";
 import clsx from "clsx";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -10,8 +11,6 @@ import type {
   PaymentType,
   RechargeRules,
 } from "@/types/orders";
-import { calculateCustomCredits } from "@/utils/credits";
-import { calculateRechargeFeeCent } from "@/utils/recharge";
 import styles from "./order-form.module.css";
 import { translateApiError } from "@/i18n/api-error";
 import { useRouter } from "@/i18n/navigation";
@@ -29,15 +28,12 @@ type DisplayPackage =
       id: string;
       code: string;
       amountCent: number;
-      credits: number;
       copy: PackageCopy;
     }
   | {
       kind: "custom";
       code: string;
-      amountCny: number;
       amountCent: number;
-      credits: number;
       copy: PackageCopy;
     };
 
@@ -87,7 +83,10 @@ export function OrderForm(props: OrderFormProps) {
   const minAmountCny = rules.minAmountCent / 100;
   const maxAmountCny = rules.maxAmountCent / 100;
   const defaultCustomAmount = Math.min(maxAmountCny, Math.max(minAmountCny, 29));
-  const customPackageAmount = Math.min(maxAmountCny, Math.max(minAmountCny, enterpriseAmount));
+  const customPackageCent = Math.min(
+    rules.maxAmountCent,
+    Math.max(rules.minAmountCent, enterpriseAmount * 100),
+  );
 
   const t = useTranslations("credits");
   const tError = useTranslations("errors.api");
@@ -100,18 +99,15 @@ export function OrderForm(props: OrderFormProps) {
   const [isLoading, setLoading] = useState(false);
 
   function formatCny(amountCent: number) {
-    return format.number(amountCent / 100, "currency");
+    return format.number(centsToYuan(amountCent), "currency");
   }
 
-  function getCustomPackageCopy(credits: number): PackageCopy {
+  function getCustomPackageCopy(): PackageCopy {
     return {
       name: t("enterprise.name"),
       line: t("enterprise.line"),
       isPopular: false,
-      features: [
-        t("enterprise.features.points", { points: credits }),
-        ...enterpriseFeatureKeys.map((key) => t(`enterprise.features.${key}`)),
-      ],
+      features: enterpriseFeatureKeys.map((key) => t(`enterprise.features.${key}`)),
     };
   }
 
@@ -120,7 +116,6 @@ export function OrderForm(props: OrderFormProps) {
     id: item.id,
     code: item.code,
     amountCent: item.amountCent,
-    credits: item.credits,
     copy: getPackageCopy(item),
   }));
 
@@ -128,22 +123,16 @@ export function OrderForm(props: OrderFormProps) {
     displayPackages.push({
       kind: "custom",
       code: "ENTERPRISE_2000",
-      amountCny: customPackageAmount,
-      amountCent: Math.round(customPackageAmount * 100),
-      credits: calculateCustomCredits(customPackageAmount, rules.creditsPerYuan),
-      copy: getCustomPackageCopy(calculateCustomCredits(customPackageAmount, rules.creditsPerYuan)),
+      amountCent: customPackageCent,
+      copy: getCustomPackageCopy(),
     });
   }
 
-  const rawAmount = Number(customAmount);
-  const amount = Number.isFinite(rawAmount) ? Math.round(rawAmount * 100) / 100 : 0;
-  const customAmountCent = Math.round(amount * 100);
-  const customFeeCent = calculateRechargeFeeCent(customAmountCent, rules.feeRatePercent);
-  const customPayableCent = customAmountCent + customFeeCent;
-  const customCredits = calculateCustomCredits(amount, rules.creditsPerYuan);
+  const customAmountCent = parseYuanInput(customAmount);
+  const previewCent = customAmountCent ?? 0;
   const customSummary = t("custom.summary", {
-    amount: formatCny(customPayableCent),
-    points: customCredits,
+    amount: formatCny(previewCent),
+    points: centsToYuan(previewCent),
   });
 
   async function submitOrder(data: CreateRechargeOrderRequest) {
@@ -163,12 +152,12 @@ export function OrderForm(props: OrderFormProps) {
     void submitOrder({ packageId, payChannel: paymentType });
   }
 
-  function createCustomOrder(amountOverride?: number) {
-    const orderAmount = amountOverride ?? amount;
-    const isInvalidAmount =
-      !Number.isFinite(orderAmount) || orderAmount < minAmountCny || orderAmount > maxAmountCny;
-
-    if (isInvalidAmount) {
+  function createCustomOrder(orderAmountCent: number | null = customAmountCent) {
+    if (
+      orderAmountCent === null ||
+      orderAmountCent < rules.minAmountCent ||
+      orderAmountCent > rules.maxAmountCent
+    ) {
       setMessage(
         t("custom.invalidAmount", {
           min: formatCny(rules.minAmountCent),
@@ -178,7 +167,7 @@ export function OrderForm(props: OrderFormProps) {
       return;
     }
 
-    void submitOrder({ amountCent: Math.round(orderAmount * 100), payChannel: paymentType });
+    void submitOrder({ amountCent: orderAmountCent, payChannel: paymentType });
   }
 
   function handleQuickAmountClick(value: number) {
@@ -242,8 +231,6 @@ export function OrderForm(props: OrderFormProps) {
           {displayPackages.map((item) => {
             const copy = item.copy;
             const isPopular = copy.isPopular;
-            const feeAmountCent = calculateRechargeFeeCent(item.amountCent, rules.feeRatePercent);
-            const payableAmountCent = item.amountCent + feeAmountCent;
             const canPurchase =
               item.kind === "custom" ||
               (item.amountCent >= rules.minAmountCent && item.amountCent <= rules.maxAmountCent);
@@ -271,14 +258,9 @@ export function OrderForm(props: OrderFormProps) {
                 <div className={styles.orderForm__priceRow}>
                   <p className={styles.orderForm__price}>{formatCny(item.amountCent)}</p>
                   <p className={styles.orderForm__credits}>
-                    {t("packages.points", { points: item.credits })}
+                    {t("packages.points", { points: centsToYuan(item.amountCent) })}
                   </p>
                 </div>
-                {feeAmountCent > 0 ? (
-                  <p className={styles.orderForm__fee}>
-                    {t("packages.payableWithFee", { amount: formatCny(payableAmountCent) })}
-                  </p>
-                ) : null}
                 <ul className={styles.orderForm__features}>
                   {copy.features.map((feature) => (
                     <li key={feature} className={styles.orderForm__feature}>
@@ -301,7 +283,7 @@ export function OrderForm(props: OrderFormProps) {
                       return;
                     }
 
-                    createCustomOrder(item.amountCny);
+                    createCustomOrder(item.amountCent);
                   }}
                   className={clsx(
                     styles.orderForm__packageButton,
@@ -363,11 +345,9 @@ export function OrderForm(props: OrderFormProps) {
             </label>
             <div className={styles.orderForm__hint}>
               <span>{t("custom.credits")}</span>
-              <strong>{format.number(customCredits, "points")}</strong>
-              <span>{t("custom.fee")}</span>
-              <strong>{formatCny(customFeeCent)}</strong>
+              <strong>{formatCny(previewCent)}</strong>
               <span>{t("custom.payable")}</span>
-              <strong>{formatCny(customPayableCent)}</strong>
+              <strong>{formatCny(previewCent)}</strong>
             </div>
 
             <div className={styles.orderForm__submitBar}>
@@ -385,7 +365,7 @@ export function OrderForm(props: OrderFormProps) {
                 ) : (
                   <>
                     <span className={styles.orderForm__submitLong}>
-                      {t("custom.submit", { amount: formatCny(customPayableCent) })}
+                      {t("custom.submit", { amount: formatCny(previewCent) })}
                     </span>
                     <span className={styles.orderForm__submitShort}>{t("custom.submitShort")}</span>
                   </>

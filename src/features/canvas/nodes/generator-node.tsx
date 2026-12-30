@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { getPastedImages } from "@/utils/clipboard-images";
 import { LoaderCircle, Pencil, Sparkles, Trash2, X } from "lucide-react";
@@ -379,7 +380,7 @@ export function GeneratorForm(props: GeneratorFormProps) {
 
   let priceText = "";
   if (estimate.points !== null) {
-    priceText = t("price", { points: estimate.points, balance });
+    priceText = t("price", { points: centsToYuan(estimate.points), balance: centsToYuan(balance) });
   }
 
   const modelSelect = (

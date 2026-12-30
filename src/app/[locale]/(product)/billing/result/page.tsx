@@ -1,3 +1,4 @@
+import { centsToYuan } from "@/utils/money";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { CircleAlert, ReceiptText } from "lucide-react";
@@ -114,7 +115,7 @@ async function RechargeOrderCard(props: RechargeOrderCardProps) {
   }
 
   function formatAmount(amountCent: number) {
-    return format.number(amountCent / 100, "currency");
+    return format.number(centsToYuan(amountCent), "currency");
   }
 
   function formatDateText(value?: string | null) {
@@ -177,7 +178,7 @@ async function RechargeOrderCard(props: RechargeOrderCardProps) {
           <div className={styles.result__row}>
             <span>{t("result.fields.points")}</span>
             <span className={styles.result__value}>
-              {t("result.pointsValue", { points: order.credits })}
+              {t("result.pointsValue", { points: centsToYuan(order.credits) })}
             </span>
           </div>
           <div className={styles.result__row}>

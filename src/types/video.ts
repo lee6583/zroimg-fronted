@@ -1,3 +1,9 @@
+import type {
+  RoseReference,
+  RoseReferenceKind,
+  RoseVideoCapabilities,
+  RoseVideoOptions,
+} from "@/types/rose-video";
 import type { PageResult } from "@/types/api";
 
 type VideoGenerationMode = "text_to_video" | "image_to_video";
@@ -16,6 +22,7 @@ type VideoModelDefaults = {
 type VideoBillingUnit = "second" | "request";
 
 type VideoModelSupportParams = {
+  roseVideoCapabilities?: RoseVideoCapabilities;
   ratios: string[];
   qualities: string[];
   counts: number[];
@@ -50,6 +57,7 @@ type VideoPriceEstimate = {
   unitPoints: number;
   billingUnit: string;
   referencePoints: number | null;
+  referenceVideoPoints?: number | null;
   referenceCount?: number | null;
   unitReferencePoints?: number | null;
   durationSeconds: number | null;
@@ -82,6 +90,10 @@ type VideoTask = {
   referenceImageUrl: string | null;
   referenceMediaId: string | null;
   referenceImages?: VideoReferenceImage[];
+  roseVideoInput?: {
+    references: (RoseReference & { name: string; type: RoseReferenceKind; durationMs?: number })[];
+    options: RoseVideoOptions;
+  } | null;
   ratio: string;
   resolution: string;
   format: string | null;
@@ -115,6 +127,8 @@ type VideoReferenceImage = {
 type VideoTaskPage = PageResult<VideoTask>;
 
 type VideoPriceEstimateRequest = {
+  references?: RoseReference[];
+  roseOptions?: RoseVideoOptions;
   model: string;
   mode: VideoGenerationMode;
   ratio: string;
@@ -125,6 +139,8 @@ type VideoPriceEstimateRequest = {
 };
 
 type CreateVideoTaskRequest = {
+  references?: RoseReference[];
+  roseOptions?: RoseVideoOptions;
   model: string;
   mode: VideoGenerationMode;
   prompt: string;

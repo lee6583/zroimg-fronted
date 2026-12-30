@@ -18,17 +18,17 @@
     "columns": {
       "orderNo": "订单号",
       "amount": "金额",
-      "points": "积分",
+      "points": "到账金额",
       "payChannel": "支付方式",
       "status": "状态",
       "createTime": "创建时间",
       "payTime": "支付时间",
       "actions": "操作"
     },
-    "pointsValue": "{points, number} 积分",
+    "pointsValue": "{points, number, currency}",
     "empty": {
       "title": "还没有订单",
-      "text": "购买积分后，订单记录和到账状态会显示在这里。",
+      "text": "充值后，订单记录和到账状态会显示在这里。",
       "action": "去充值"
     },
     "actions": {
@@ -57,16 +57,16 @@
       "amount": "支付金额",
       "rechargeAmount": "充值本金",
       "fee": "充值手续费",
-      "points": "到账积分",
+      "points": "到账金额",
       "payChannel": "支付方式",
       "status": "订单状态",
       "createTime": "创建时间",
       "expireTime": "过期时间"
     },
-    "pointsValue": "{points, number} 积分",
+    "pointsValue": "{points, number, currency}",
     "actions": {
       "viewOrders": "查看我的订单",
-      "buyAgain": "重新购买积分",
+      "buyAgain": "重新充值",
       "pay": "确认支付",
       "paying": "发起支付中",
       "cancel": "取消支付",

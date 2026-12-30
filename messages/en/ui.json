@@ -22,8 +22,8 @@
     "label": "{name}'s avatar"
   },
   "polish": {
-    "tooltip": "{points, plural, =0 {AI polish} one {AI polish · costs # credit} other {AI polish · costs # credits}}",
-    "tooltipWithReferences": "{points, plural, =0 {AI polish · uses your uploaded images} one {AI polish · uses your uploaded images · costs # credit} other {AI polish · uses your uploaded images · costs # credits}}",
+    "tooltip": "{points, plural, =0 {AI polish} other {AI polish · costs {points, number, currency}}}",
+    "tooltipWithReferences": "{points, plural, =0 {AI polish · uses your uploaded images} other {AI polish · uses your uploaded images · costs {points, number, currency}}}",
     "polishing": "Polishing…",
     "empty": "Enter a prompt before using AI polish",
     "notConfigured": "AI polish is not available yet"

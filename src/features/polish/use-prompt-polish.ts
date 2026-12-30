@@ -25,7 +25,7 @@ type UsePromptPolishOptions = {
 };
 
 // Java 积分不足时可能只返回固定 message（尚无 errorCode）
-const insufficientPointsMessage = "积分不足";
+const insufficientBalanceMessages = new Set(["余额不足", "积分不足"]);
 // 约定的「未配置 / 已关闭」错误码；收到后隐藏按钮
 const notConfiguredCodes = new Set(["PROMPT_POLISH_NOT_CONFIGURED", "PROMPT_POLISH_DISABLED"]);
 
@@ -159,7 +159,7 @@ export function usePromptPolish(options: UsePromptPolishOptions) {
         disableConfig();
         return;
       }
-      if (error instanceof Error && error.message === insufficientPointsMessage) {
+      if (error instanceof Error && insufficientBalanceMessages.has(error.message)) {
         optionsRef.current.onNotice(tError("pointsInsufficient"));
         return;
       }

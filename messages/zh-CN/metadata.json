@@ -1,11 +1,11 @@
 {
   "site": {
     "title": "ZroImg - AI 图片生成平台",
-    "description": "ZroImg 是基于 gpt-image-2 的 AI 图片生成平台：对话式创作、多种风格、参考图再创作与高清输出，按需购买积分。"
+    "description": "ZroImg 是基于 gpt-image-2 的 AI 图片生成平台：对话式创作、多种风格、参考图再创作与高清输出，按需充值。"
   },
   "home": {
     "title": "ZroImg - 一念之间，万象生成",
-    "description": "输入一句描述，让 AI 创造独一无二的视觉作品。对话式创作、批量探索、参考图再创作，积分按需购买。"
+    "description": "输入一句描述，让 AI 创造独一无二的视觉作品。对话式创作、批量探索、参考图再创作，余额按需充值。"
   },
   "gallery": {
     "title": "作品画廊",
@@ -13,11 +13,11 @@
   },
   "pricing": {
     "title": "定价",
-    "description": "ZroImg 积分套餐与价格：注册即可免费体验，按需购买积分，无需订阅。"
+    "description": "ZroImg 充值套餐与价格：注册即可免费体验，按需充值，无需订阅。"
   },
   "docs": {
     "title": "文档",
-    "description": "ZroImg 产品文档：平台介绍、快速上手、积分与计费，以及图片与视频生成开放 API 的认证、接口、错误码和完整代码示例。"
+    "description": "ZroImg 产品文档：平台介绍、快速上手、余额与计费，以及图片与视频生成开放 API 的认证、接口、错误码和完整代码示例。"
   },
   "licenses": {
     "title": "开源许可",

@@ -35,8 +35,8 @@
         "text": "Ready for avatars, covers, posters, product images and social posts — use your work right away."
       },
       "credits": {
-        "title": "Flexible credits",
-        "text": "Buy credits as you need them and pay only for what you generate — great for trying out or creating every day."
+        "title": "Pay as you go",
+        "text": "Top up as needed and pay only for what you generate — great for trying out or creating every day."
       }
     }
   },
@@ -72,7 +72,7 @@
       "noDrawing": "No drawing skills needed to put the picture in your head into words.",
       "explore": "Quickly explore directions for avatars, product images, posters and covers.",
       "history": "Every generation is saved, and the ones you like can be edited further.",
-      "credits": "Pay-as-you-go credits suit occasional creators and heavy users alike."
+      "credits": "Pay-as-you-go billing suits occasional creators and heavy users alike."
     }
   },
   "vision": {
@@ -85,7 +85,7 @@
     "product": "Product",
     "legal": "Legal",
     "pricing": "Pricing",
-    "credits": "Buy credits",
+    "credits": "Top up",
     "contact": "Contact us",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",

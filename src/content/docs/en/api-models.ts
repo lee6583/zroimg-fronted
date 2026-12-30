@@ -29,10 +29,11 @@ Returns all models currently available to call. Models, parameters and prices ch
       "maxReferenceImages": 1,
       "defaults": { "mode": "text_to_image", "ratio": "1:1", "quality": "low", "count": 1 },
       "pricing": {
+        "currency": "CNY",
         "unit": "image",
         "items": [
-          { "mode": "text_to_image", "quality": "low", "points": 10 },
-          { "mode": "text_to_image", "quality": "medium", "points": 15 }
+          { "mode": "text_to_image", "quality": "low", "price_cent": 10, "points": 10 },
+          { "mode": "text_to_image", "quality": "medium", "price_cent": 15, "points": 15 }
         ]
       },
       "description": "Default image model"
@@ -49,10 +50,11 @@ Returns all models currently available to call. Models, parameters and prices ch
       "maxReferenceImages": 9,
       "defaults": { "mode": "text_to_video", "ratio": "16:9", "resolution": "720p", "duration": 6 },
       "pricing": {
+        "currency": "CNY",
         "unit": "request",
         "items": [
-          { "mode": "text_to_video", "resolution": "720p", "points": 40, "unit": "request" },
-          { "mode": "image_to_video", "resolution": "720p", "points": 40, "unit": "request", "reference_image_points": 0 }
+          { "mode": "text_to_video", "resolution": "720p", "price_cent": 40, "points": 40, "unit": "request" },
+          { "mode": "image_to_video", "resolution": "720p", "price_cent": 40, "points": 40, "unit": "request", "reference_image_price_cent": 0, "reference_image_points": 0 }
         ]
       }
     }
@@ -87,11 +89,11 @@ Prices in the example only illustrate the format; actual values are those return
 | \`image_to_video\` | Video | Generate videos from reference images |
 Image qualities \`low\`, \`medium\` and \`high\` correspond to roughly 1K, 2K and 4K output; \`auto\` is billed as \`medium\`.
 ## Pricing fields {#pricing}
-\`pricing.unit\` determines how credits are calculated:
-- \`image\`: credits per image × number of images \`n\`.
-- \`second\`: credits per second × video duration \`duration\`.
-- \`request\`: a fixed number of credits per video.
-\`pricing.items\` lists the unit price \`points\` by mode and quality (images) or by mode and resolution (videos). Image-to-video entries may include \`reference_image_points\`, the extra credits charged per reference image.
-The credits actually charged are given by \`cost_points\` returned from the submit endpoint, under the same rules as the web app; see [Credits and billing](/docs/billing#pricing-units).
+\`pricing.unit\` determines how charges are calculated:
+- \`image\`: price per image × number of images \`n\`.
+- \`second\`: price per second × video duration \`duration\`.
+- \`request\`: a fixed number of price per video.
+Use \`price_cent\` for the unit price in CNY cents. Image-to-video may add \`reference_image_price_cent\` per reference image. The legacy fields \`points\` and \`reference_image_points\` retain the same numeric values.
+The actual charge are given by \`cost_cent\` returned from the submit endpoint, under the same rules as the web app; see [Balance and billing](/docs/billing#pricing-units).
 `,
 };

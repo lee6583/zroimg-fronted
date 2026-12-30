@@ -1,3 +1,4 @@
+import { formatCny } from "@/utils/money";
 import clsx from "clsx";
 import { ArrowLeft, CalendarDays, Coins, Mail, ReceiptText, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -132,8 +133,8 @@ export default async function AdminUserDetailPage(props: AdminUserDetailPageProp
               <Coins size={17} aria-hidden="true" />
             </span>
             <div>
-              <span>积分余额</span>
-              <strong>{profile.totalPoints.toLocaleString("zh-CN")}</strong>
+              <span>账户余额</span>
+              <strong>{formatCny(profile.totalPoints)}</strong>
             </div>
           </div>
           <div className={styles.userDetail__metric}>
@@ -229,9 +230,7 @@ export default async function AdminUserDetailPage(props: AdminUserDetailPageProp
                           </span>
                         </div>
                       </td>
-                      <td className={workspace.numeric}>
-                        {task.requiredPoints.toLocaleString("zh-CN")} 积分
-                      </td>
+                      <td className={workspace.numeric}>{formatCny(task.requiredPoints)}</td>
                       <td>
                         <span
                           className={clsx(
@@ -294,7 +293,7 @@ export default async function AdminUserDetailPage(props: AdminUserDetailPageProp
 
           <section className={styles.userDetail__panel} aria-labelledby="flows-title">
             <header className={styles.userDetail__panelHeader}>
-              <h2 id="flows-title">积分流水</h2>
+              <h2 id="flows-title">余额流水</h2>
               <span>{flows.length} 条</span>
             </header>
 
@@ -307,8 +306,7 @@ export default async function AdminUserDetailPage(props: AdminUserDetailPageProp
                         {item.remark || item.changeType}
                       </span>
                       <span className={styles.userDetail__listMeta}>
-                        余额 {item.afterPoints.toLocaleString("zh-CN")} ·{" "}
-                        {formatDate(item.createdAt)}
+                        余额 {formatCny(item.afterPoints)} · {formatDate(item.createdAt)}
                       </span>
                     </div>
                     <strong
@@ -320,7 +318,7 @@ export default async function AdminUserDetailPage(props: AdminUserDetailPageProp
                       )}
                     >
                       {item.amount > 0 ? "+" : ""}
-                      {item.amount.toLocaleString("zh-CN")}
+                      {formatCny(item.amount)}
                     </strong>
                   </article>
                 ))}

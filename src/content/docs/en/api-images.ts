@@ -10,7 +10,7 @@ export const apiImages: DocsPageContent = {
 ~~~http
 POST /open/v1/images/generations
 ~~~
-A successful submission returns \`202 Accepted\` and a task object. The task runs in the background; use the [tasks endpoint](/docs/api/tasks) to get the results. Credits are deducted immediately on submission and refunded automatically if the task fails. Image tasks created through the API are grouped into the "Open API" conversation in the web app, so you can see them on the web as well.
+A successful submission returns \`202 Accepted\` and a task object. The task runs in the background; use the [tasks endpoint](/docs/api/tasks) to get the results. Charges are deducted immediately on submission and refunded automatically if the task fails. Image tasks created through the API are grouped into the "Open API" conversation in the web app, so you can see them on the web as well.
 ::: example imagesSubmit
 ## Request headers {#headers}
 | Header | Required | Description |
@@ -41,6 +41,8 @@ Returns the full [task object](/docs/api/tasks#task-object); right after submiss
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
+  "currency": "CNY",
+  "cost_cent": 15,
   "cost_points": 15,
   "created_at": 1793090482,
   "finished_at": null,
@@ -52,7 +54,9 @@ Returns the full [task object](/docs/api/tasks#task-object); right after submiss
 | Field | Description |
 | --- | --- |
 | \`id\` | Task ID, used with \`GET /tasks/{id}\` |
-| \`cost_points\` | Credits charged for this request |
+| \`currency\` | Currency, always \`CNY\` |
+| \`cost_cent\` | Charge for this request in CNY cents |
+| \`cost_points\` | Legacy alias for \`cost_cent\` |
 | \`created_at\` | Creation time, Unix timestamp (seconds) |
 A replay with the same \`Idempotency-Key\` also returns \`202\` and the task created the first time, with the response header \`Idempotent-Replayed: true\`.
 ## Image-to-image and inpainting {#image-to-image}

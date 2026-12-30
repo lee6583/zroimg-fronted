@@ -7,7 +7,7 @@
     "navTitle": "Docs home",
     "eyebrow": "ZroImg Docs",
     "title": "ZroImg documentation",
-    "description": "Learn how image and video generation, the infinite canvas and credits work in ZroImg, and integrate generation into your own apps with the open API."
+    "description": "Learn how image and video generation, the infinite canvas and billing work in ZroImg, and integrate generation into your own apps with the open API."
   },
   "sections": {
     "guide": "Guides",
@@ -15,7 +15,7 @@
     "endpoints": "API endpoints"
   },
   "sectionDescriptions": {
-    "guide": "New to ZroImg? Start with the introduction and quickstart, then learn how credits are charged.",
+    "guide": "New to ZroImg? Start with the introduction and quickstart, then learn how billing works.",
     "api": "Before you call the API, learn about authentication, the async task model, idempotency, rate limits and errors.",
     "endpoints": "Parameters, responses and ready-to-run cURL, Python and JavaScript examples for every endpoint."
   },

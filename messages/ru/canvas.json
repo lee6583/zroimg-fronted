@@ -30,7 +30,7 @@
     "redo": "Повторить",
     "fitView": "Вписать в экран",
     "reload": "Перезагрузить",
-    "balance": "Баланс: {points, number} баллов",
+    "balance": "Баланс: {points, number, currency}",
     "status": {
       "saved": "Сохранено",
       "dirty": "Не сохранено",
@@ -59,7 +59,7 @@
     "removeMask": "Удалить маску",
     "editMask": "Изменить маску",
     "count": "{count, plural, one {# шт.} few {# шт.} many {# шт.} other {# шт.}}",
-    "price": "Ориентировочно {points, number} баллов · Баланс: {balance, number}",
+    "price": "Ориентировочно {points, number, currency} · Баланс: {balance, number, currency}",
     "generate": "Создать",
     "delete": "Удалить",
     "edit": "Изменить",

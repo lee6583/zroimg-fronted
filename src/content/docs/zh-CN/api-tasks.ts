@@ -22,6 +22,8 @@ GET /open/v1/tasks/{id}
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
+  "currency": "CNY",
+  "cost_cent": 15,
   "cost_points": 15,
   "created_at": 1793090482,
   "finished_at": 1793090513,
@@ -48,7 +50,9 @@ GET /open/v1/tasks/{id}
 | \`type\` | string | \`image\` 或 \`video\` |
 | \`mode\` | string | 实际使用的生成模式 |
 | \`prompt\` | string | 提交的提示词 |
-| \`cost_points\` | integer | 提交时扣除的积分；失败任务会自动退还 |
+| \`currency\` | string | 币种，固定为 \`CNY\` |
+| \`cost_cent\` | integer | 本次扣费，单位人民币分 |
+| \`cost_points\` | integer | 旧字段，数值与 \`cost_cent\` 相同 |
 | \`created_at\` | integer | 创建时间，Unix 时间戳（秒） |
 | \`finished_at\` | integer \\| null | 完成或失败的时间，未结束时为 \`null\` |
 | \`error\` | object \\| null | 仅失败时为 \`{ "message": "..." }\` |
@@ -77,7 +81,7 @@ curl -L -o result.png "https://api.zroimg.com/open/v1/files/36?exp=1793178000&si
 - 支持 \`Range\` 请求（视频可以断点续传、拖动播放）；在地址后加 \`&download=1\` 会以附件形式下载。
 需要长期保存的结果请下载到自己的存储，不要直接把这些链接展示给最终用户。
 ## 失败的任务 {#failed}
-\`status\` 为 \`failed\` 时，\`error.message\` 说明失败原因，\`cost_points\` 对应的积分已经自动退还到账户，不需要额外操作。可以修改参数后重新提交。
+\`status\` 为 \`failed\` 时，\`error.message\` 说明失败原因，\`cost_points\` 对应的金额已经自动退还到账户，不需要额外操作。可以修改参数后重新提交。
 ## 列出任务 {#list-tasks}
 ~~~http
 GET /open/v1/tasks?limit=20&page=1&status=succeeded&type=image

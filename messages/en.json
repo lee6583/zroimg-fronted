@@ -23,7 +23,7 @@
       "verification": "Security check",
       "submit": "Sign up",
       "submitting": "Signing up...",
-      "rewardTitle": "Get {points, plural, one {# credit} other {# credits}} when you sign up",
+      "rewardTitle": "Get {points, number, currency} on sign-up",
       "rewardText": "Credited automatically on first sign-up. Start creating right away.",
       "closed": {
         "title": "Sign-ups are currently closed",
@@ -91,17 +91,17 @@
       "columns": {
         "orderNo": "Order No.",
         "amount": "Amount",
-        "points": "Credits",
+        "points": "Amount added",
         "payChannel": "Payment method",
         "status": "Status",
         "createTime": "Created",
         "payTime": "Paid",
         "actions": "Actions"
       },
-      "pointsValue": "{points, number} credits",
+      "pointsValue": "{points, number, currency}",
       "empty": {
         "title": "No orders yet",
-        "text": "After you buy credits, your orders and their status will show up here.",
+        "text": "Your top-up orders and their status will appear here.",
         "action": "Top up"
       },
       "actions": {
@@ -130,16 +130,16 @@
         "amount": "Amount paid",
         "rechargeAmount": "Top-up amount",
         "fee": "Top-up fee",
-        "points": "Credits received",
+        "points": "Amount added",
         "payChannel": "Payment method",
         "status": "Order status",
         "createTime": "Created",
         "expireTime": "Expires"
       },
-      "pointsValue": "{points, number} credits",
+      "pointsValue": "{points, number, currency}",
       "actions": {
         "viewOrders": "View my orders",
-        "buyAgain": "Buy credits again",
+        "buyAgain": "Top up again",
         "pay": "Confirm payment",
         "paying": "Starting payment",
         "cancel": "Cancel payment",
@@ -180,7 +180,7 @@
       "redo": "Redo",
       "fitView": "Fit view",
       "reload": "Reload",
-      "balance": "Balance: {points, number} credits",
+      "balance": "Balance: {points, number, currency}",
       "status": {
         "saved": "Saved",
         "dirty": "Unsaved",
@@ -209,7 +209,7 @@
       "removeMask": "Remove mask",
       "editMask": "Edit mask",
       "count": "{count, plural, one {# image} other {# images}}",
-      "price": "Est. {points, number} credits · Balance {balance, number}",
+      "price": "Est. {points, number, currency} · Balance {balance, number, currency}",
       "generate": "Generate",
       "delete": "Delete",
       "edit": "Edit",
@@ -280,9 +280,9 @@
   },
   "credits": {
     "meta": {
-      "title": "Buy Credits"
+      "title": "Top up"
     },
-    "title": "Buy Credits",
+    "title": "Top up",
     "overview": {
       "label": "Orders and balance overview",
       "pendingOrders": "Pending orders",
@@ -298,10 +298,9 @@
       }
     },
     "packages": {
-      "title": "Packages",
+      "title": "Top-up packages",
       "popular": "Most popular",
-      "points": "{points, number} credits",
-      "payableWithFee": "Fee included, total {amount}",
+      "points": "Adds {points, number, currency}",
       "buy": "Buy now",
       "creating": "Creating",
       "unavailable": "Unavailable"
@@ -310,26 +309,24 @@
       "name": "Enterprise",
       "line": "More creative capacity for teams, brands, and long-term projects.",
       "features": {
-        "points": "{points, number} credits, ideal for team collaboration",
         "materials": "Covers bulk assets, campaign visuals, and brand materials",
         "members": "Built for steady, long-term output across many members",
         "projects": "Ideal for project pre-research and live campaigns"
       }
     },
     "custom": {
-      "title": "Custom amount",
+      "title": "Custom top-up",
       "amountLabel": "Custom amount",
       "currencySymbol": "¥",
-      "placeholder": "Enter amount",
-      "credits": "Credits received",
-      "fee": "Fee",
+      "placeholder": "Enter a top-up amount",
+      "credits": "Amount added",
       "payable": "Total payable",
       "submit": "Confirm payment of {amount}",
       "submitShort": "Pay now",
       "creating": "Creating",
-      "summary": "Pay {amount} · {points, number} credits",
+      "summary": "Pay {amount} · Adds {points, number, currency}",
       "invalidAmount": "Enter an amount between {min} and {max}",
-      "overMax": "A single purchase can't exceed {max}"
+      "overMax": "The top-up amount cannot exceed {max}"
     }
   },
   "dashboard": {
@@ -341,13 +338,13 @@
       "generated": "Total generated",
       "monthlyGenerated": "Generated this month",
       "favorites": "Total favorites",
-      "balance": "Credits left"
+      "balance": "Current balance"
     },
     "quickActions": {
       "label": "Quick actions",
       "generate": "Image generation",
       "video": "Video creation",
-      "credits": "Buy credits",
+      "credits": "Top up",
       "orders": "My orders"
     },
     "recent": {
@@ -357,10 +354,10 @@
     "checkIn": {
       "title": "Daily check-in",
       "streak": "{days, number}-day streak",
-      "reward": "+{points, number} credits",
+      "reward": "+{points, number, currency}",
       "weekLabel": "This week",
       "weekDays": "{days, number} days this week",
-      "dailyPoints": "+{points, number} credits daily",
+      "dailyPoints": "+{points, number, currency} daily",
       "actions": {
         "claim": "Check in",
         "claimed": "Checked in today",
@@ -378,7 +375,7 @@
       "navTitle": "Docs home",
       "eyebrow": "ZroImg Docs",
       "title": "ZroImg documentation",
-      "description": "Learn how image and video generation, the infinite canvas and credits work in ZroImg, and integrate generation into your own apps with the open API."
+      "description": "Learn how image and video generation, the infinite canvas and billing work in ZroImg, and integrate generation into your own apps with the open API."
     },
     "sections": {
       "guide": "Guides",
@@ -386,7 +383,7 @@
       "endpoints": "API endpoints"
     },
     "sectionDescriptions": {
-      "guide": "New to ZroImg? Start with the introduction and quickstart, then learn how credits are charged.",
+      "guide": "New to ZroImg? Start with the introduction and quickstart, then learn how billing works.",
       "api": "Before you call the API, learn about authentication, the async task model, idempotency, rate limits and errors.",
       "endpoints": "Parameters, responses and ready-to-run cURL, Python and JavaScript examples for every endpoint."
     },
@@ -438,7 +435,7 @@
       "emailAlreadyRegistered": "This email is already registered",
       "verificationCodeInvalid": "Verification code is incorrect or expired",
       "sliderVerificationFailed": "Security check failed. Please try again.",
-      "pointsInsufficient": "Not enough credits. Please top up first.",
+      "pointsInsufficient": "Insufficient balance. Top up first.",
       "fileTooLarge": "File is too large",
       "unsupportedFileType": "Unsupported file type"
     },
@@ -623,22 +620,22 @@
     },
     "settings": {
       "title": "Generation settings",
-      "summary": "{ratio} · Est. {points, number} credits",
+      "summary": "{ratio} · Est. {points, number, currency}",
       "compactSummary": "{model} · {ratio} · {quality} · {count, plural, one {# image} other {# images}}",
       "mode": "Mode",
       "model": "Model",
       "ratio": "Aspect ratio",
       "resolution": "Resolution",
       "count": "Quantity",
-      "estimating": "Calculating credits",
-      "estimate": "Estimated cost: {points, number} credits",
+      "estimating": "Calculating cost",
+      "estimate": "Estimated cost: {points, number, currency}",
       "done": "Done"
     },
     "composer": {
       "placeholder": "Describe the image you want...",
       "placeholderEdit": "Describe how you want the reference image to change...",
-      "cost": "Est. {points, number} credits",
-      "insufficient": "Not enough credits",
+      "cost": "Est. {points, number, currency}",
+      "insufficient": "Insufficient balance",
       "referenceName": "Reference image {id}",
       "removeReference": "Remove reference image",
       "upload": "Upload reference image",
@@ -660,7 +657,7 @@
         "city": "Sunset over a futuristic city",
         "sakura": "A watercolor cherry blossom garden"
       },
-      "detail": "{quality} · {ratio} · {count, plural, one {# image} other {# images}} · {points, number} credits",
+      "detail": "{quality} · {ratio} · {count, plural, one {# image} other {# images}} · {points, number, currency}",
       "meta": "{status} · {detail}",
       "waiting": "Generating your image",
       "retrying": "The last request failed. Retrying automatically",
@@ -774,8 +771,8 @@
           "text": "Ready for avatars, covers, posters, product images and social posts — use your work right away."
         },
         "credits": {
-          "title": "Flexible credits",
-          "text": "Buy credits as you need them and pay only for what you generate — great for trying out or creating every day."
+          "title": "Pay as you go",
+          "text": "Top up as needed and pay only for what you generate — great for trying out or creating every day."
         }
       }
     },
@@ -811,7 +808,7 @@
         "noDrawing": "No drawing skills needed to put the picture in your head into words.",
         "explore": "Quickly explore directions for avatars, product images, posters and covers.",
         "history": "Every generation is saved, and the ones you like can be edited further.",
-        "credits": "Pay-as-you-go credits suit occasional creators and heavy users alike."
+        "credits": "Pay-as-you-go billing suits occasional creators and heavy users alike."
       }
     },
     "vision": {
@@ -824,7 +821,7 @@
       "product": "Product",
       "legal": "Legal",
       "pricing": "Pricing",
-      "credits": "Buy credits",
+      "credits": "Top up",
       "contact": "Contact us",
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
@@ -853,11 +850,11 @@
   "metadata": {
     "site": {
       "title": "ZroImg - AI image generator",
-      "description": "ZroImg is an AI image generator powered by gpt-image-2: conversational creation, many styles, reference remixing and HD output with pay-as-you-go credits."
+      "description": "ZroImg is an AI image generator powered by gpt-image-2: conversational creation, many styles, reference remixing and HD output with pay-as-you-go billing."
     },
     "home": {
       "title": "ZroImg - One thought, endless images",
-      "description": "Describe it in a sentence and let AI create a one-of-a-kind visual. Conversational creation, batch exploration and reference remixing with pay-as-you-go credits."
+      "description": "Describe it in a sentence and let AI create a one-of-a-kind visual. Conversational creation, batch exploration and reference remixing with pay-as-you-go billing."
     },
     "gallery": {
       "title": "Gallery",
@@ -865,11 +862,11 @@
     },
     "pricing": {
       "title": "Pricing",
-      "description": "ZroImg credit packages and prices: try it free after signing up, buy credits as you need them, no subscription."
+      "description": "ZroImg top-up packages and prices: try it free after signing up, top up as needed, no subscription."
     },
     "docs": {
       "title": "Documentation",
-      "description": "ZroImg documentation: platform introduction, quickstart, credits and billing, plus the image and video generation API reference with authentication, errors and code examples."
+      "description": "ZroImg documentation: platform introduction, quickstart, balance and billing, plus the image and video generation API reference with authentication, errors and code examples."
     },
     "licenses": {
       "title": "Open source licenses",
@@ -942,7 +939,7 @@
         "history": "History",
         "favorites": "Collections",
         "submissions": "My submissions",
-        "credits": "Buy credits",
+        "credits": "Top up",
         "billing": "My orders",
         "tickets": "Feedback",
         "settings": "Account settings"
@@ -958,7 +955,7 @@
     },
     "me": {
       "title": "Me",
-      "points": "Credit balance",
+      "points": "Account balance",
       "language": "Language",
       "darkMode": "Dark mode"
     }
@@ -966,13 +963,13 @@
   "pricing": {
     "title": "Choose the plan that fits you",
     "popular": "Most popular",
-    "points": "{points, number} credits",
+    "points": "Adds {points, number, currency}",
     "buy": "Buy now",
     "free": {
       "code": "Free",
       "name": "Free Trial",
-      "credits": "Free sign-up, buy credits as needed",
-      "creditsReward": "{points, plural, one {# credit} other {# credits}} on sign-up",
+      "credits": "Sign up for free and top up as needed",
+      "creditsReward": "Get {points, number, currency} on sign-up",
       "action": "Sign up to try",
       "features": {
         "start": "Start exploring right after sign-up",
@@ -1026,7 +1023,7 @@
     },
     "apiKeys": {
       "title": "API keys",
-      "intro": "Use API keys to call the ZroImg open API from your own code. Requests spend this account's credits. Keep keys secret and never expose them in web pages or apps. <docs>Read the API docs</docs>",
+      "intro": "Use API keys to call the ZroImg open API from your own code. Requests spend this account’s balance. Keep keys secret and never expose them in web pages or apps. <docs>Read the API docs</docs>",
       "loading": "Loading API keys…",
       "retry": "Retry",
       "limit": "{max, plural, one {An account can have at most # active key. Revoke a key you no longer use before creating a new one.} other {An account can have at most # active keys. Revoke keys you no longer use before creating a new one.}}",
@@ -1146,7 +1143,7 @@
     },
     "type": {
       "bug": "Bug report",
-      "billing": "Orders and credits",
+      "billing": "Orders and balance",
       "generation": "Image generation",
       "account": "Account issue",
       "suggestion": "Feature suggestion",
@@ -1241,8 +1238,8 @@
       "label": "{name}'s avatar"
     },
     "polish": {
-      "tooltip": "{points, plural, =0 {AI polish} one {AI polish · costs # credit} other {AI polish · costs # credits}}",
-      "tooltipWithReferences": "{points, plural, =0 {AI polish · uses your uploaded images} one {AI polish · uses your uploaded images · costs # credit} other {AI polish · uses your uploaded images · costs # credits}}",
+      "tooltip": "{points, plural, =0 {AI polish} other {AI polish · costs {points, number, currency}}}",
+      "tooltipWithReferences": "{points, plural, =0 {AI polish · uses your uploaded images} other {AI polish · uses your uploaded images · costs {points, number, currency}}}",
       "polishing": "Polishing…",
       "empty": "Enter a prompt before using AI polish",
       "notConfigured": "AI polish is not available yet"
@@ -1286,7 +1283,7 @@
       "referenceTrimmed": "This model accepts up to {max, number} reference images. The last {removed, number} were removed.",
       "referenceLimit": "You can upload up to {max, number} reference images. Extra files were skipped.",
       "resolutionAuto": "Auto",
-      "priceDetail": "Est. {total, number} credits · {billing, select, request {{unit, number} per video} other {{unit, number}/s × {seconds, number}s}}{refs, plural, =0 {} other { + # references × {refPoints, number}}}",
+      "priceDetail": "Est. {total, number, currency} · {billing, select, request {{unit, number, currency} per video} other {{unit, number, currency}/s × {seconds, number}s}}{refs, plural, =0 {} other { + # references × {refPoints, number, currency}}}",
       "fileTooLarge": "\"{name}\" is larger than {max} MB and was not uploaded",
       "fileTypeInvalid": "\"{name}\" is not supported. Use PNG, JPEG, or WebP",
       "uploadFailed": "Failed to upload \"{name}\": {reason}",
@@ -1297,7 +1294,7 @@
       "promptRequired": "Enter a video prompt",
       "paramsIncomplete": "Video parameters aren't fully configured",
       "referenceRequired": "Image to video requires a reference image",
-      "insufficientPoints": "Not enough credits. You need {points, number} more.",
+      "insufficientPoints": "Insufficient balance. You need {points, number, currency} more.",
       "referenceMin": "This model needs at least {min, number} reference images"
     },
     "frame": {
@@ -1335,7 +1332,7 @@
       "duration": "Duration",
       "ratio": "Aspect ratio",
       "resolution": "Resolution",
-      "points": "Credits used",
+      "points": "Amount charged",
       "createdAt": "Created",
       "references": "{count, plural, one {# reference image} other {# reference images}}",
       "moreReferences": "+{count, number}"
@@ -1353,6 +1350,43 @@
       "retryIncomplete": "Task parameters are incomplete. Resubmit from video settings.",
       "download": "Download",
       "downloadLabel": "Download video"
+    },
+    "rose": {
+      "mediaMode": "Reference to video",
+      "minimumOutput": "This combination of references requires a video of at least 5 seconds",
+      "referenceMode": "Reference mode",
+      "frames": "Start and end frames",
+      "standard": "General references",
+      "first_frame": "Start frame",
+      "last_frame": "End frame (optional)",
+      "video": "Reference videos",
+      "audio": "Reference audio",
+      "options": "Optional settings",
+      "default": "Model default",
+      "enabled": "On",
+      "disabled": "Off",
+      "referencesCleared": "Previous references cleared",
+      "countLimit": "You can add {max, number} more files",
+      "invalidReference": "The file format or duration does not meet this model’s requirements",
+      "fileLimit": "Up to {count, number} files, {size, number} MB each",
+      "totalDuration": "; up to {seconds, number} seconds total",
+      "videoSurcharge": " · Includes ¥{price, number} for reference video",
+      "fields": {
+        "generate_audio": "Generate audio",
+        "watermark": "Watermark",
+        "interpolate": "Frame interpolation",
+        "face_privacy": "Face privacy",
+        "face_split": "Face separation",
+        "seed": "Seed",
+        "fps": "Frame rate",
+        "width": "Width",
+        "height": "Height",
+        "sampler_steps": "Sampling steps",
+        "prompt_extend": "Prompt expansion",
+        "negative_prompt": "Negative prompt",
+        "preset": "Preset",
+        "task_type": "Task type"
+      }
     }
   }
 }

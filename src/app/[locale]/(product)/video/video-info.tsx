@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
@@ -36,11 +37,25 @@ export function VideoInfo(props: VideoInfoProps) {
     createdAt = format.dateTime(parseJavaDateTime(task.createTime), "datetime");
   }
   const references = task.referenceImages ?? [];
+  const avReferences =
+    task.roseVideoInput?.references.filter((item) => item.type !== "image") ?? [];
   const shownReferences = references.slice(0, previewReferences);
   const hiddenReferences = references.length - shownReferences.length;
   const rows = [
     { key: "model", label: t("info.model"), value: task.modelName || task.modelCode },
-    { key: "mode", label: t("info.mode"), value: text.modeLabel(task.mode) },
+    {
+      key: "mode",
+      label: t("info.mode"),
+      value:
+        task.mode === "text_to_video" && avReferences.length
+          ? t("rose.mediaMode")
+          : text.modeLabel(task.mode),
+    },
+    ...avReferences.map((item) => ({
+      key: item.mediaId,
+      label: item.type === "video" ? t("rose.video") : t("rose.audio"),
+      value: item.name,
+    })),
     { key: "duration", label: t("info.duration"), value: duration },
     { key: "ratio", label: t("info.ratio"), value: task.ratio || "-" },
     {
@@ -48,7 +63,11 @@ export function VideoInfo(props: VideoInfoProps) {
       label: t("info.resolution"),
       value: task.resolution ? text.resolutionLabel(task.resolution) : "-",
     },
-    { key: "points", label: t("info.points"), value: format.number(task.requiredPoints, "points") },
+    {
+      key: "points",
+      label: t("info.points"),
+      value: format.number(centsToYuan(task.requiredPoints), "currency"),
+    },
     { key: "createdAt", label: t("info.createdAt"), value: createdAt },
   ];
 

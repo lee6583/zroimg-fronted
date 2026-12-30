@@ -1,5 +1,6 @@
 "use client";
 
+import { centsToYuan } from "@/utils/money";
 import clsx from "clsx";
 import {
   ArrowLeft,
@@ -73,7 +74,7 @@ export function CanvasToolbar(props: CanvasToolbarProps & { variant?: CanvasTool
   }
 
   const statusText = t(`status.${saveStatus}`);
-  const balanceText = t("balance", { points: balance });
+  const balanceText = t("balance", { points: centsToYuan(balance) });
 
   return (
     <div

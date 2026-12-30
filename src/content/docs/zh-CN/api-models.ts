@@ -29,10 +29,11 @@ GET /open/v1/models
       "maxReferenceImages": 1,
       "defaults": { "mode": "text_to_image", "ratio": "1:1", "quality": "low", "count": 1 },
       "pricing": {
+        "currency": "CNY",
         "unit": "image",
         "items": [
-          { "mode": "text_to_image", "quality": "low", "points": 10 },
-          { "mode": "text_to_image", "quality": "medium", "points": 15 }
+          { "mode": "text_to_image", "quality": "low", "price_cent": 10, "points": 10 },
+          { "mode": "text_to_image", "quality": "medium", "price_cent": 15, "points": 15 }
         ]
       },
       "description": "默认图片生成模型"
@@ -49,10 +50,11 @@ GET /open/v1/models
       "maxReferenceImages": 9,
       "defaults": { "mode": "text_to_video", "ratio": "16:9", "resolution": "720p", "duration": 6 },
       "pricing": {
+        "currency": "CNY",
         "unit": "request",
         "items": [
-          { "mode": "text_to_video", "resolution": "720p", "points": 40, "unit": "request" },
-          { "mode": "image_to_video", "resolution": "720p", "points": 40, "unit": "request", "reference_image_points": 0 }
+          { "mode": "text_to_video", "resolution": "720p", "price_cent": 40, "points": 40, "unit": "request" },
+          { "mode": "image_to_video", "resolution": "720p", "price_cent": 40, "points": 40, "unit": "request", "reference_image_price_cent": 0, "reference_image_points": 0 }
         ]
       }
     }
@@ -87,11 +89,11 @@ GET /open/v1/models
 | \`image_to_video\` | 视频 | 基于参考图生成视频 |
 图片画质 \`low\`、\`medium\`、\`high\` 分别对应约 1K、2K、4K 输出；\`auto\` 按 \`medium\` 计费。
 ## 计费字段 {#pricing}
-\`pricing.unit\` 决定积分怎么算：
-- \`image\`：每张图片的积分 × 张数 \`n\`。
-- \`second\`：每秒的积分 × 视频时长 \`duration\`。
-- \`request\`：每条视频固定积分。
-\`pricing.items\` 按模式和画质（图片）或模式和分辨率（视频）列出单价 \`points\`。视频图生视频的条目可能带 \`reference_image_points\`，表示每张参考图额外收取的积分。
-最终扣除的积分以提交接口返回的 \`cost_points\` 为准，规则与网页端一致，见 [积分与计费](/docs/billing#pricing-units)。
+\`pricing.unit\` 决定费用如何计算：
+- \`image\`：每张图片的单价 × 张数 \`n\`。
+- \`second\`：每秒单价 × 视频时长 \`duration\`。
+- \`request\`：每条视频固定收费。
+按 \`price_cent\` 计价，单位人民币分。图生视频可能另按每张参考图收取 \`reference_image_price_cent\`。兼容字段 \`points\` 和 \`reference_image_points\` 与对应金额数值相同。
+最终扣费金额以提交接口返回的 \`cost_cent\` 为准，规则与网页端一致，见 [余额与计费](/docs/billing#pricing-units)。
 `,
 };

@@ -1,3 +1,4 @@
+import type { RoseReferenceKind } from "@/types/rose-video";
 import { request } from "@/utils/request";
 import type { MediaAsset, MediaPreview } from "@/types/generation";
 
@@ -15,6 +16,13 @@ export function uploadMediaFile(file: File): Promise<MediaAsset> {
     method: "POST",
     body,
   });
+}
+
+export function uploadReferenceMedia(file: File, kind: Exclude<RoseReferenceKind, "image">) {
+  const body = new FormData();
+  body.set("file", file);
+  body.set("kind", kind);
+  return request<MediaAsset>({ url: `${assetsUrl}/references`, method: "POST", body });
 }
 
 // 批量读取图片尺寸和模糊占位图（最多 100 个 id，非本人资源会被忽略）

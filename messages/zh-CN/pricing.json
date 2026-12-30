@@ -1,13 +1,13 @@
 {
   "title": "选择适合你的创作方案",
   "popular": "最受欢迎",
-  "points": "{points, number} 积分",
+  "points": "到账 {points, number, currency}",
   "buy": "立即购买",
   "free": {
     "code": "Free",
     "name": "免费体验",
-    "credits": "免费注册，按需购买积分",
-    "creditsReward": "注册即送 {points, number} 积分",
+    "credits": "免费注册，按需充值",
+    "creditsReward": "注册即送 {points, number, currency}",
     "action": "注册体验",
     "features": {
       "start": "注册后即可开始体验",

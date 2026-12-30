@@ -22,20 +22,26 @@ Works the same as "AI polish" in the web app: it expands a simple idea into a co
 ~~~json
 {
   "prompt": "A fluffy ginger cat curled up on a sunlit wooden windowsill, soft morning light, shallow depth of field, warm tones, cozy atmosphere",
+  "currency": "CNY",
+  "cost_cent": 1,
   "cost_points": 1,
+  "balance_cent": 275,
   "balance": 275
 }
 ~~~
 | Field | Type | Description |
 | --- | --- | --- |
 | \`prompt\` | string | Polished prompt |
-| \`cost_points\` | integer | Credits charged for this request |
-| \`balance\` | integer | Credit balance after the charge |
+| \`currency\` | string | Currency, always \`CNY\` |
+| \`cost_cent\` | integer | Charge for this request in CNY cents |
+| \`cost_points\` | integer | Legacy alias for \`cost_cent\` |
+| \`balance_cent\` | integer | Balance after the charge, in CNY cents |
+| \`balance\` | integer | Legacy alias for \`balance_cent\` |
 ## Billing and limits {#billing}
-- Each polish is charged separately at the same price as in the web app; credits are refunded automatically if polishing fails.
+- Each polish is charged separately at the same price as in the web app; charges are refunded automatically if polishing fails.
 - Counts toward the submit endpoint limit (20 requests / minute per key).
-- Returns \`400 invalid_request\` when the platform has not enabled the polish service; an upstream service failure returns \`502 upstream_error\`, and credits are refunded.
-- If \`image_urls\` is provided but the platform's polish model cannot read images, returns \`502 upstream_error\` and the credits are refunded.
+- Returns \`400 invalid_request\` when the platform has not enabled the polish service; an upstream service failure returns \`502 upstream_error\`, and charges are refunded.
+- If \`image_urls\` is provided but the platform's polish model cannot read images, returns \`502 upstream_error\` and the charges are refunded.
 The polished result can be used directly as the \`prompt\` for [image generation](/docs/api/images) or [video generation](/docs/api/videos).
 `,
 };

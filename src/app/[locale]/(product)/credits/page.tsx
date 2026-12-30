@@ -1,3 +1,4 @@
+import { centsToYuan } from "@/utils/money";
 import type { LucideIcon } from "lucide-react";
 import { CheckCircle2, Coins, ReceiptText, WalletCards } from "lucide-react";
 import type { Metadata } from "next";
@@ -50,7 +51,7 @@ export default async function CreditsPage() {
   ]);
 
   function formatCount(value: number) {
-    return format.number(value, "points");
+    return format.number(value, "count");
   }
 
   return (
@@ -78,7 +79,7 @@ export default async function CreditsPage() {
           />
           <StatCard
             label={t("overview.balance")}
-            value={formatCount(overview.totalPoints)}
+            value={format.number(centsToYuan(overview.totalPoints), "currency")}
             icon={WalletCards}
           />
         </section>

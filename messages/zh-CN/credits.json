@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "购买积分"
+    "title": "余额充值"
   },
-  "title": "购买积分",
+  "title": "余额充值",
   "overview": {
     "label": "订单与余额概况",
     "pendingOrders": "待支付订单",
@@ -18,10 +18,9 @@
     }
   },
   "packages": {
-    "title": "套餐购买",
+    "title": "充值套餐",
     "popular": "最受欢迎",
-    "points": "{points, number} 积分",
-    "payableWithFee": "含手续费，实付 {amount}",
+    "points": "到账 {points, number, currency}",
     "buy": "立即购买",
     "creating": "创建中",
     "unavailable": "暂不可购买"
@@ -30,25 +29,23 @@
     "name": "企业协作",
     "line": "为团队、品牌和长期项目准备更充足的创作额度。",
     "features": {
-      "points": "{points, number} 积分，适合团队协同创作",
       "materials": "覆盖批量物料、活动视觉与品牌素材",
       "members": "适合多成员长期稳定产出",
       "projects": "适合企业项目预研与正式投放"
     }
   },
   "custom": {
-    "title": "自定义购买",
+    "title": "自定义充值",
     "amountLabel": "自定义金额",
     "currencySymbol": "¥",
-    "placeholder": "输入购买金额",
-    "credits": "到账积分",
-    "fee": "手续费",
+    "placeholder": "输入充值金额",
+    "credits": "到账余额",
     "payable": "实付金额",
     "submit": "确认支付 {amount}",
     "submitShort": "立即支付",
     "creating": "创建中",
-    "summary": "实付 {amount} · {points, number} 积分",
+    "summary": "实付 {amount} · 到账 {points, number, currency}",
     "invalidAmount": "请输入 {min} - {max} 之间的金额",
-    "overMax": "单次购买金额不能超过 {max}"
+    "overMax": "单次充值金额不能超过 {max}"
   }
 }
