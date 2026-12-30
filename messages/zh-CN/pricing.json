@@ -15,5 +15,24 @@
       "browse": "可浏览作品与创作入口",
       "noSubscription": "不需要订阅，想用时再补充"
     }
+  },
+  "models": {
+    "title": "模型定价",
+    "image": "图片模型",
+    "video": "视频模型",
+    "model": "模型",
+    "rates": "计费标准",
+    "empty": "暂无已上架的模型价格。",
+    "unavailable": "暂时无法获取模型价格，请稍后刷新。",
+    "adaptive": "自适应",
+    "variant": "{mode} · {variant}",
+    "units": {
+      "image": "{price}/张",
+      "request": "{price}/条",
+      "second": "{price}/秒"
+    },
+    "referenceImage": "参考图另加 {price}/张",
+    "referenceVideo": "含参考视频另加 {price}/条",
+    "referenceVideoSecond": "参考视频时长另计 {price}/秒"
   }
 }

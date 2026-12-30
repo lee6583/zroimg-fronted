@@ -11,6 +11,7 @@ export const apiImages: DocsPageContent = {
 POST /open/v1/images/generations
 ~~~
 При успешной отправке возвращается \`202 Accepted\` и объект задачи. Задача выполняется в фоне, а результат можно получить через [метод задач](/docs/api/tasks). Средства списываются сразу при отправке и автоматически возвращаются, если задача не удалась. Задачи изображений, созданные через API, попадают в диалог «Open API» на сайте и видны там тоже.
+Замените \`YOUR_IMAGE_MODEL_ID\` на \`id\` из [списка моделей](/docs/api/models), обычно он начинается с \`gm_\`. Выбирайте качество, пропорции и количество, доступные для этой модели.
 ::: example imagesSubmit
 ## Заголовки запроса {#headers}
 | Заголовок | Обязательный | Описание |
@@ -22,7 +23,7 @@ POST /open/v1/images/generations
 | Параметр | Тип | Обязательный | Описание |
 | --- | --- | --- | --- |
 | \`model\` | string | Да | ID модели с \`type\` равным \`image\` из [списка моделей](/docs/api/models) |
-| \`prompt\` | string | Да | Промпт (длина не ограничена; действуют лимиты самой модели) |
+| \`prompt\` | string | Да | Промпт, до 200 000 символов; у модели может быть меньший лимит |
 | \`mode\` | string | Нет | \`text_to_image\`, \`image_to_image\` или \`inpaint\`; если не указан, определяется автоматически: при наличии \`mask_url\` — \`inpaint\`, при наличии \`image_urls\` — \`image_to_image\`, иначе — \`text_to_image\` |
 | \`ratio\` | string | Нет | Соотношение сторон — одно из значений \`ratios\` модели, например \`1:1\`, \`16:9\` |
 | \`quality\` | string | Нет | Качество — одно из значений \`qualities\` модели |
@@ -37,7 +38,7 @@ POST /open/v1/images/generations
   "id": "GT2026102716412174278429",
   "object": "generation.task",
   "status": "pending",
-  "model": "gpt-image-2",
+  "model": "gm_example_image",
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",

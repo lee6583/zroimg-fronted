@@ -15,7 +15,7 @@ POST /open/v1/prompts/polish
 ## 请求参数 {#parameters}
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| \`prompt\` | string | 是 | 需要润色的原始描述 |
+| \`prompt\` | string | 是 | 需要润色的原始描述，最多 20,000 个字符 |
 | \`scene\` | string | 否 | \`image\`（默认）或 \`video\`，按图片或视频的写法润色 |
 | \`image_urls\` | string[] | 否 | 参考图 HTTPS 地址，最多 4 张（PNG / JPEG / WebP）。传入后会以图片内容为准：保留图中的主体、场景、色调、光线和风格，\`prompt\` 视为要做的改动或动作；视频场景从图片开始描述运动和运镜 |
 ## 响应 {#response}

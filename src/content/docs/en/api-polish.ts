@@ -15,7 +15,7 @@ Works the same as "AI polish" in the web app: it expands a simple idea into a co
 ## Request parameters {#parameters}
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| \`prompt\` | string | Yes | Original description to polish |
+| \`prompt\` | string | Yes | Original description to polish, up to 20,000 characters |
 | \`scene\` | string | No | \`image\` (default) or \`video\`; polishes in the style of an image or video prompt |
 | \`image_urls\` | string[] | No | Reference image HTTPS URLs, up to 4 (PNG / JPEG / WebP). The result stays grounded in the images: it keeps the subject, setting, palette, lighting and style they show and treats \`prompt\` as the requested change or action; for \`video\` it describes motion and camera work starting from the image |
 ## Response {#response}

@@ -11,13 +11,13 @@ export const apiVideos: DocsPageContent = {
 POST /open/v1/videos/generations
 ~~~
 A successful submission returns \`202 Accepted\` and a task object, in the same format as [image generation](/docs/api/images#response) (with \`type\` \`video\`). Video generation usually takes a few minutes; poll for results with the [tasks endpoint](/docs/api/tasks).
+Replace \`YOUR_VIDEO_MODEL_ID\` with the \`id\` from [the model list](/docs/api/models). Choose a duration, resolution and ratio supported by the selected mode.
 ::: example videosSubmit
-Replace \`YOUR_VIDEO_MODEL_ID\` with the ID of a model with \`type\` \`video\` from the [models list](/docs/api/models).
 ## Request parameters {#parameters}
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | \`model\` | string | Yes | Video model ID |
-| \`prompt\` | string | Yes | Describes the scene content, camera movement and style; no length limit; the upstream model's own limit applies |
+| \`prompt\` | string | Yes | Describes the scene content, camera movement and style; up to 200,000 characters; individual models may have lower limits |
 | \`mode\` | string | No | \`text_to_video\` or \`image_to_video\`; when omitted, inferred from whether \`image_urls\` is provided |
 | \`duration\` | integer | No | Duration (seconds); must be one of the model's \`durations\` |
 | \`ratio\` | string | No | Aspect ratio; must be one of the model's \`ratios\` |
@@ -25,7 +25,7 @@ Replace \`YOUR_VIDEO_MODEL_ID\` with the ID of a model with \`type\` \`video\` f
 | \`image_urls\` | string[] | No | Reference images (\`https\` URLs); required for \`image_to_video\`; multiple images allowed, no more than the model's \`maxReferenceImages\` (some models require a minimum number) |
 Optional parameters that are omitted use the model's \`defaults\`. Request headers are the same as for the image endpoint, and \`Idempotency-Key\` is supported as well. Reference image format and size requirements are the same as for the [image endpoint](/docs/api/images#image-to-image).
 > [!NOTE]
-> Whether a video includes audio is currently determined by the model; the API does not yet provide a toggle.
+> The Open API accepts reference images through \`image_urls\` only (up to 20 per request, subject to the model limit). Reference audio, reference video, first/last-frame roles and the \`generate_audio\` option are not available through the Open API, even when a model offers them on the website. The model decides whether the output has audio.
 ## Billing {#billing}
 A video model's \`pricing.unit\` may be:
 - \`second\`: billed per second; cost = price per second × \`duration\`.

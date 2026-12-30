@@ -11,6 +11,7 @@ export const apiImages: DocsPageContent = {
 POST /open/v1/images/generations
 ~~~
 A successful submission returns \`202 Accepted\` and a task object. The task runs in the background; use the [tasks endpoint](/docs/api/tasks) to get the results. Charges are deducted immediately on submission and refunded automatically if the task fails. Image tasks created through the API are grouped into the "Open API" conversation in the web app, so you can see them on the web as well.
+Replace \`YOUR_IMAGE_MODEL_ID\` with the \`id\` from [the model list](/docs/api/models), usually beginning with \`gm_\`. Use a quality, ratio and count supported by that model.
 ::: example imagesSubmit
 ## Request headers {#headers}
 | Header | Required | Description |
@@ -22,7 +23,7 @@ A successful submission returns \`202 Accepted\` and a task object. The task run
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | \`model\` | string | Yes | Model ID of a model with \`type\` \`image\` from the [models list](/docs/api/models) |
-| \`prompt\` | string | Yes | Prompt (no length limit; the upstream model's own limit applies) |
+| \`prompt\` | string | Yes | Prompt, up to 200,000 characters; individual models may have lower limits |
 | \`mode\` | string | No | \`text_to_image\`, \`image_to_image\` or \`inpaint\`; inferred when omitted: \`inpaint\` if \`mask_url\` is present, \`image_to_image\` if \`image_urls\` is present, otherwise \`text_to_image\` |
 | \`ratio\` | string | No | Aspect ratio; must be one of the model's \`ratios\`, e.g. \`1:1\`, \`16:9\` |
 | \`quality\` | string | No | Quality; must be one of the model's \`qualities\` |
@@ -37,7 +38,7 @@ Returns the full [task object](/docs/api/tasks#task-object); right after submiss
   "id": "GT2026102716412174278429",
   "object": "generation.task",
   "status": "pending",
-  "model": "gpt-image-2",
+  "model": "gm_example_image",
   "type": "image",
   "mode": "text_to_image",
   "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",

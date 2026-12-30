@@ -15,5 +15,24 @@
       "browse": "Browse works and creation tools",
       "noSubscription": "No subscription. Top up whenever you need"
     }
+  },
+  "models": {
+    "title": "Model pricing",
+    "image": "Image models",
+    "video": "Video models",
+    "model": "Model",
+    "rates": "Rates",
+    "empty": "No model prices are available.",
+    "unavailable": "Model prices could not be loaded. Please refresh shortly.",
+    "adaptive": "Adaptive",
+    "variant": "{mode} · {variant}",
+    "units": {
+      "image": "{price}/image",
+      "request": "{price}/video",
+      "second": "{price}/second"
+    },
+    "referenceImage": "Reference images: +{price}/image",
+    "referenceVideo": "With reference video: +{price}/request",
+    "referenceVideoSecond": "Reference video duration: +{price}/second"
   }
 }

@@ -11,9 +11,9 @@ ZroImg bills in Chinese yuan. Web generation, the infinite canvas, AI polish and
 The unit price of each model is configured by the platform and may change as models are adjusted. The estimated cost shown in the generation interface and on the [Pricing page](/pricing) is authoritative; this page only explains the calculation rules.
 | Type | Billing unit | Calculation |
 | --- | --- | --- |
-| Image generation | Per image (image) | Price per image × number of images; models that use reference images may charge extra for each reference image |
-| Video generation (per second) | Per second (second) | Price per second × video duration; unit prices may differ by resolution |
-| Video generation (per request) | Per request (request) | A fixed number of price per video, regardless of duration |
+| Image generation | Per image (image) | Price per image × number of images; rates may vary by mode and quality |
+| Video generation (per second) | Per second (second) | Price per second × output duration, rounded to cents for the whole video; some models charge extra for references |
+| Video generation (per request) | Per request (request) | A fixed price per video regardless of duration; some models charge extra for references |
 | AI prompt polish | Per request (request) | A fixed number of price per polish, shown on the button |
 > [!NOTE]
 > The same model may have different unit prices for different quality levels and resolutions. Before you submit, the interface shows "Estimated cost: an amount in CNY", which is calculated by the server.

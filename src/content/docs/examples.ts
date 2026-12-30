@@ -1,7 +1,7 @@
 import { openApiBaseUrl, placeholderApiKey } from "@/lib/open-api";
 
 // 开放 API 的代码示例。示例代码与语言无关，所有语言的文档共用；正文里用 `::: example <key>` 引用。
-// 示例必须可以直接复制运行：只需把占位密钥换成真实密钥。
+// 示例必须可以直接复制运行：需按正文说明替换示例密钥、模型 ID 或素材链接。
 
 type CodeLanguage = "curl" | "python" | "javascript";
 
@@ -66,7 +66,7 @@ const imagesSubmit: CodeExample = {
   -H "Content-Type: application/json" \\
   -H "Idempotency-Key: $(uuidgen)" \\
   -d '{
-    "model": "gpt-image-2",
+    "model": "YOUR_IMAGE_MODEL_ID",
     "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
     "mode": "text_to_image",
     "ratio": "16:9",
@@ -85,7 +85,7 @@ response = requests.post(
         "Idempotency-Key": str(uuid.uuid4()),
     },
     json={
-        "model": "gpt-image-2",
+        "model": "YOUR_IMAGE_MODEL_ID",
         "prompt": "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
         "mode": "text_to_image",
         "ratio": "16:9",
@@ -107,7 +107,7 @@ const response = await fetch("${apiUrl}/images/generations", {
     "Idempotency-Key": crypto.randomUUID(),
   },
   body: JSON.stringify({
-    model: "gpt-image-2",
+    model: "YOUR_IMAGE_MODEL_ID",
     prompt: "A red fox sitting in a snowy pine forest at dawn, soft light, 35mm photo",
     mode: "text_to_image",
     ratio: "16:9",
@@ -125,7 +125,7 @@ const imagesEdit: CodeExample = {
   -H "Authorization: Bearer ${key}" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "gpt-image-2",
+    "model": "YOUR_IMAGE_MODEL_ID",
     "prompt": "Turn this photo into a watercolor illustration",
     "mode": "image_to_image",
     "ratio": "1:1",
@@ -139,7 +139,7 @@ response = requests.post(
     "${apiUrl}/images/generations",
     headers={"Authorization": f"Bearer {API_KEY}"},
     json={
-        "model": "gpt-image-2",
+        "model": "YOUR_IMAGE_MODEL_ID",
         "prompt": "Replace the masked area with a vase of sunflowers",
         "mode": "inpaint",
         "image_urls": ["https://example.com/room.png"],
@@ -158,7 +158,7 @@ const response = await fetch("${apiUrl}/images/generations", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    model: "gpt-image-2",
+    model: "YOUR_IMAGE_MODEL_ID",
     prompt: "Turn this photo into a watercolor illustration",
     mode: "image_to_image",
     ratio: "1:1",
@@ -362,14 +362,17 @@ def call(method, path, **kwargs):
     return response.json()
 
 
-def submit(prompt):
-    # Reuse the same Idempotency-Key if you retry this call: you are charged only once.
-    idempotency_key = str(uuid.uuid4())
+def submit(prompt, idempotency_key):
+    models = call("GET", "/models")["data"]
+    model = next((item for item in models
+                  if item["type"] == "image" and "text_to_image" in item["modes"]), None)
+    if model is None:
+        raise RuntimeError("no text-to-image model is available")
     return call(
         "POST",
         "/images/generations",
         headers={"Idempotency-Key": idempotency_key},
-        json={"model": "gpt-image-2", "prompt": prompt, "ratio": "1:1", "quality": "medium", "n": 1},
+        json={"model": model["id"], "prompt": prompt, "mode": "text_to_image"},
     )
 
 
@@ -380,7 +383,7 @@ def wait(task_id, interval=4, timeout=900):
         if task["status"] == "succeeded":
             return task
         if task["status"] == "failed":
-            # Points for failed tasks are refunded automatically.
+            # Charges for failed tasks are refunded automatically.
             raise RuntimeError(f"task failed: {task['error']['message']}")
         progress = task.get("progress") or {}
         print(f"{task['status']} {progress.get('percent', '')}")
@@ -389,21 +392,26 @@ def wait(task_id, interval=4, timeout=900):
 
 
 if __name__ == "__main__":
-    task = submit("An isometric cozy reading room, warm evening light, highly detailed")
+    # Keep this value if you need to retry the same submission.
+    task = submit("An isometric cozy reading room, warm evening light, highly detailed", str(uuid.uuid4()))
     print(f"submitted {task['id']}, cost {task['cost_cent']} CNY cents")
 
     result = wait(task["id"])
     for index, item in enumerate(result["data"]):
         # Result URLs are signed and expire after 24 hours: download them now.
-        content = requests.get(item["url"], timeout=120).content
-        filename = f"{task['id']}-{index}.png"
+        download = requests.get(item["url"], timeout=120)
+        download.raise_for_status()
+        image_type = download.headers.get("Content-Type", "").split(";")[0]
+        extension = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}.get(image_type, "img")
+        filename = f"{task['id']}-{index}.{extension}"
         with open(filename, "wb") as file:
-            file.write(content)
+            file.write(download.content)
         print("saved", filename)
 
     print("balance (CNY cents):", call("GET", "/balance")["balance_cent"])`,
   javascript: `// Generate an image with the ZroImg API and save the results.
 // Node.js 18+ (built-in fetch). Save as generate.mjs and run: node generate.mjs
+import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 
 const API_KEY = "${key}";
@@ -434,12 +442,13 @@ async function call(method, path, options = {}) {
   return payload;
 }
 
-async function submit(prompt) {
-  // Reuse the same Idempotency-Key if you retry this call: you are charged only once.
-  const idempotencyKey = crypto.randomUUID();
+async function submit(prompt, idempotencyKey) {
+  const { data: models } = await call("GET", "/models");
+  const model = models.find((item) => item.type === "image" && item.modes.includes("text_to_image"));
+  if (!model) throw new Error("no text-to-image model is available");
   return call("POST", "/images/generations", {
     headers: { "Idempotency-Key": idempotencyKey },
-    body: { model: "gpt-image-2", prompt, ratio: "1:1", quality: "medium", n: 1 },
+    body: { model: model.id, prompt, mode: "text_to_image" },
   });
 }
 
@@ -449,7 +458,7 @@ async function wait(taskId, intervalMs = 4000, timeoutMs = 900_000) {
     const task = await call("GET", "/tasks/" + taskId);
     if (task.status === "succeeded") return task;
     if (task.status === "failed") {
-      // Points for failed tasks are refunded automatically.
+      // Charges for failed tasks are refunded automatically.
       throw new Error("task failed: " + task.error.message);
     }
     console.log(task.status, task.progress?.percent ?? "");
@@ -458,14 +467,18 @@ async function wait(taskId, intervalMs = 4000, timeoutMs = 900_000) {
   throw new Error("task " + taskId + " is still running, check it again later");
 }
 
-const task = await submit("An isometric cozy reading room, warm evening light, highly detailed");
+// Keep this value if you need to retry the same submission.
+const task = await submit("An isometric cozy reading room, warm evening light, highly detailed", randomUUID());
 console.log("submitted", task.id, "cost", task.cost_cent, "CNY cents");
 
 const result = await wait(task.id);
 for (const [index, item] of result.data.entries()) {
   // Result URLs are signed and expire after 24 hours: download them now.
   const file = await fetch(item.url);
-  const filename = task.id + "-" + index + ".png";
+  if (!file.ok) throw new Error("download failed: " + file.status);
+  const imageType = file.headers.get("content-type")?.split(";")[0];
+  const extension = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" }[imageType] ?? "img";
+  const filename = task.id + "-" + index + "." + extension;
   await writeFile(filename, Buffer.from(await file.arrayBuffer()));
   console.log("saved", filename);
 }

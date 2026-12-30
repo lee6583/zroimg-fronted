@@ -13,12 +13,13 @@ GET /open/v1/models
 Returns all models currently available to call. Models, parameters and prices change with platform configuration, so **read this endpoint in your program to determine the available parameters** instead of hard-coding them.
 ::: example listModels
 ## Response {#response}
+The response below illustrates the structure. Use the IDs, parameters and prices returned by the live endpoint.
 ~~~json
 {
   "object": "list",
   "data": [
     {
-      "id": "gpt-image-2",
+      "id": "gm_example_image",
       "object": "model",
       "name": "GPT Image 2",
       "type": "image",
@@ -65,7 +66,7 @@ Prices in the example only illustrate the format; actual values are those return
 ## Model object {#model-object}
 | Field | Type | Description |
 | --- | --- | --- |
-| \`id\` | string | Model ID (same as on the web app), passed as the \`model\` parameter when submitting a task |
+| \`id\` | string | Site model ID (usually starting with \`gm_\`). Use this value when submitting, rather than the display name or upstream model name. |
 | \`object\` | string | Always \`model\` |
 | \`name\` | string | Display name |
 | \`type\` | string | \`image\` or \`video\` |
@@ -94,6 +95,7 @@ Image qualities \`low\`, \`medium\` and \`high\` correspond to roughly 1K, 2K an
 - \`second\`: price per second × video duration \`duration\`.
 - \`request\`: a fixed number of price per video.
 Use \`price_cent\` for the unit price in CNY cents. Image-to-video may add \`reference_image_price_cent\` per reference image. The legacy fields \`points\` and \`reference_image_points\` retain the same numeric values.
+When a video price item includes \`unit_price_milli_yuan\`, use it in preference to \`price_cent\`: it is measured in thousandths of a yuan. Multiply by output seconds, then round the total to the nearest cent, with halves rounded up. For example, 75 × 3 seconds is ¥0.225, billed as ¥0.23. The legacy \`price_cent\` and \`points\` fields remain integers.
 The actual charge are given by \`cost_cent\` returned from the submit endpoint, under the same rules as the web app; see [Balance and billing](/docs/billing#pricing-units).
 `,
 };
